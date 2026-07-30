@@ -1,0 +1,132 @@
+.customers-hero {
+  background-color: white;
+  padding: 9rem 0 6rem;
+}
+
+.customers-header {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: 1.25rem;
+  max-width: 40rem;
+  margin: 0 auto 3rem;
+}
+
+.customers-header h1 {
+  font-size: 2.25rem;
+  letter-spacing: -0.025em;
+  color: var(--foreground);
+  line-height: 1.15;
+}
+
+@media (min-width: 768px) {
+  .customers-header h1 { font-size: 3rem; }
+}
+
+.customers-header p {
+  font-size: 1rem;
+  color: var(--muted);
+  line-height: 1.625;
+}
+
+.customers-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 1.5rem;
+}
+
+@media (min-width: 900px) {
+  .customers-grid { grid-template-columns: 1fr 1fr 1fr; }
+}
+
+.customer-card {
+  background-color: white;
+  border: 1px solid var(--border);
+  border-radius: 1.25rem;
+  padding: 1.75rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  box-shadow: 0 4px 12px rgba(15, 23, 42, 0.04);
+  transition: border-color 0.2s, box-shadow 0.2s;
+}
+
+.customer-card:hover {
+  border-color: var(--primary);
+  box-shadow: 0 12px 24px rgba(45, 107, 255, 0.08);
+}
+
+.customer-card-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 0.5rem;
+}
+
+.customer-code {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 2.5rem;
+  height: 2.5rem;
+  border-radius: 0.625rem;
+  border: 1px solid var(--border);
+  font-size: 0.875rem;
+  font-weight: 800;
+  color: var(--foreground);
+}
+
+.customer-roi {
+  font-size: 0.6875rem;
+  font-weight: 700;
+  color: var(--primary);
+  background-color: var(--secondary);
+  padding: 0.3125rem 0.625rem;
+  border-radius: 999px;
+}
+
+.customer-card h3 {
+  font-size: 1.1875rem;
+  font-weight: 700;
+  color: var(--foreground);
+}
+
+.customer-category {
+  font-size: 0.6875rem;
+  font-weight: 700;
+  color: var(--muted-foreground);
+  letter-spacing: 0.04em;
+  margin-bottom: 0.375rem;
+}
+
+.customer-card p {
+  font-size: 0.8125rem;
+  color: var(--muted);
+  line-height: 1.55;
+  flex: 1;
+}
+
+.customer-card-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  padding-top: 1rem;
+  margin-top: 0.5rem;
+  border-top: 1px solid var(--border);
+}
+
+.customer-location {
+  font-size: 0.75rem;
+  color: var(--muted-foreground);
+}
+
+.customer-read-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.25rem;
+  font-size: 0.8125rem;
+  font-weight: 700;
+  color: var(--primary);
+}

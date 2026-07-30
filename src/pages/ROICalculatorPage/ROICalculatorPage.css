@@ -1,0 +1,54 @@
+.roicalc-hero {
+  position: relative;
+  background-color: white;
+  padding: 9rem 0 3rem;
+  overflow: hidden;
+}
+
+.roicalc-glow {
+  position: absolute;
+  top: -10%;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 40rem;
+  height: 40rem;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(45, 107, 255, 0.1) 0%, rgba(45, 107, 255, 0) 70%);
+  filter: blur(40px);
+  pointer-events: none;
+}
+
+.roicalc-hero .container-sm {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+}
+
+.roicalc-header {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: 1.25rem;
+  max-width: 40rem;
+  margin: 0 auto;
+}
+
+.roicalc-header h1 {
+  font-size: 2.25rem;
+  letter-spacing: -0.025em;
+  color: var(--foreground);
+  line-height: 1.15;
+}
+
+@media (min-width: 768px) {
+  .roicalc-header h1 { font-size: 3rem; }
+}
+
+.roicalc-header p {
+  font-size: 1rem;
+  color: var(--muted);
+  line-height: 1.625;
+}

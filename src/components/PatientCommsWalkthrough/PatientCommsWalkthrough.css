@@ -1,0 +1,85 @@
+.walkthrough-section {
+  background-color: #f8fafc;
+  padding: 4rem 0;
+}
+
+.walkthrough-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 2rem;
+}
+
+@media (min-width: 900px) {
+  .walkthrough-grid { grid-template-columns: 5fr 7fr; gap: 3rem; }
+}
+
+.walkthrough-sticky-col {
+  display: none;
+}
+
+@media (min-width: 900px) {
+  .walkthrough-sticky-col { display: block; }
+}
+
+.walkthrough-sticky {
+  position: sticky;
+  top: 6.5rem;
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+}
+
+.walkthrough-step-label {
+  font-size: 1.0625rem;
+  font-weight: 600;
+  color: var(--muted-foreground);
+  transition: color 0.3s;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.walkthrough-step-label.active {
+  color: var(--foreground);
+  font-weight: 700;
+}
+
+.walkthrough-arrow {
+  color: var(--foreground);
+}
+
+.walkthrough-steps-col {
+  display: flex;
+  flex-direction: column;
+  gap: 6rem;
+}
+
+.walkthrough-step {
+  scroll-margin-top: 6rem;
+}
+
+.walkthrough-mockup {
+  background-color: #eef0f6;
+  border-radius: 1.5rem;
+  padding: 2.5rem;
+  margin-bottom: 1.5rem;
+}
+
+.walkthrough-mockup img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: 0.75rem;
+  box-shadow: 0 20px 40px -10px rgba(15, 23, 42, 0.18);
+}
+
+@media (max-width: 640px) {
+  .walkthrough-mockup { padding: 1.25rem; }
+}
+
+.walkthrough-caption {
+  font-size: 0.9375rem;
+  color: var(--muted);
+  line-height: 1.625;
+  max-width: 40rem;
+}

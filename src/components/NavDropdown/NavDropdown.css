@@ -1,0 +1,116 @@
+/* top:100% with no gap + padding-top as the visual gap keeps that space
+   part of the hoverable box — a real gap here would be a "dead zone"
+   the mouse exits through, closing the menu before it's reached. */
+.nav-dropdown {
+  position: absolute;
+  top: 100%;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 620px;
+  max-width: 90vw;
+  padding-top: 0.75rem;
+  z-index: 60;
+}
+
+.nav-dropdown-inner {
+  background-color: white;
+  border: 1px solid var(--border);
+  border-radius: 1.25rem;
+  box-shadow: 0 20px 40px -10px rgba(15, 23, 42, 0.15);
+  padding: 1.5rem;
+  animation: nav-dropdown-in 0.18s ease;
+}
+
+@keyframes nav-dropdown-in {
+  from { opacity: 0; transform: translateY(-6px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.nav-dropdown-columns {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0.5rem 2.5rem;
+}
+
+.nav-dropdown-col {
+  display: flex;
+  flex-direction: column;
+}
+
+.nav-dropdown-label {
+  font-size: 10px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--muted-foreground);
+  margin-bottom: 0.75rem;
+}
+
+.nav-dropdown-item {
+  display: flex;
+  gap: 0.75rem;
+  align-items: flex-start;
+  padding: 0.625rem;
+  margin: 0 -0.625rem;
+  border-radius: 0.75rem;
+  transition: background-color 0.2s;
+}
+
+.nav-dropdown-item:hover {
+  background-color: var(--secondary);
+}
+
+.nav-dropdown-icon {
+  width: 2.25rem;
+  height: 2.25rem;
+  border-radius: 0.625rem;
+  background-color: var(--secondary);
+  color: var(--muted);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  transition: all 0.2s;
+}
+
+.nav-dropdown-item:hover .nav-dropdown-icon {
+  background-color: var(--primary);
+  color: white;
+}
+
+.nav-dropdown-item-title {
+  font-size: 0.875rem;
+  font-weight: 700;
+  color: var(--foreground);
+  margin-bottom: 0.125rem;
+}
+
+.nav-dropdown-item-desc {
+  font-size: 0.75rem;
+  color: var(--muted);
+}
+
+.nav-dropdown-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  border-top: 1px solid var(--border);
+  margin-top: 1rem;
+  padding-top: 1rem;
+}
+
+.nav-dropdown-footer span {
+  font-size: 0.8125rem;
+  color: var(--muted);
+}
+
+.nav-dropdown-footer-cta {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.375rem;
+  font-size: 0.8125rem;
+  font-weight: 700;
+  color: var(--foreground);
+  white-space: nowrap;
+}

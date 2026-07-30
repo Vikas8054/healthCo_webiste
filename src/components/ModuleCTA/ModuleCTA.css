@@ -1,0 +1,54 @@
+.module-cta-section {
+  background-color: #f8fafc;
+  padding: 0 0 5rem;
+}
+
+.module-cta-card {
+  background-color: var(--foreground);
+  border-radius: 1.25rem;
+  padding: 2rem 2.5rem;
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+  align-items: flex-start;
+}
+
+@media (min-width: 768px) {
+  .module-cta-card {
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+  }
+}
+
+.module-cta-card h3 {
+  font-size: 1.375rem;
+  font-weight: 700;
+  color: white;
+  margin-bottom: 0.5rem;
+}
+
+.module-cta-card p {
+  font-size: 0.875rem;
+  color: var(--muted-foreground);
+  max-width: 34rem;
+  line-height: 1.5;
+}
+
+.module-cta-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  background-color: white;
+  color: var(--foreground);
+  font-size: 0.875rem;
+  font-weight: 700;
+  padding: 0.75rem 1.25rem;
+  border-radius: 999px;
+  white-space: nowrap;
+  transition: transform 0.2s;
+}
+
+.module-cta-btn:hover {
+  transform: translateY(-2px);
+}

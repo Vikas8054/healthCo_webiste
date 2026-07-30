@@ -1,0 +1,86 @@
+.scheduling-hero {
+  background-color: white;
+  padding: 9rem 0 4rem;
+}
+
+.scheduling-hero-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 3rem;
+  align-items: center;
+}
+
+@media (min-width: 1024px) {
+  .scheduling-hero-grid { grid-template-columns: 1fr 1fr; }
+}
+
+.scheduling-hero-content {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 1.25rem;
+}
+
+.scheduling-hero-content h1 {
+  font-size: 2.25rem;
+  letter-spacing: -0.025em;
+  color: var(--foreground);
+  line-height: 1.15;
+}
+
+@media (min-width: 768px) {
+  .scheduling-hero-content h1 { font-size: 3rem; }
+}
+
+.scheduling-hero-content p {
+  font-size: 1rem;
+  color: var(--muted);
+  line-height: 1.625;
+  max-width: 34rem;
+}
+
+.scheduling-feature-card {
+  background-color: white;
+  border: 1px solid var(--border);
+  border-radius: 1.25rem;
+  box-shadow: 0 20px 40px -10px rgba(15, 23, 42, 0.1);
+  padding: 2rem;
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+}
+
+.scheduling-feature-item {
+  display: flex;
+  align-items: flex-start;
+  gap: 1rem;
+}
+
+.scheduling-feature-icon {
+  width: 2rem;
+  height: 2rem;
+  border-radius: 50%;
+  background-color: var(--secondary);
+  color: var(--primary);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.scheduling-feature-item h4 {
+  font-size: 0.9375rem;
+  font-weight: 700;
+  color: var(--foreground);
+  margin-bottom: 0.25rem;
+}
+
+.scheduling-feature-item p {
+  font-size: 0.8125rem;
+  color: var(--muted);
+  line-height: 1.5;
+}
+
+@media (max-width: 480px) {
+  .scheduling-feature-card { padding: 1.5rem; }
+}

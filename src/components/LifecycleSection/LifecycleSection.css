@@ -1,0 +1,162 @@
+/* Lifecycle Section */
+.lifecycle-section {
+  background-color: #05070c;
+  border-bottom: 1px solid rgba(30, 41, 59, 0.8);
+  color: white;
+  padding: 4rem 0;
+  width: 100%;
+}
+
+@media (min-width: 768px) {
+  .lifecycle-section { padding: 6rem 0; }
+}
+
+.lifecycle-header {
+  text-align: center;
+  max-width: 36rem;
+  margin: 0 auto;
+}
+
+.lifecycle-subtitle {
+  font-family: var(--font-mono);
+  font-size: 12px;
+  font-weight: 800;
+  letter-spacing: 0.1em;
+  color: var(--primary);
+}
+
+.lifecycle-header h2 {
+  font-size: 1.875rem;
+  font-weight: 800;
+  letter-spacing: -0.025em;
+  margin-top: 1rem;
+  margin-bottom: 1rem;
+}
+
+@media (min-width: 768px) {
+  .lifecycle-header h2 { font-size: 2.25rem; }
+}
+
+.lifecycle-desc {
+  font-size: 14px;
+  color: #94a3b8;
+  line-height: 1.625;
+}
+
+.lifecycle-tabs {
+  display: inline-flex;
+  border-radius: 0.75rem;
+  background-color: #05070c;
+  padding: 0.25rem;
+  border: 1px solid rgba(30,41,59,0.8);
+  margin-top: 1rem;
+}
+
+.lifecycle-tabs .tab {
+  border-radius: 0.5rem;
+  padding: 0.5rem 1.25rem;
+  font-size: 12px;
+  font-weight: bold;
+  color: #94a3b8;
+  transition: all 0.3s;
+}
+
+.lifecycle-tabs .tab.active {
+  background-color: var(--primary);
+  color: white;
+}
+
+.lifecycle-cards {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 1.5rem;
+  margin-top: 3rem;
+}
+
+@media (min-width: 768px) {
+  .lifecycle-cards { grid-template-columns: repeat(3, 1fr); }
+}
+
+.lifecycle-card {
+  border-radius: 1rem;
+  border: 1px solid #1e293b;
+  background-color: rgba(13, 19, 33, 0.6);
+  padding: 1.5rem;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  transition: all 0.3s;
+  cursor: pointer;
+}
+
+.lifecycle-card:hover {
+  border-color: rgba(45, 107, 255, 0.5);
+  box-shadow: 0 20px 25px -5px rgba(45, 107, 255, 0.05), 0 10px 10px -5px rgba(45, 107, 255, 0.04);
+}
+
+.lifecycle-icon {
+  border-radius: 0.5rem;
+  background-color: rgba(45, 107, 255, 0.1);
+  padding: 0.5rem;
+  color: var(--primary);
+  width: 2.5rem;
+  height: 2.5rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: background-color 0.3s;
+  margin-bottom: 1rem;
+}
+
+.lifecycle-card:hover .lifecycle-icon {
+  background-color: rgba(45, 107, 255, 0.2);
+}
+
+.lifecycle-card h4 {
+  font-size: 1rem;
+  font-weight: 700;
+  color: white;
+  transition: color 0.3s;
+  margin-bottom: 0.5rem;
+}
+
+.lifecycle-card:hover h4 {
+  color: var(--primary);
+}
+
+.lifecycle-card p {
+  font-size: 0.75rem;
+  color: #94a3b8;
+  line-height: 1.625;
+}
+
+.lifecycle-card-footer {
+  margin-top: 1.5rem;
+  border-top: 1px solid rgba(30, 41, 59, 0.8);
+  padding-top: 1rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.benefit-label {
+  font-size: 9px !important;
+  color: #64748b !important;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  font-family: var(--font-mono);
+  margin-bottom: 2px !important;
+}
+
+.benefit-value {
+  font-size: 12px !important;
+  font-weight: bold;
+  color: #34d399 !important;
+  font-family: var(--font-mono);
+}
+
+.view-link {
+  font-size: 12px;
+  font-weight: bold;
+  color: var(--primary);
+}

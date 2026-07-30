@@ -1,0 +1,129 @@
+/* Marquee */
+.marquee-section {
+  padding-top: 1rem;
+  text-align: center;
+}
+
+@media (min-width: 1024px) {
+  .marquee-section { padding-top: 1.5rem; }
+}
+
+.marquee-title {
+  font-size: 10px;
+  font-family: var(--font-mono);
+  font-weight: 700;
+  color: #94a3b8;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  display: block;
+  margin-bottom: 1rem;
+}
+
+.marquee-container {
+  background-color: rgba(248, 250, 252, 0.4);
+  backdrop-filter: blur(4px);
+  border: 1px solid #f1f5f9;
+  border-radius: 1.5rem;
+  padding: 1.5rem;
+  box-shadow: 0 8px 30px rgba(0,0,0,0.01);
+  position: relative;
+  overflow: hidden;
+}
+
+.marquee-gradient-l, .marquee-gradient-r {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: 5rem;
+  z-index: 20;
+  pointer-events: none;
+}
+
+.marquee-gradient-l {
+  left: 0;
+  background: linear-gradient(to right, rgba(255,255,255,0.9), rgba(255,255,255,0.4), transparent);
+}
+
+.marquee-gradient-r {
+  right: 0;
+  background: linear-gradient(to left, rgba(255,255,255,0.9), rgba(255,255,255,0.4), transparent);
+}
+
+.marquee-track {
+  display: flex;
+  width: max-content;
+  animation: marquee 25s linear infinite;
+  gap: 1.5rem;
+}
+
+.marquee-track:hover {
+  animation-play-state: paused;
+}
+
+@keyframes marquee {
+  0% { transform: translateX(0); }
+  100% { transform: translateX(-50%); }
+}
+
+.marquee-item {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  background-color: rgba(255, 255, 255, 0.7);
+  border: 1px solid rgba(241, 245, 249, 0.5);
+  padding: 0.625rem 1rem;
+  border-radius: 1rem;
+  transition: all 0.3s;
+  cursor: pointer;
+  flex-shrink: 0;
+}
+
+.marquee-item:hover {
+  background-color: #ffffff;
+  border-color: rgba(45, 107, 255, 0.2);
+  box-shadow: 0 12px 24px rgba(45, 107, 255, 0.04);
+}
+
+.marquee-icon-box {
+  width: 2.25rem;
+  height: 2.25rem;
+  border-radius: 0.75rem;
+  background-color: var(--secondary);
+  color: var(--primary);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.3s;
+  box-shadow: 0 1px 2px rgba(239, 246, 255, 0.5);
+}
+
+.marquee-item:hover .marquee-icon-box {
+  background-color: var(--primary);
+  color: white;
+}
+
+.marquee-item:hover .marquee-icon {
+  transform: scale(1.1) rotate(3deg);
+}
+
+.marquee-icon {
+  transition: transform 0.3s;
+}
+
+.marquee-text-main {
+  font-size: 13px;
+  font-weight: 900;
+  color: #1e293b;
+  letter-spacing: -0.025em;
+  display: block;
+}
+
+.marquee-text-sub {
+  font-size: 8px;
+  font-weight: 700;
+  color: #94a3b8;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  display: block;
+  margin-top: 0.375rem;
+}
