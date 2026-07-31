@@ -1,5 +1,5 @@
-import { useState } from 'react';
-import { Mail, Activity, MapPin, ShieldCheck, ChevronDown, Send, Sparkles, Lock, CheckCircle2, Clock } from 'lucide-react';
+import { useEffect, useState } from 'react';
+import { Mail, Activity, MapPin, ShieldCheck, ChevronDown, Sparkles, Lock, CheckCircle2, Clock } from 'lucide-react';
 import './Contact.css';
 
 const CONTACT_CHANNELS = [
@@ -32,20 +32,6 @@ const COMPLIANCE_BADGES = [
   { icon: Clock, label: '99.9% Uptime SLA' },
 ];
 
-const PRACTICE_SIZES = [
-  '1-5 providers (Small Practice)',
-  '6-20 providers (Mid-sized Group)',
-  '21-100 providers (Regional Health Net)',
-  '100+ providers (Enterprise Health System)',
-];
-
-const MODULE_INTERESTS = [
-  { title: 'Calendar AI', subtitle: 'Smart Scheduler' },
-  { title: 'Referral AI', subtitle: 'Fax/PDF Data Intake' },
-  { title: 'Voice AI', subtitle: '24/7 Telephone Agent' },
-  { title: 'Patient Comms', subtitle: 'Context SMS Pathways' },
-];
-
 const FAQS = [
   {
     q: 'How long does onboarding take?',
@@ -63,11 +49,16 @@ const FAQS = [
 
 export function Contact() {
   const [openFaq, setOpenFaq] = useState<number | null>(null);
-  const [selectedModules, setSelectedModules] = useState<string[]>([]);
 
-  const toggleModule = (title: string) => {
-    setSelectedModules((prev) => (prev.includes(title) ? prev.filter((m) => m !== title) : [...prev, title]));
-  };
+  useEffect(() => {
+    const script = document.createElement('script');
+    script.src = 'https://app.healthco.co/js/form_embed.js';
+    script.async = true;
+    document.body.appendChild(script);
+    return () => {
+      document.body.removeChild(script);
+    };
+  }, []);
 
   return (
     <section className="contact-section">
@@ -140,68 +131,25 @@ export function Contact() {
             </div>
           </div>
 
-          <form className="contact-form" onSubmit={(e) => e.preventDefault()}>
-            <h2 className="contact-form-heading">Let's Discuss Practice Automation</h2>
-            <p className="contact-form-instruction">Fill out this consultation brief and our team will get in touch.</p>
-
-            <div className="form-row">
-              <div className="form-field">
-                <label htmlFor="name">Full Name</label>
-                <input id="name" name="name" type="text" placeholder="Dr. Samantha Mercer" required />
-              </div>
-              <div className="form-field">
-                <label htmlFor="email">Work Email</label>
-                <input id="email" name="email" type="email" placeholder="samantha@mercerhealth.com" required />
-              </div>
-            </div>
-
-            <div className="form-row">
-              <div className="form-field">
-                <label htmlFor="org">Clinic / Organization</label>
-                <input id="org" name="org" type="text" placeholder="Mercer Cardiology Group" required />
-              </div>
-              <div className="form-field">
-                <label htmlFor="phone">Phone Number</label>
-                <input id="phone" name="phone" type="tel" placeholder="+1 (555) 012-3456" />
-              </div>
-            </div>
-
-            <div className="form-field">
-              <label htmlFor="size">Practice / Clinic Size</label>
-              <select id="size" name="size" defaultValue="">
-                <option value="" disabled>Select total providers...</option>
-                {PRACTICE_SIZES.map((s) => (
-                  <option key={s} value={s}>{s}</option>
-                ))}
-              </select>
-            </div>
-
-            <div className="form-field">
-              <label>Modules of Interest (Optional)</label>
-              <div className="module-grid">
-                {MODULE_INTERESTS.map((m) => (
-                  <button
-                    type="button"
-                    className={`module-option ${selectedModules.includes(m.title) ? 'selected' : ''}`}
-                    key={m.title}
-                    onClick={() => toggleModule(m.title)}
-                  >
-                    <span className="module-option-title">{m.title}</span>
-                    <span className="module-option-subtitle">{m.subtitle}</span>
-                  </button>
-                ))}
-              </div>
-            </div>
-
-            <div className="form-field">
-              <label htmlFor="notes">Workflow Obstacles / Custom Needs</label>
-              <textarea id="notes" name="notes" rows={3} placeholder="Tell us what bottlenecks your practice faces, or specific EHR systems you need to align..." />
-            </div>
-
-            <button type="submit" className="btn-glow form-submit">
-              <Send size={16} /> Submit Consultation Request
-            </button>
-          </form>
+          <div className="contact-form contact-form-embed">
+            <iframe
+              src="https://app.healthco.co/widget/form/nKmikf6oVdGuujND33xc"
+              style={{ width: '100%', maxWidth: '100%', height: '774px', border: 'none', borderRadius: '3px', display: 'block' }}
+              id="inline-nKmikf6oVdGuujND33xc"
+              data-layout="{'id':'INLINE'}"
+              data-trigger-type="alwaysShow"
+              data-trigger-value=""
+              data-activation-type="alwaysActivated"
+              data-activation-value=""
+              data-deactivation-type="neverDeactivate"
+              data-deactivation-value=""
+              data-form-name="Book Demo Form(without address field) - Website"
+              data-height="774"
+              data-layout-iframe-id="inline-nKmikf6oVdGuujND33xc"
+              data-form-id="nKmikf6oVdGuujND33xc"
+              title="Book Demo Form(without address field) - Website"
+            />
+          </div>
         </div>
       </div>
     </section>

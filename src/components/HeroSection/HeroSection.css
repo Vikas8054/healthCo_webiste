@@ -4,6 +4,7 @@
   padding-top: 9rem;
   padding-bottom: 0.5rem;
   background-color: white;
+  overflow: hidden;
 }
 
 .hero-glow-1 {
@@ -72,22 +73,22 @@
 }
 
 .hero-title {
-  font-size: 2.25rem;
+  font-size: 2rem;
   letter-spacing: -0.025em;
   color: var(--foreground);
   line-height: 1.08;
 }
 
 @media (min-width: 640px) {
-  .hero-title { font-size: 3.75rem; }
+  .hero-title { font-size: 2.75rem; }
 }
 
 @media (min-width: 1024px) {
-  .hero-title { font-size: 3rem; }
+  .hero-title { font-size: 2.75rem; }
 }
 
 @media (min-width: 1280px) {
-  .hero-title { font-size: 3.75rem; }
+  .hero-title { font-size: 2.75rem; }
 }
 
 .hero-desc {
@@ -116,9 +117,16 @@
 }
 
 .hero-buttons .btn-glow {
-  padding: 1rem 2rem;
-  font-size: 1rem;
+  padding: 0.875rem 1.5rem;
+  font-size: 0.9375rem;
   justify-content: center;
+}
+
+@media (min-width: 640px) {
+  .hero-buttons .btn-glow {
+    padding: 1rem 2rem;
+    font-size: 1rem;
+  }
 }
 
 .btn-outline {

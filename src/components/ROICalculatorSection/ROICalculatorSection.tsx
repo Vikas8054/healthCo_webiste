@@ -89,7 +89,7 @@ export function ROICalculatorSection() {
                   value={values[s.key]}
                   onChange={(e) => handleChange(s.key, Number(e.target.value))}
                   className="roi-slider"
-                  style={{ background: `linear-gradient(to right, #0f172a ${percent}%, var(--border) ${percent}%)` }}
+                  style={{ background: `linear-gradient(to right, #0f172a ${percent}%, #e2e8f0 ${percent}%)` }}
                 />
                 <div className="roi-slider-range-labels">
                   <span>{s.minLabel}</span>

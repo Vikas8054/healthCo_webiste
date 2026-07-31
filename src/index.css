@@ -9,7 +9,8 @@
   --foreground: #0f172a;
   --muted: #64748b;
   --muted-foreground: #94a3b8;
-  --border: #e2e8f0;
+  --border: #000000;
+  --divider: #e2e8f0;
   
   --font-sans: 'Inter', system-ui, -apple-system, sans-serif;
   --font-display: 'Space Grotesk', system-ui, -apple-system, sans-serif;

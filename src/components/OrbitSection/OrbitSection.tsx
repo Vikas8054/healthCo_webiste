@@ -110,7 +110,7 @@ export function OrbitSection() {
         <div className="orbit-core">
           <div className="orbit-core-glass">
             <div className="orbit-core-inner">
-              <img src="./favicon.png" alt="Health.Co" />
+              <img src="/favicon.png" alt="Health.Co" />
             </div>
             <div className="orbit-core-spinner"></div>
           </div>

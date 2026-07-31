@@ -119,7 +119,7 @@ export function ProblemSection() {
               >
                 <defs>
                   <marker id="arrow" viewBox="0 0 6 6" refX="5" refY="3" markerWidth="5" markerHeight="5" orient="auto-start-reverse">
-                    <path d="M0,0 L6,3 L0,6 Z" fill="#fca5a5" />
+                    <path d="M0,0 L6,3 L0,6 Z" fill="#f56b6bff" />
                   </marker>
                 </defs>
                 {lines.map((l, i) => {
@@ -134,7 +134,7 @@ export function ProblemSection() {
                   );
                 })}
               </svg>
-            )}
+            )}  
 
             <div className="diagram-col diagram-col-left">
               <div className="diagram-card" ref={(el) => { leftCardRefs.current[0] = el; }}>

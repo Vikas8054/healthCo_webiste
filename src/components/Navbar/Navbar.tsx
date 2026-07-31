@@ -75,10 +75,24 @@ const RESOURCES_MENU: NavDropdownColumn[] = [
   },
 ];
 
+const MOBILE_DROPDOWN_MENUS = [
+  { key: 'platform', label: 'Platform', columns: PLATFORM_MENU, footerCta: 'Explore the Platform', footerHref: '/platform' },
+  { key: 'solutions', label: 'Solutions', columns: SOLUTIONS_MENU, footerCta: 'Explore Platform Model', footerHref: '/solutions/self-serve-platform' },
+  { key: 'roadmap', label: 'Roadmap', columns: ROADMAP_MENU, footerCta: 'Explore Roadmap Hub', footerHref: '/roadmap' },
+  { key: 'resources', label: 'Resources', columns: RESOURCES_MENU, footerCta: 'Calculate Practice ROI', footerHref: '/resources/roi-calculator' },
+];
+
 export function Navbar() {
   const [isScrolled, setIsScrolled] = useState(false);
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
   const [openMenu, setOpenMenu] = useState<string | null>(null);
+  const [openMobileSections, setOpenMobileSections] = useState<string[]>([]);
+  const toggleMobileSection = (key: string) =>
+    setOpenMobileSections((prev) => (prev.includes(key) ? prev.filter((k) => k !== key) : [...prev, key]));
+  const closeMobileMenu = () => {
+    setIsMobileMenuOpen(false);
+    setOpenMobileSections([]);
+  };
 
   useEffect(() => {
     const handleScroll = () => {
@@ -95,6 +109,7 @@ export function Navbar() {
 
   return (
     <nav className={`navbar ${isScrolled ? 'scrolled' : ''}`}>
+      <div className="navbar-glass"></div>
       <div className="container nav-inner">
         <Link to="/" className="logo-link">
           <img
@@ -193,7 +208,7 @@ export function Navbar() {
         <button
           className="mobile-menu-btn"
           aria-label="Toggle menu"
-          onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)}
+          onClick={() => (isMobileMenuOpen ? closeMobileMenu() : setIsMobileMenuOpen(true))}
         >
           {isMobileMenuOpen ? <X size={24} /> : <Menu size={24} />}
         </button>
@@ -203,12 +218,49 @@ export function Navbar() {
       {isMobileMenuOpen && (
         <div className="mobile-menu-overlay">
           <div className="mobile-nav-links">
-            <NavLink to="/" end className={mobileNavLinkClass} onClick={() => setIsMobileMenuOpen(false)}>Home</NavLink>
-            <NavLink to="/platform" className={mobileNavLinkClass} onClick={() => setIsMobileMenuOpen(false)}>Platform</NavLink>
-            <NavLink to="/solutions/self-serve-platform" className={mobileNavLinkClass} onClick={() => setIsMobileMenuOpen(false)}>Solutions</NavLink>
-            <NavLink to="/roadmap" className={mobileNavLinkClass} onClick={() => setIsMobileMenuOpen(false)}>Roadmap</NavLink>
-            <NavLink to="/resources/blog" className={mobileNavLinkClass} onClick={() => setIsMobileMenuOpen(false)}>Resources</NavLink>
-            <Link to="/contact" className="btn-glow mobile-btn-glow" onClick={() => setIsMobileMenuOpen(false)}>
+            <NavLink to="/" end className={mobileNavLinkClass} onClick={closeMobileMenu}>Home</NavLink>
+
+            {MOBILE_DROPDOWN_MENUS.map((menu) => {
+              const isOpen = openMobileSections.includes(menu.key);
+              return (
+                <div className="mobile-nav-section" key={menu.key}>
+                  <button
+                    type="button"
+                    className="mobile-nav-link mobile-nav-toggle"
+                    onClick={() => toggleMobileSection(menu.key)}
+                    aria-expanded={isOpen}
+                  >
+                    {menu.label}
+                    <ChevronDown size={18} className={isOpen ? 'chevron-open' : ''} />
+                  </button>
+                  {isOpen && (
+                    <div className="mobile-nav-submenu">
+                      <div className="mobile-nav-subgrid">
+                        {menu.columns.flatMap((col) => col.items).map((item) => (
+                          <Link
+                            key={item.title}
+                            to={item.href ?? '#'}
+                            className="mobile-nav-subitem"
+                            onClick={closeMobileMenu}
+                          >
+                            {item.title}
+                          </Link>
+                        ))}
+                      </div>
+                      <Link
+                        to={menu.footerHref}
+                        className="mobile-nav-subitem-footer"
+                        onClick={closeMobileMenu}
+                      >
+                        {menu.footerCta} <ArrowRight size={13} />
+                      </Link>
+                    </div>
+                  )}
+                </div>
+              );
+            })}
+
+            <Link to="/contact" className="btn-glow mobile-btn-glow" onClick={closeMobileMenu}>
               Book a Demo <ArrowRight size={16} />
             </Link>
           </div>

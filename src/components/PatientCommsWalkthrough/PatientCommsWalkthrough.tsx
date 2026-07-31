@@ -66,10 +66,17 @@ export function PatientCommsWalkthrough() {
               key={s.title}
               ref={(el) => { stepRefs.current[i] = el; }}
             >
-              <div className="walkthrough-mockup">
-                <img src={s.image} alt={s.title} />
+              <div className={`walkthrough-card ${activeStep === i ? 'active' : ''}`}>
+                <div className="walkthrough-mockup-frame">
+                  <div className="walkthrough-window">
+                    <img src={s.image} alt={s.title} />
+                  </div>
+                </div>
+                <div className="walkthrough-card-caption">
+                  <h3 className="walkthrough-mobile-title">{s.title}</h3>
+                  <p className="walkthrough-caption">{s.caption}</p>
+                </div>
               </div>
-              <p className="walkthrough-caption">{s.caption}</p>
             </div>
           ))}
         </div>

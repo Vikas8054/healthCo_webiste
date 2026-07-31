@@ -1,7 +1,7 @@
 /* Footer */
 .footer {
   background-color: white;
-  border-top: 1px solid var(--border);
+  border-top: 1px solid var(--divider);
   padding: 4rem 0;
   position: relative;
   overflow: hidden;
@@ -75,7 +75,7 @@
   justify-content: space-between;
   flex-wrap: wrap;
   gap: 1rem;
-  border-top: 1px solid var(--border);
+  border-top: 1px solid var(--divider);
   padding-top: 2rem;
   margin-bottom: 1.5rem;
 }

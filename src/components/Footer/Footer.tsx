@@ -41,7 +41,7 @@ export function Footer() {
         <div className="footer-grid">
           <div className="footer-brand">
             <Link to="/" className="footer-logo">
-              <img src="./Healthcologo_2.png" alt="Health.Co Logo" height="40" style={{ height: '40px', width: 'auto' }} />
+              <img src="/Healthcologo_2.png" alt="Health.Co Logo" height="40" style={{ height: '40px', width: 'auto' }} />
             </Link>
             <p className="footer-desc">
               The AI-powered operating system for modern healthcare organizations.

@@ -110,7 +110,7 @@
 
 .connector-line {
   fill: none;
-  stroke: #fca5a5;
+  stroke: #dc5e5e;
   stroke-width: 1.5;
   stroke-dasharray: 5 5;
   animation: connector-flow 1.2s linear infinite;
@@ -242,7 +242,7 @@
   text-transform: uppercase;
   letter-spacing: 0.03em;
   padding-bottom: 0.375rem;
-  border-bottom: 1px solid var(--border);
+  border-bottom: 1px solid var(--divider);
 }
 
 .mini-table td {
@@ -263,7 +263,7 @@
   display: flex;
   gap: 1.5rem;
   padding-top: 0.75rem;
-  border-top: 1px solid var(--border);
+  border-top: 1px solid var(--divider);
 }
 
 .stat-label {

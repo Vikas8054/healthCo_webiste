@@ -169,7 +169,7 @@
 }
 
 .faq-item {
-  border-bottom: 1px solid var(--border);
+  border-bottom: 1px solid var(--divider);
 }
 
 .faq-question {
@@ -213,6 +213,14 @@
   display: flex;
   flex-direction: column;
   gap: 1.25rem;
+}
+
+.contact-form-embed {
+  background: none;
+  border: none;
+  box-shadow: none;
+  padding: 0;
+  overflow: hidden;
 }
 
 .contact-form-heading {
@@ -295,7 +303,7 @@
 }
 
 .module-option:hover {
-  border-color: var(--primary);
+  border-color: var(--border);
 }
 
 .module-option.selected {
@@ -321,4 +329,5 @@
 
 @media (max-width: 480px) {
   .contact-form { padding: 1.5rem; }
+  .contact-form-embed { padding: 0; }
 }

@@ -80,7 +80,7 @@
 
 .marquee-item:hover {
   background-color: #ffffff;
-  border-color: rgba(45, 107, 255, 0.2);
+  border-color: var(--border);
   box-shadow: 0 12px 24px rgba(45, 107, 255, 0.04);
 }
 
