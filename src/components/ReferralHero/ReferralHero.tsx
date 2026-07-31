@@ -111,8 +111,7 @@ export function ReferralHero() {
             </div>
 
             <h1>
-              Transform chaos into<br />
-              <span className="text-primary">Streamlined</span> efficiency
+              Transform chaos into <span className="text-primary">Streamlined</span> efficiency
             </h1>
 
             <p>

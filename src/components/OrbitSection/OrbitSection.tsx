@@ -1,3 +1,4 @@
+import { useEffect, useRef, useState } from 'react';
 import { Mic, FileText, Lock, User, Brain, ClipboardList, Video } from 'lucide-react';
 import './OrbitSection.css';
 
@@ -73,7 +74,32 @@ function OrbitNode({
   );
 }
 
+// Radii below are tuned against a 680px-wide diagram box (see comment
+// above OrbitNode). Scaled proportionally to whatever width the box
+// actually renders at, so the orbit paths stay correct at any viewport.
+// Below 500px the pills take up proportionally more room than at full
+// size, so a slightly tighter ratio keeps them from clipping the edges.
+const OUTER_RADIUS_RATIO = 238 / 680;
+const OUTER_THIRD_RADIUS_RATIO = 280 / 680;
+const OUTER_RADIUS_RATIO_COMPACT = 0.29;
+const OUTER_THIRD_RADIUS_RATIO_COMPACT = 0.33;
+
 export function OrbitSection() {
+  const diagramRef = useRef<HTMLDivElement>(null);
+  const [diagramWidth, setDiagramWidth] = useState(680);
+
+  useEffect(() => {
+    const el = diagramRef.current;
+    if (!el) return;
+
+    const measure = () => setDiagramWidth(el.getBoundingClientRect().width);
+    measure();
+
+    const resizeObserver = new ResizeObserver(measure);
+    resizeObserver.observe(el);
+    return () => resizeObserver.disconnect();
+  }, []);
+
   return (
     <section className="orbit-section">
       <div className="orbit-glow orbit-glow-1"></div>
@@ -91,7 +117,7 @@ export function OrbitSection() {
         </p>
       </div>
 
-      <div className="orbit-diagram">
+      <div className="orbit-diagram" ref={diagramRef}>
         <svg className="orbit-svg" viewBox="0 0 800 800">
           <defs>
             <radialGradient id="orbit-glow-fill" cx="50%" cy="50%" r="50%">
@@ -117,11 +143,11 @@ export function OrbitSection() {
         </div>
 
         {OUTER_NODES.map((node) => (
-          <OrbitNode key={node.label} {...node} duration={OUTER_DURATION} radiusPx={238} direction="normal" />
+          <OrbitNode key={node.label} {...node} duration={OUTER_DURATION} radiusPx={diagramWidth * (diagramWidth < 500 ? OUTER_RADIUS_RATIO_COMPACT : OUTER_RADIUS_RATIO)} direction="normal" />
         ))}
-        
+
         {OUTER_THIRD_NODES.map((node) => (
-          <OrbitNode key={node.label} {...node} duration={OUTER_THIRD_DURATION} radiusPx={280} direction="reverse" />
+          <OrbitNode key={node.label} {...node} duration={OUTER_THIRD_DURATION} radiusPx={diagramWidth * (diagramWidth < 500 ? OUTER_THIRD_RADIUS_RATIO_COMPACT : OUTER_THIRD_RADIUS_RATIO)} direction="reverse" />
         ))}
       </div>
 

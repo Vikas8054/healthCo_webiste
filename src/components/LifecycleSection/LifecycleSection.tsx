@@ -1,4 +1,5 @@
 import { useState } from 'react';
+import { Link } from 'react-router-dom';
 import { FileText, Phone, Calendar, Database, BarChart3, Layers } from 'lucide-react';
 import './LifecycleSection.css';
 
@@ -12,18 +13,21 @@ const TABS = [
         title: 'Referral AI',
         desc: 'Scans and extracts incoming referral forms and faxes using specialized medical NLP, translating them into structured EHR logs.',
         benefit: '1.2s Triage Speed',
+        href: '/platform/referral-intake',
       },
       {
         icon: Phone,
         title: 'Voice AI Receptionist',
         desc: 'Automates patient hotlines and receptionist tasks with a warm, low-latency conversational agent that schedules slots.',
         benefit: '24/7 Front-desk uptime',
+        href: '/platform/voice-ai',
       },
       {
         icon: Calendar,
         title: 'Intelligent Scheduling',
         desc: 'Aligns provider calendars, clinical parameters, and patient requirements to build optimized weekly schedules.',
         benefit: '85% Completion Rate',
+        href: '/platform/scheduling-ai',
       },
     ],
   },
@@ -36,18 +40,21 @@ const TABS = [
         title: 'Seamless Integration to any EHR',
         desc: 'Ensures real-time FHIR and HL7 database compatibility directly mapping clinical logs back to your EHR with seamless integration.',
         benefit: '99.9% Sync Accuracy',
+        href: '/roadmap/integrations',
       },
       {
         icon: BarChart3,
         title: 'Operational Insights',
         desc: 'Real-time command center that visualizes AI productivity, resource utilization, and patient flow analytics for immediate operational decisions.',
         benefit: 'Real-time Dashboard Access',
+        href: '/platform',
       },
       {
         icon: Layers,
         title: 'Resource Planner',
         desc: 'Autonomously manages staff schedules, room allocation, and equipment deployment, optimizing clinic operations.',
         benefit: '24/7 Resource availability',
+        href: '/platform',
       },
     ],
   },
@@ -92,7 +99,7 @@ export function LifecycleSection() {
                   <p className="benefit-label">Core Benefit</p>
                   <p className="benefit-value">{card.benefit}</p>
                 </div>
-                <span className="view-link">View page →</span>
+                <Link to={card.href} className="view-link">View page →</Link>
               </div>
             </div>
           ))}

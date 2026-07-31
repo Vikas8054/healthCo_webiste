@@ -283,45 +283,6 @@
   resize: vertical;
 }
 
-.module-grid {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 0.75rem;
-}
-
-.module-option {
-  display: flex;
-  flex-direction: column;
-  align-items: flex-start;
-  gap: 0.25rem;
-  background-color: #f8fafc;
-  border: 1px solid var(--border);
-  border-radius: 0.625rem;
-  padding: 0.75rem 1rem;
-  text-align: left;
-  transition: border-color 0.2s, background-color 0.2s;
-}
-
-.module-option:hover {
-  border-color: var(--border);
-}
-
-.module-option.selected {
-  border-color: var(--primary);
-  background-color: var(--secondary);
-}
-
-.module-option-title {
-  font-size: 0.875rem;
-  font-weight: 700;
-  color: var(--foreground);
-}
-
-.module-option-subtitle {
-  font-size: 0.75rem;
-  color: var(--muted);
-}
-
 .form-submit {
   justify-content: center;
   margin-top: 0.5rem;
