@@ -1,5 +1,7 @@
 import { TrendingUp } from 'lucide-react';
 import { RoadmapItemHero } from '../../components/RoadmapItemHero/RoadmapItemHero';
+import { AddToChromeCard } from '../../components/AddToChromeCard/AddToChromeCard';
+import { isSignUpEnabled } from '../../config/env';
 
 const FEATURES = [
   'Tracks outbound referral metrics across clinics',
@@ -19,6 +21,8 @@ export function ReferralCoNetworks() {
       features={FEATURES}
       target="Q3 2026 Launch"
       productName="ReferralCo"
+      // Falls back to the waitlist card when no sign-up form URL is configured.
+      card={isSignUpEnabled ? <AddToChromeCard /> : undefined}
     />
   );
 }

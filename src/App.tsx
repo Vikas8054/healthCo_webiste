@@ -20,11 +20,13 @@ import { Blog } from './pages/Blog/Blog';
 import { CustomerStories } from './pages/CustomerStories/CustomerStories';
 import { ROICalculatorPage } from './pages/ROICalculatorPage/ROICalculatorPage';
 import { SecurityTrust } from './pages/SecurityTrust/SecurityTrust';
+import { SignUpConfirm } from './pages/SignUpConfirm/SignUpConfirm';
+import { SignUpProvider } from './components/SignUp/SignUpProvider';
 import './App.css';
 
 function App() {
   return (
-    <>
+    <SignUpProvider>
       <ScrollToTop />
       <Navbar />
       <main>
@@ -47,10 +49,11 @@ function App() {
           <Route path="/resources/security" element={<SecurityTrust />} />
           <Route path="/roadmap" element={<Roadmap />} />
           <Route path="/contact" element={<Contact />} />
+          <Route path="/signup" element={<SignUpConfirm />} />
         </Routes>
       </main>
       <Footer />
-    </>
+    </SignUpProvider>
   );
 }
 

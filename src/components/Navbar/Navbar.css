@@ -271,6 +271,3 @@
   justify-content: center;
 }
 
-.nav-signup{display:inline-flex;align-items:center;padding:9px 18px;border-radius:999px;border:1px solid currentColor;font-weight:600;font-size:14px;text-decoration:none;color:inherit;margin-right:10px}
-.nav-signup:hover{opacity:.8}
-.mobile-nav-signup{justify-content:center;margin:0 0 10px}
