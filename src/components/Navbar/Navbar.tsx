@@ -7,6 +7,7 @@ import {
   Heart, Shield, Calculator, User,
 } from 'lucide-react';
 import { NavDropdown, type NavDropdownColumn } from '../NavDropdown/NavDropdown';
+import { SignUpLink } from '../SignUpLink/SignUpLink';
 import './Navbar.css';
 
 const PLATFORM_MENU: NavDropdownColumn[] = [
@@ -199,6 +200,7 @@ export function Navbar() {
 
         {/* Desktop Actions */}
         <div className="nav-actions">
+          <SignUpLink className="nav-signup" />
           <Link to="/contact" className="btn-glow">
             Book a Demo <ArrowRight size={16} />
           </Link>
@@ -260,6 +262,7 @@ export function Navbar() {
               );
             })}
 
+            <SignUpLink className="nav-signup mobile-nav-signup" onClick={closeMobileMenu} />
             <Link to="/contact" className="btn-glow mobile-btn-glow" onClick={closeMobileMenu}>
               Book a Demo <ArrowRight size={16} />
             </Link>
