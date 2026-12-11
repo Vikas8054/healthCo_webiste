@@ -656,12 +656,14 @@
 
 .su-success-ring-outer {
   background: radial-gradient(circle, rgba(45, 107, 255, 0.14) 0%, rgba(45, 107, 255, 0) 70%);
+  animation: su-pulse-outer 2.8s ease-in-out infinite;
 }
 
 .su-success-ring-inner {
   inset: 0.625rem;
   border: 1.5px solid rgba(45, 107, 255, 0.22);
   background: rgba(45, 107, 255, 0.06);
+  animation: su-pulse-inner 2.8s 0.35s ease-in-out infinite;
 }
 
 .su-success-orb {
@@ -675,6 +677,11 @@
   background: linear-gradient(135deg, var(--primary) 0%, #5b8cff 100%);
   color: #fff;
   box-shadow: 0 14px 30px -8px rgba(45, 107, 255, 0.55);
+  animation: su-pop 0.45s cubic-bezier(0.2, 1.4, 0.4, 1) both;
+}
+
+.su-orb-static {
+  animation: none;
 }
 
 .su-success-badge {
@@ -691,6 +698,27 @@
   background: #12b76a;
   color: #fff;
   box-shadow: 0 4px 10px rgba(18, 183, 106, 0.35);
+  animation: su-pop 0.38s 0.2s cubic-bezier(0.2, 1.4, 0.4, 1) both;
+}
+
+.su-slide-in {
+  animation: su-slide-in-right 0.34s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.su-anim-up {
+  animation: su-rise 0.32s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.su-delay-1 {
+  animation-delay: 0.08s;
+}
+
+.su-delay-2 {
+  animation-delay: 0.14s;
+}
+
+.su-anim-fade {
+  animation: su-fade 0.35s 0.45s ease both;
 }
 
 .su-pill-animated {
@@ -1099,11 +1127,33 @@
   to { transform: rotate(360deg); }
 }
 
+@keyframes su-slide-in-right {
+  from { opacity: 0; transform: translateX(28px); }
+  to { opacity: 1; transform: none; }
+}
+
+@keyframes su-pulse-outer {
+  0%, 100% { transform: scale(0.95); opacity: 0.45; }
+  50% { transform: scale(1.18); opacity: 0.12; }
+}
+
+@keyframes su-pulse-inner {
+  0%, 100% { transform: scale(1); opacity: 0.65; }
+  50% { transform: scale(1.1); opacity: 0.25; }
+}
+
 @media (prefers-reduced-motion: reduce) {
   .su-overlay,
   .su-dialog,
   .su-tick,
-  .su-spin {
+  .su-spin,
+  .su-success-ring-outer,
+  .su-success-ring-inner,
+  .su-success-orb,
+  .su-success-badge,
+  .su-slide-in,
+  .su-anim-up,
+  .su-anim-fade {
     animation: none;
   }
 

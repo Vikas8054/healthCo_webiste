@@ -12,11 +12,26 @@
 
 .atc-stage {
   position: relative;
+  overflow: hidden;
   transition: height 0.34s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
-.atc-slide {
-  width: 100%;
+.atc-track {
+  display: flex;
+  align-items: flex-start;
+  width: 200%;
+  transform: translateX(0);
+  transition: transform 0.36s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.atc-track-form {
+  transform: translateX(-50%);
+}
+
+.atc-panel {
+  width: 50%;
+  flex: 0 0 50%;
+  min-width: 0;
 }
 
 .atc-intro {
@@ -72,7 +87,8 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .atc-stage {
+  .atc-stage,
+  .atc-track {
     transition: none;
   }
 }

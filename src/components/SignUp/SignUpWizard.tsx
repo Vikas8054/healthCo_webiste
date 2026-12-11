@@ -1,5 +1,4 @@
 import { useState, type FormEvent } from 'react';
-import { AnimatePresence, MotionConfig, motion } from 'motion/react';
 import { ArrowLeft, LoaderCircle, Puzzle } from 'lucide-react';
 import { env } from '../../config/env';
 import { TurnstileWidget } from './TurnstileWidget';
@@ -38,57 +37,39 @@ export function SignUpWizard({ onBack }: SignUpWizardProps = {}) {
     </header>
   );
 
+  if (status === 'done') {
+    return (
+      <div className="su-form su-slide-in">
+        {header}
+        <div className="su-body">
+          <SuccessStep email={values.email} firstName={values.firstName.trim()} />
+        </div>
+      </div>
+    );
+  }
+
   return (
-    <MotionConfig reducedMotion="user">
-      <AnimatePresence mode="popLayout" initial={false}>
-        {status === 'done' ? (
-          <motion.div
-            key="done"
-            className="su-form"
-            initial={{ x: '24%', opacity: 0 }}
-            animate={{ x: 0, opacity: 1 }}
-            exit={{ x: '-24%', opacity: 0 }}
-            transition={{ duration: 0.34, ease: [0.22, 1, 0.36, 1] }}
-          >
-            {header}
-            <div className="su-body">
-              <SuccessStep email={values.email} firstName={values.firstName.trim()} />
-            </div>
-          </motion.div>
-        ) : (
-          <motion.form
-            key="account"
-            className="su-form"
-            onSubmit={handleSubmit}
-            noValidate
-            initial={{ x: '-24%', opacity: 0 }}
-            animate={{ x: 0, opacity: 1 }}
-            exit={{ x: '-24%', opacity: 0 }}
-            transition={{ duration: 0.28, ease: [0.22, 1, 0.36, 1] }}
-          >
-            {header}
-            <div className="su-body">
-              <AccountStep form={form} />
+    <form className="su-form" onSubmit={handleSubmit} noValidate>
+      {header}
+      <div className="su-body">
+        <AccountStep form={form} />
 
-              {/* Honeypot: people never see or fill this; bots do. */}
-              <input className="su-honeypot" type="text" tabIndex={-1} autoComplete="off" aria-hidden="true" value={values.website} onChange={(e) => setField('website', e.target.value)} />
-              {env.turnstileSiteKey && <TurnstileWidget siteKey={env.turnstileSiteKey} onToken={setCaptcha} />}
-            </div>
+        {/* Honeypot: people never see or fill this; bots do. */}
+        <input className="su-honeypot" type="text" tabIndex={-1} autoComplete="off" aria-hidden="true" value={values.website} onChange={(e) => setField('website', e.target.value)} />
+        {env.turnstileSiteKey && <TurnstileWidget siteKey={env.turnstileSiteKey} onToken={setCaptcha} />}
+      </div>
 
-            <footer className="su-foot">
-              <button type="submit" className="su-btn" disabled={submitting}>
-                {submitting ? (
-                  <>
-                    <LoaderCircle size={16} className="su-spin" /> Creating your account…
-                  </>
-                ) : (
-                  'Sign up'
-                )}
-              </button>
-            </footer>
-          </motion.form>
-        )}
-      </AnimatePresence>
-    </MotionConfig>
+      <footer className="su-foot">
+        <button type="submit" className="su-btn" disabled={submitting}>
+          {submitting ? (
+            <>
+              <LoaderCircle size={16} className="su-spin" /> Creating your account…
+            </>
+          ) : (
+            'Sign up'
+          )}
+        </button>
+      </footer>
+    </form>
   );
 }
