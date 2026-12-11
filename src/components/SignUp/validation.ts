@@ -1,23 +1,8 @@
-import type { FieldErrors, FieldName, FormValues, StepId } from './types';
-
-export const needsLicence = (role: FormValues['role']) => role !== 'st';
-
-/** Fields that belong to each step; the step is valid when none of them has an error. */
-export const STEP_FIELDS: Record<StepId, FieldName[]> = {
-  account: ['firstName', 'lastName', 'email', 'phone', 'password', 'agree'],
-  role: [],
-  clinic: [
-    'licenceBody',
-    'licenceNumber',
-    'clientId',
-    'clinicId',
-    'orgExisting',
-    'orgNew',
-  ],
-  specialisation: ['specialisation'],
-};
+import type { FieldErrors, FieldName, FormValues } from './types';
 
 /** Returns the error message for one field, or '' when it is fine. */
+const ACCOUNT_FIELDS: FieldName[] = ['firstName', 'lastName', 'email', 'phone', 'password', 'agree'];
+
 export function validateField(field: FieldName, v: FormValues): string {
   switch (field) {
     case 'firstName':
@@ -31,21 +16,6 @@ export function validateField(field: FieldName, v: FormValues): string {
     case 'password':
       if (v.password.length < 8) return 'Use at least 8 characters';
       return v.password.length > 128 ? 'Use 128 characters or fewer' : '';
-    case 'licenceBody':
-      return !needsLicence(v.role) || v.licenceBody ? '' : 'Choose your licence body';
-    case 'licenceNumber':
-      if (!needsLicence(v.role)) return '';
-      return /^[A-Za-z0-9-]{3,30}$/.test(v.licenceNumber.trim()) ? '' : 'Enter 3 to 30 letters, digits or dashes';
-    case 'clientId':
-      return v.clinicMode !== 'existing' || v.clientId ? '' : 'Choose your organisation';
-    case 'clinicId':
-      return v.clinicMode !== 'existing' || v.clinicId ? '' : 'Choose your clinic';
-    case 'orgExisting':
-      return v.clinicMode !== 'new' || v.orgMode !== 'existing' || v.orgExisting ? '' : 'Choose your organisation';
-    case 'orgNew':
-      return v.clinicMode !== 'new' || v.orgMode !== 'new' || v.orgNew.trim() ? '' : 'Enter the organisation name';
-    case 'specialisation':
-      return v.role !== 'sp' || v.specialisation ? '' : 'Choose a specialisation to continue';
     case 'agree':
       return v.agree ? '' : 'Please agree to the terms to sign up';
     default:
@@ -53,10 +23,10 @@ export function validateField(field: FieldName, v: FormValues): string {
   }
 }
 
-/** Validates every field of a step and returns only the ones that failed. */
-export function validateStep(step: StepId, values: FormValues): FieldErrors {
+/** Validates the account fields and returns only the ones that failed. */
+export function validateAccount(values: FormValues): FieldErrors {
   const errors: FieldErrors = {};
-  for (const field of STEP_FIELDS[step]) {
+  for (const field of ACCOUNT_FIELDS) {
     const message = validateField(field, values);
     if (message) errors[field] = message;
   }

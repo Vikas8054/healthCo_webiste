@@ -22,7 +22,7 @@ export function AccountStep({ form }: { form: SignUpForm }) {
   return (
     <>
       <h2 className="su-title">Create your account</h2>
-      <p className="su-lead">Enter your details. We email you a link to confirm your address, then ask where you work.</p>
+      <p className="su-lead">Enter your details. We email you a link to confirm your address.</p>
 
       <AccountFields form={form} />
 
