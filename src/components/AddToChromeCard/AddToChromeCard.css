@@ -1,3 +1,28 @@
+.roadmap-item-grid:has(.atc-card) {
+  align-items: start;
+}
+
+.waitlist-card.atc-card {
+  width: 100%;
+  max-width: 100%;
+  min-width: 0;
+  padding: 0;
+  overflow: hidden;
+}
+
+.atc-stage {
+  position: relative;
+  transition: height 0.34s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.atc-slide {
+  width: 100%;
+}
+
+.atc-intro {
+  padding: 2rem;
+}
+
 .atc-note {
   display: flex;
   align-items: center;
@@ -5,9 +30,49 @@
   gap: 0.375rem;
   margin-top: 0.875rem;
   font-size: 0.8125rem;
+  text-align: center;
   color: var(--muted-foreground);
+}
+
+.atc-note svg {
+  flex-shrink: 0;
 }
 
 .waitlist-submit {
   text-decoration: none;
+}
+
+.atc-form-wrap .su-body {
+  overflow-y: visible;
+}
+
+.atc-form-wrap .su-captcha {
+  max-width: 100%;
+  overflow-x: auto;
+}
+
+.atc-form-wrap .su-foot .su-btn {
+  width: 100%;
+}
+
+@media (max-width: 1150px) {
+  .atc-form-wrap .su-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 480px) {
+  .atc-intro {
+    padding: 1.5rem;
+  }
+
+  .atc-form-wrap .su-foot {
+    padding: 0.875rem 1.25rem 1.125rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .atc-stage {
+    transition: none;
+  }
 }
