@@ -76,7 +76,7 @@ export function AddToChromeCard() {
 
                   {isSignUpEnabled && (
                     <button type="button" className="waitlist-submit" onClick={() => setShowForm(true)}>
-                      Add to Chrome <ArrowRight size={16} />
+                      Sign Up <ArrowRight size={16} />
                     </button>
                   )}
 
