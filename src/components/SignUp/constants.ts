@@ -60,9 +60,9 @@ export function clinicTypeFor(role: Role): string {
 
 export const STEP_LABEL: Record<StepId, string> = {
   account: 'Account',
+  role: 'Role',
   clinic: 'Clinic',
   specialisation: 'Specialisation',
-  review: 'Review',
 };
 
 export const INITIAL_VALUES: FormValues = {

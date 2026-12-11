@@ -4,7 +4,8 @@ export const needsLicence = (role: FormValues['role']) => role !== 'st';
 
 /** Fields that belong to each step; the step is valid when none of them has an error. */
 export const STEP_FIELDS: Record<StepId, FieldName[]> = {
-  account: ['firstName', 'lastName', 'email', 'phone', 'password'],
+  account: ['firstName', 'lastName', 'email', 'phone', 'password', 'agree'],
+  role: [],
   clinic: [
     'licenceBody',
     'licenceNumber',
@@ -14,7 +15,6 @@ export const STEP_FIELDS: Record<StepId, FieldName[]> = {
     'orgNew',
   ],
   specialisation: ['specialisation'],
-  review: ['agree'],
 };
 
 /** Returns the error message for one field, or '' when it is fine. */
@@ -47,7 +47,7 @@ export function validateField(field: FieldName, v: FormValues): string {
     case 'specialisation':
       return v.role !== 'sp' || v.specialisation ? '' : 'Choose a specialisation to continue';
     case 'agree':
-      return v.agree ? '' : 'Please tick the box to continue';
+      return v.agree ? '' : 'Please agree to the terms to sign up';
     default:
       return '';
   }

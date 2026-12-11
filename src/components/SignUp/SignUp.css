@@ -706,6 +706,13 @@
   box-shadow: 0 20px 40px -10px rgba(15, 23, 42, 0.1);
 }
 
+.su-confirm-wide {
+  width: min(34rem, 100%);
+  padding: 0;
+  text-align: left;
+  overflow: hidden;
+}
+
 .su-confirm-card .su-tick {
   margin-inline: auto;
 }

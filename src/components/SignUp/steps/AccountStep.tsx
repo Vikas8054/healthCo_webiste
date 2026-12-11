@@ -1,10 +1,8 @@
-import { Check } from 'lucide-react';
-import { ROLES } from '../constants';
 import { PasswordField, TextField } from '../fields';
 import { formatPhone } from '../validation';
 import type { SignUpForm } from '../useSignUpForm';
 
-/** Personal details. Shown only after the user has picked a role. */
+/** Personal details. */
 function AccountFields({ form }: { form: SignUpForm }) {
   const { values, errors, setField, blurField } = form;
   return (
@@ -19,29 +17,29 @@ function AccountFields({ form }: { form: SignUpForm }) {
 }
 
 export function AccountStep({ form }: { form: SignUpForm }) {
-  const { values, setField } = form;
-  const selected = ROLES.find((role) => role.id === values.role);
+  const { values, errors, setField, submitError } = form;
 
   return (
     <>
       <h2 className="su-title">Create your account</h2>
-      <p className="su-lead">Tell us who you are. This takes about a minute.</p>
-
-      <div className="su-roles" role="radiogroup" aria-label="I am a">
-        {ROLES.map(({ id, title, description, icon: Icon }) => (
-          <button key={id} type="button" role="radio" aria-checked={values.role === id} className="su-role" onClick={() => setField('role', id)}>
-            <span className="su-role-icon">
-              <Icon size={18} />
-            </span>
-            <span className="su-role-title">{title}</span>
-            <span className="su-role-desc">{description}</span>
-            {values.role === id && <Check size={14} className="su-role-check" aria-hidden="true" />}
-          </button>
-        ))}
-      </div>
-      <p className="su-hint su-role-hint">{selected?.hint}</p>
+      <p className="su-lead">Enter your details. We email you a link to confirm your address, then ask where you work.</p>
 
       <AccountFields form={form} />
+
+      <label className="su-consent">
+        <input type="checkbox" checked={values.agree} onChange={(e) => setField('agree', e.target.checked)} />
+        <span>I confirm these details are correct and agree to the terms and privacy policy.</span>
+      </label>
+      {errors.agree && (
+        <p className="su-error" role="alert">
+          {errors.agree}
+        </p>
+      )}
+      {submitError && (
+        <p className="su-submit-error" role="alert">
+          {submitError}
+        </p>
+      )}
     </>
   );
 }

@@ -1,9 +1,9 @@
 import { useCallback, useMemo, useReducer } from 'react';
 import { INITIAL_VALUES } from './constants';
-import { buildPayload } from './buildPayload';
+import { buildAccountPayload, buildDetailsPayload } from './buildPayload';
 import { signupApi } from './signupApi';
 import { validateField, validateStep } from './validation';
-import type { FieldErrors, FieldName, FormValues, StepId, SubmitStatus } from './types';
+import type { ConfirmResult, FieldErrors, FieldName, FormMode, FormValues, StepId, SubmitStatus } from './types';
 
 interface State {
   values: FormValues;
@@ -11,6 +11,7 @@ interface State {
   stepIndex: number;
   status: SubmitStatus;
   submitError: string;
+  result: ConfirmResult | null;
 }
 
 type Action =
@@ -20,9 +21,9 @@ type Action =
   | { type: 'goto'; stepIndex: number }
   | { type: 'submitting' }
   | { type: 'failed'; message: string }
-  | { type: 'done' };
+  | { type: 'done'; result: ConfirmResult | null };
 
-const initialState: State = { values: INITIAL_VALUES, errors: {}, stepIndex: 0, status: 'idle', submitError: '' };
+const initialState: State = { values: INITIAL_VALUES, errors: {}, stepIndex: 0, status: 'idle', submitError: '', result: null };
 
 function reducer(state: State, action: Action): State {
   switch (action.type) {
@@ -48,20 +49,21 @@ function reducer(state: State, action: Action): State {
       return { ...state, status: 'idle', submitError: action.message };
     case 'done':
       // The password is not kept once the request is sent.
-      return { ...state, status: 'done', values: { ...state.values, password: '' } };
+      return { ...state, status: 'done', result: action.result, values: { ...state.values, password: '' } };
   }
 }
 
-/** The steps for this role: only specialists pick a specialisation. */
-export function stepsFor(role: FormValues['role']): StepId[] {
-  return role === 'sp' ? ['account', 'clinic', 'specialisation', 'review'] : ['account', 'clinic', 'review'];
+/** Account mode is one step. Details mode picks the role, then the clinic; only specialists pick a specialisation. */
+export function stepsFor(mode: FormMode, role: FormValues['role']): StepId[] {
+  if (mode === 'account') return ['account'];
+  return role === 'sp' ? ['role', 'clinic', 'specialisation'] : ['role', 'clinic'];
 }
 
-export function useSignUpForm() {
+export function useSignUpForm(mode: FormMode = 'account', requestToken = '') {
   const [state, dispatch] = useReducer(reducer, initialState);
   const { values, stepIndex } = state;
 
-  const steps = useMemo(() => stepsFor(values.role), [values.role]);
+  const steps = useMemo(() => stepsFor(mode, values.role), [mode, values.role]);
   const step = steps[Math.min(stepIndex, steps.length - 1)];
 
   const setField = useCallback(<K extends FieldName>(field: K, value: FormValues[K]) => {
@@ -86,17 +88,19 @@ export function useSignUpForm() {
 
   const submit = useCallback(
     async (captcha: string) => {
-      const errors = validateStep('review', values);
+      const errors = validateStep(step, values);
       if (Object.keys(errors).length) return dispatch({ type: 'errors', errors });
       dispatch({ type: 'submitting' });
       try {
-        await signupApi.submit(buildPayload(values, captcha));
-        dispatch({ type: 'done' });
+        if (mode === 'account') {
+          await signupApi.submit(buildAccountPayload(values, captcha));
+          dispatch({ type: 'done', result: null });
+        } else dispatch({ type: 'done', result: await signupApi.complete(buildDetailsPayload(values, requestToken)) });
       } catch (error) {
         dispatch({ type: 'failed', message: error instanceof Error ? error.message : 'Something went wrong. Please try again.' });
       }
     },
-    [values],
+    [values, step, mode, requestToken],
   );
 
   return {
@@ -104,6 +108,7 @@ export function useSignUpForm() {
     errors: state.errors,
     status: state.status,
     submitError: state.submitError,
+    result: state.result,
     steps,
     step,
     stepIndex: steps.indexOf(step),

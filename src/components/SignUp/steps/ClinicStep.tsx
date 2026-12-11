@@ -19,7 +19,7 @@ const ORG_MODES: { value: OrgMode; label: string }[] = [
 /** The text of an empty dropdown tells the user why it is empty. */
 function placeholderFor(status: LookupStatus, count: number, ready: string, empty: string): string {
   if (status === 'loading') return 'Loading…';
-  if (status === 'error') return 'Could not load the list. Close and try again.';
+  if (status === 'error') return 'Could not load the list. Check your connection and refresh.';
   return count ? ready : empty;
 }
 
@@ -90,7 +90,7 @@ export function ClinicStep({ form }: { form: SignUpForm }) {
           </div>
           <p className="su-note">
             <Info size={16} aria-hidden="true" />
-            <span>After you confirm your email, you join if your email is on the clinic's own domain. Otherwise the clinic approves you. You only see that clinic's data.</span>
+            <span>Your clinic's admin (or the HealthCo team for a new organisation) verifies you. You only see that clinic's data.</span>
           </p>
         </div>
       )}

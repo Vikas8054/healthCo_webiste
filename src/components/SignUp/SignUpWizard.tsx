@@ -4,20 +4,29 @@ import { env } from '../../config/env';
 import { STEP_LABEL } from './constants';
 import { TurnstileWidget } from './TurnstileWidget';
 import { useSignUpForm } from './useSignUpForm';
+import type { ConfirmResult, FormMode } from './types';
 import { AccountStep } from './steps/AccountStep';
 import { ClinicStep } from './steps/ClinicStep';
-import { ReviewStep } from './steps/ReviewStep';
+import { RoleStep } from './steps/RoleStep';
 import { SpecialisationStep } from './steps/SpecialisationStep';
 import { SuccessStep } from './steps/SuccessStep';
 
-/** The multi-step sign-up form. All state lives in `useSignUpForm`; each step is its own component. */
-export function SignUpWizard() {
-  const form = useSignUpForm();
+interface SignUpWizardProps {
+  /** account (default): the sign-up. details: role and clinic, after the email is confirmed. */
+  mode?: FormMode;
+  requestToken?: string;
+  /** Details mode: called with the API answer once the details are sent. */
+  onDetailsDone?: (result: ConfirmResult) => void;
+}
+
+/** The sign-up form. All state lives in `useSignUpForm`; each step is its own component. */
+export function SignUpWizard({ mode = 'account', requestToken = '', onDetailsDone }: SignUpWizardProps) {
+  const form = useSignUpForm(mode, requestToken);
   const [captcha, setCaptcha] = useState('');
   const body = useRef<HTMLDivElement>(null);
-  const { step, steps, stepIndex, status, values, setField } = form;
+  const { step, steps, stepIndex, status, values, setField, result } = form;
 
-  const isReview = step === 'review';
+  const isLast = stepIndex === steps.length - 1;
   const submitting = status === 'submitting';
 
   // Each new step starts at the top of the scrolling area.
@@ -25,10 +34,14 @@ export function SignUpWizard() {
     body.current?.scrollTo({ top: 0 });
   }, [step]);
 
+  useEffect(() => {
+    if (status === 'done' && mode === 'details' && result) onDetailsDone?.(result);
+  }, [status, mode, result, onDetailsDone]);
+
   const handleSubmit = (event: FormEvent) => {
     event.preventDefault();
     if (submitting) return;
-    if (isReview) void form.submit(captcha);
+    if (isLast) void form.submit(captcha);
     else form.next();
   };
 
@@ -37,7 +50,7 @@ export function SignUpWizard() {
       <span className="su-badge">
         <Puzzle size={14} /> ReferralCo · Chrome extension
       </span>
-      {status !== 'done' && (
+      {status !== 'done' && steps.length > 1 && (
         <>
           <p className="su-progress-text">
             <span>
@@ -53,7 +66,7 @@ export function SignUpWizard() {
     </header>
   );
 
-  if (status === 'done') {
+  if (status === 'done' && mode === 'account') {
     return (
       <div className="su-form">
         {header}
@@ -69,13 +82,18 @@ export function SignUpWizard() {
       {header}
       <div className="su-body" ref={body}>
         {step === 'account' && <AccountStep form={form} />}
+        {step === 'role' && <RoleStep form={form} />}
         {step === 'clinic' && <ClinicStep form={form} />}
         {step === 'specialisation' && <SpecialisationStep form={form} />}
-        {step === 'review' && <ReviewStep form={form} />}
+        {isLast && mode === 'details' && form.submitError && (
+          <p className="su-submit-error" role="alert">
+            {form.submitError}
+          </p>
+        )}
 
         {/* Honeypot: people never see or fill this; bots do. */}
         <input className="su-honeypot" type="text" tabIndex={-1} autoComplete="off" aria-hidden="true" value={values.website} onChange={(e) => setField('website', e.target.value)} />
-        {isReview && env.turnstileSiteKey && <TurnstileWidget siteKey={env.turnstileSiteKey} onToken={setCaptcha} />}
+        {isLast && mode === 'account' && env.turnstileSiteKey && <TurnstileWidget siteKey={env.turnstileSiteKey} onToken={setCaptcha} />}
       </div>
 
       <footer className="su-foot">
@@ -89,10 +107,10 @@ export function SignUpWizard() {
         <button type="submit" className="su-btn" disabled={submitting}>
           {submitting ? (
             <>
-              <LoaderCircle size={16} className="su-spin" /> Creating your account…
+              <LoaderCircle size={16} className="su-spin" /> {mode === 'account' ? 'Creating your account…' : 'Submitting…'}
             </>
-          ) : isReview ? (
-            'Create my account'
+          ) : isLast ? (
+            mode === 'account' ? 'Sign up' : 'Submit for verification'
           ) : (
             <>
               Continue <ArrowRight size={16} />

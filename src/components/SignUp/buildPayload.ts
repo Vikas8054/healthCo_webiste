@@ -1,6 +1,6 @@
 import { clinicTypeFor } from './constants';
 import { needsLicence } from './validation';
-import type { ClinicPayload, FormValues, SignUpPayload } from './types';
+import type { AccountPayload, ClinicPayload, DetailsPayload, FormValues } from './types';
 
 function buildClinic(v: FormValues): ClinicPayload {
   if (v.clinicMode === 'existing') return { mode: 'existing', clinicId: Number(v.clinicId) };
@@ -15,18 +15,25 @@ function buildClinic(v: FormValues): ClinicPayload {
   };
 }
 
-/** Maps the form values to the body the sign-up API expects (see the API contract in the SignUpUrl repo). */
-export function buildPayload(v: FormValues, captcha: string): SignUpPayload {
-  const licence = needsLicence(v.role);
+/** Stage one: the account. Role and clinic come later, after the email is confirmed. */
+export function buildAccountPayload(v: FormValues, captcha: string): AccountPayload {
   return {
     website: v.website,
     captcha,
-    role: v.role,
     firstName: v.firstName.trim(),
     lastName: v.lastName.trim(),
     email: v.email.trim(),
     phone: v.phone.trim(),
     password: v.password,
+  };
+}
+
+/** Stage two: who they are and where they work. */
+export function buildDetailsPayload(v: FormValues, requestToken: string): DetailsPayload {
+  const licence = needsLicence(v.role);
+  return {
+    requestToken,
+    role: v.role,
     licenceBody: licence ? v.licenceBody : null,
     licenceNumber: licence ? v.licenceNumber.trim() : null,
     clinic: buildClinic(v),
