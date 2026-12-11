@@ -1,4 +1,4 @@
-import { Activity, Briefcase, HeartPulse, type LucideIcon } from 'lucide-react';
+import { Briefcase, HeartPulse, type LucideIcon } from 'lucide-react';
 import type { FormValues, Role, StepId } from './types';
 
 export interface RoleOption {
@@ -17,18 +17,12 @@ export const ROLES: RoleOption[] = [
     hint: 'General Physicians work in a General Physician clinic. No specialisation needed.',
     icon: HeartPulse,
   },
-  {
-    id: 'sp',
-    title: 'Specialist',
-    description: 'Receive referrals in your field',
-    hint: 'You will choose your specialisation in a later step.',
-    icon: Activity,
-  },
+  // Specialists are hidden until their clinics open for sign-up.
   {
     id: 'st',
     title: 'Clinic staff',
     description: "Help manage the clinic's referrals",
-    hint: 'Staff join the clinic straight away. No licence or specialisation needed.',
+    hint: 'Staff join a General Physician clinic. No licence or specialisation needed.',
     icon: Briefcase,
   },
 ];
@@ -51,7 +45,7 @@ export const SPECIALISATIONS = [
 const CLINIC_TYPE_BY_ROLE: Record<Role, string> = {
   gp: 'General Physician clinic',
   sp: 'Specialist clinic',
-  st: 'Other',
+  st: 'General Physician clinic',
 };
 
 export function clinicTypeFor(role: Role): string {
