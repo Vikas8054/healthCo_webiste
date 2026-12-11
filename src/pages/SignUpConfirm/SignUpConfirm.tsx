@@ -1,10 +1,13 @@
 import { useEffect, useRef, useState } from 'react';
-import { Link, Navigate, useSearchParams } from 'react-router-dom';
+import { Link, Navigate, useNavigate, useSearchParams } from 'react-router-dom';
 import { Check, LoaderCircle, TriangleAlert } from 'lucide-react';
 import { env } from '../../config/env';
 import { signupApi } from '../../components/SignUp/signupApi';
 import type { ConfirmResult } from '../../components/SignUp/types';
 import '../../components/SignUp/SignUp.css';
+
+/** The ReferralCo marketing page, where the extension can be downloaded. */
+const MARKETING_PATH = '/roadmap/referralco';
 
 type Result = { status: 'loading' } | { status: 'ok'; data: ConfirmResult } | { status: 'error'; message: string };
 
@@ -14,6 +17,7 @@ type Result = { status: 'loading' } | { status: 'ok'; data: ConfirmResult } | { 
  */
 export function SignUpConfirm() {
   const [params] = useSearchParams();
+  const navigate = useNavigate();
   const token = params.get('token')?.slice(0, 100) ?? '';
   const [result, setResult] = useState<Result>({ status: 'loading' });
   // React StrictMode runs effects twice in development; the link works only once, so keep one request.
@@ -32,6 +36,13 @@ export function SignUpConfirm() {
       active = false;
     };
   }, [token]);
+
+  // Once the email is confirmed, take the person to the marketing page to download the extension.
+  useEffect(() => {
+    if (result.status !== 'ok') return;
+    const timer = window.setTimeout(() => navigate(MARKETING_PATH), 3000);
+    return () => window.clearTimeout(timer);
+  }, [result.status, navigate]);
 
   if (!token) return <Navigate to="/roadmap/referralco" replace />;
 
@@ -52,7 +63,7 @@ export function SignUpConfirm() {
               <Check size={30} />
             </div>
             <h1 className="su-title">Email confirmed</h1>
-            <p className="su-lead">{result.data.message}</p>
+            <p className="su-lead">{result.data.message} Taking you to download the extension…</p>
             <a className="su-btn" href={result.data.loginUrl || env.signUpRedirectUrl}>
               Sign in to continue
             </a>
