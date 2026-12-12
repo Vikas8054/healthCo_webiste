@@ -1165,3 +1165,124 @@
     transition: none;
   }
 }
+
+/* ---------- where to go once the email is verified ---------- */
+.su-choice-label {
+  margin: 0 0 0.625rem;
+  font-size: 0.8125rem;
+  font-weight: 600;
+  color: var(--foreground);
+}
+
+.su-choices {
+  display: flex;
+  flex-direction: column;
+  gap: 0.625rem;
+  width: 100%;
+  text-align: left;
+}
+
+.su-choice {
+  display: flex;
+  align-items: center;
+  gap: 0.875rem;
+  padding: 0.875rem 1rem;
+  border: 1px solid var(--divider);
+  border-radius: 0.875rem;
+  background: #fff;
+  color: inherit;
+  text-decoration: none;
+  transition: border-color 0.2s, background-color 0.2s, box-shadow 0.2s;
+}
+
+.su-choice:hover {
+  border-color: rgba(45, 107, 255, 0.45);
+  background: var(--secondary);
+  box-shadow: 0 10px 24px -14px rgba(45, 107, 255, 0.5);
+}
+
+.su-choice:focus-visible {
+  outline: 2px solid var(--primary);
+  outline-offset: 2px;
+}
+
+.su-choice-primary {
+  border-color: rgba(45, 107, 255, 0.28);
+  background: var(--secondary);
+}
+
+.su-choice-icon {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 2.25rem;
+  height: 2.25rem;
+  border: 1px solid var(--divider);
+  border-radius: 0.625rem;
+  background: #fff;
+  color: var(--muted);
+}
+
+.su-choice-primary .su-choice-icon {
+  border-color: var(--primary);
+  background: var(--primary);
+  color: #fff;
+}
+
+.su-choice-copy {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: 0.125rem;
+  min-width: 0;
+}
+
+.su-choice-title {
+  font-size: 0.9375rem;
+  font-weight: 700;
+  line-height: 1.3;
+  color: var(--foreground);
+}
+
+.su-choice-desc {
+  font-size: 0.8125rem;
+  line-height: 1.4;
+  color: var(--muted);
+}
+
+.su-choice-arrow {
+  flex: none;
+  color: var(--muted);
+  transition: transform 0.2s, color 0.2s;
+}
+
+.su-choice:hover .su-choice-arrow {
+  color: var(--primary);
+  transform: translateX(3px);
+}
+
+.su-confirm-link {
+  margin-top: 0.875rem;
+  font-size: 0.8125rem;
+  font-weight: 600;
+  color: var(--primary);
+}
+
+.su-confirm-link:hover {
+  text-decoration: underline;
+}
+
+.su-redirect {
+  margin-top: 0.875rem;
+  font-size: 0.8125rem;
+  color: var(--muted);
+}
+
+.su-redirect-stay {
+  font-weight: 600;
+  color: var(--primary);
+}
+
+.su-redirect-stay:hover {
+  text-decoration: underline;
+}

@@ -1,4 +1,4 @@
-import { Check, Mail, MailOpen, Puzzle, Sparkles } from 'lucide-react';
+import { Check, Mail, MailOpen, Puzzle, ShieldCheck } from 'lucide-react';
 
 interface SuccessStepProps {
   email?: string;
@@ -8,22 +8,22 @@ interface SuccessStepProps {
 const NEXT_STEPS = [
   {
     icon: MailOpen,
-    title: 'Open your confirmation email',
-    desc: 'Click the verification link we just sent you.',
-  },
-  {
-    icon: Sparkles,
-    title: 'Complete your clinic profile',
-    desc: 'Sign in to the ReferralCo portal with your password.',
+    title: 'Confirm your email address',
+    desc: 'Open our message and select the confirmation link. It can be used once and expires in 24 hours.',
   },
   {
     icon: Puzzle,
-    title: 'Add the Chrome extension',
-    desc: 'Auto-fill referrals directly from the patient chart.',
+    title: 'Add the extension and complete your profile',
+    desc: 'Install ReferralCo for Chrome, sign in, and tell us your role and clinic.',
+  },
+  {
+    icon: ShieldCheck,
+    title: 'Account verification',
+    desc: 'Your clinic administrator or the HealthCo team reviews your request. We will email you once your account is active.',
   },
 ];
 
-/** After the account is created: animated confirmation state with next steps. */
+/** After the account is created: what to do next, in order. */
 export function SuccessStep({ email, firstName }: SuccessStepProps) {
   return (
     <div className="su-success">
@@ -45,19 +45,20 @@ export function SuccessStep({ email, firstName }: SuccessStepProps) {
       </div>
 
       <div className="su-anim-up su-delay-2">
-        <h2 className="su-title">{firstName ? `Check your email, ${firstName}` : 'Check your email'}</h2>
+        <h2 className="su-title">Verify your email address</h2>
         <p className="su-lead su-success-lead">
+          {firstName ? `Thank you, ${firstName}. ` : 'Thank you. '}
           {email ? (
             <>
-              We sent a confirmation link to <strong className="su-email-chip">{email}</strong>.
+              We have sent a confirmation link to <strong className="su-email-chip">{email}</strong>. Select the link in that message to continue.
             </>
           ) : (
-            'We sent you a link to confirm your address.'
+            'We have sent a confirmation link to your email address. Select the link in that message to continue.'
           )}
         </p>
       </div>
 
-      <div className="su-next-list" aria-label="Next steps">
+      <div className="su-next-list" aria-label="What happens next">
         {NEXT_STEPS.map((step, index) => (
           <div
             key={step.title}
@@ -76,7 +77,7 @@ export function SuccessStep({ email, firstName }: SuccessStepProps) {
       </div>
 
       <p className="su-success-hint su-anim-fade">
-        Didn&apos;t receive it? Check your spam or promotions folder.
+        Cannot find the message? Check your spam or promotions folder.
       </p>
     </div>
   );

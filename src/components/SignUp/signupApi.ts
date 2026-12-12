@@ -44,6 +44,6 @@ export const signupApi = {
   /** Confirms the email from the link in the message. The token goes in a POST so mail scanners that open links cannot use it up. */
   async confirm(token: string): Promise<ConfirmResult> {
     const data = await post<ConfirmResult>({ token });
-    return { ...data, message: data?.message || 'Your email is confirmed.' };
+    return { ...data, message: data?.message || 'Your email address has been confirmed.' };
   },
 };

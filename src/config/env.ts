@@ -16,10 +16,7 @@ export const env = {
   chromeStoreUrl:
     (raw.VITE_CHROME_STORE_URL ?? '').trim() ||
     'https://chromewebstore.google.com/detail/eapjlohmjfmniddibmfcmophnlfdkhck',
-  /** Where the user goes after sign-up. */
-  signUpRedirectUrl: (raw.VITE_SIGNUP_REDIRECT_URL ?? '').trim() || 'https://healthco.clinic',
-  /** Seconds to wait after the store opens, before redirecting. */
-  signUpRedirectDelay: Number(raw.VITE_SIGNUP_REDIRECT_DELAY) > 0 ? Number(raw.VITE_SIGNUP_REDIRECT_DELAY) : 6,
+
 } as const;
 
 /** True when the sign-up API is configured. Without it the site shows the waitlist card instead. */
