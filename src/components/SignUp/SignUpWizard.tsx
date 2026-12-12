@@ -12,7 +12,7 @@ interface SignUpWizardProps {
   onBack?: () => void;
 }
 
-/** The sign-up form: name, email, phone, password and the agreement. Everything after the email is confirmed happens in the portal. */
+/** The sign-up form: details and the terms, on one page. Everything after the email is confirmed happens in the portal. */
 export function SignUpWizard({ onBack }: SignUpWizardProps = {}) {
   const form = useSignUpForm();
   const [captcha, setCaptcha] = useState('');
@@ -60,7 +60,7 @@ export function SignUpWizard({ onBack }: SignUpWizardProps = {}) {
       </div>
 
       <footer className="su-foot">
-        <button type="submit" className="su-btn" disabled={submitting}>
+        <button type="submit" className="su-btn" disabled={submitting || !values.agree}>
           {submitting ? (
             <>
               <LoaderCircle size={16} className="su-spin" /> Creating your account…

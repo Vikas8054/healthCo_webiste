@@ -12,7 +12,10 @@ export interface FormValues {
 export type FieldName = keyof FormValues;
 export type FieldErrors = Partial<Record<FieldName, string>>;
 
-/** Body of POST /api/public/signup. Role, organisation and clinic are asked later, inside the portal, after the Guest signs in. */
+/**
+ * Body of POST /api/public/signup. Role, organisation, clinic and registration number are asked later, inside the portal, after the Guest signs in.
+ * The server adds the IP address and the time of acceptance.
+ */
 export interface AccountPayload {
   website: string;
   captcha: string;
@@ -21,6 +24,9 @@ export interface AccountPayload {
   email: string;
   phone: string;
   password: string;
+  /** Version of the terms text the person accepted. */
+  termsVersion: string;
+  termsAccepted: true;
 }
 
 /** Answer to the email-confirmation call. */

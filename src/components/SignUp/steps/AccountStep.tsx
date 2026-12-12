@@ -1,6 +1,8 @@
+import { useState } from 'react';
 import { PasswordField, TextField } from '../fields';
 import { formatPhone } from '../validation';
 import type { SignUpForm } from '../useSignUpForm';
+import { TermsAcceptance } from './TermsAcceptance';
 
 /** Personal details. */
 function AccountFields({ form }: { form: SignUpForm }) {
@@ -17,7 +19,10 @@ function AccountFields({ form }: { form: SignUpForm }) {
 }
 
 export function AccountStep({ form }: { form: SignUpForm }) {
-  const { values, errors, setField, submitError } = form;
+  const { submitError, values } = form;
+  // The terms appear once a valid password is typed, and then stay, so the form does not jump while editing.
+  const [showTerms, setShowTerms] = useState(false);
+  if (!showTerms && values.password.length >= 8) setShowTerms(true);
 
   return (
     <>
@@ -25,16 +30,8 @@ export function AccountStep({ form }: { form: SignUpForm }) {
       <p className="su-lead">Enter your details. We email you a link to confirm your address.</p>
 
       <AccountFields form={form} />
+      {showTerms && <TermsAcceptance form={form} />}
 
-      <label className="su-consent">
-        <input type="checkbox" checked={values.agree} onChange={(e) => setField('agree', e.target.checked)} />
-        <span>I confirm these details are correct and agree to the terms and privacy policy.</span>
-      </label>
-      {errors.agree && (
-        <p className="su-error" role="alert">
-          {errors.agree}
-        </p>
-      )}
       {submitError && (
         <p className="su-submit-error" role="alert">
           {submitError}

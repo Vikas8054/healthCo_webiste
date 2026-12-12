@@ -17,7 +17,7 @@ export function validateField(field: FieldName, v: FormValues): string {
       if (v.password.length < 8) return 'Use at least 8 characters';
       return v.password.length > 128 ? 'Use 128 characters or fewer' : '';
     case 'agree':
-      return v.agree ? '' : 'Please agree to the terms to sign up';
+      return v.agree ? '' : 'Please tick the box to accept the terms';
     default:
       return '';
   }

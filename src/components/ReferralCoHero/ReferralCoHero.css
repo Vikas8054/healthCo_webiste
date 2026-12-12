@@ -58,6 +58,6 @@
 }
 
 @media (min-width: 1024px) {
-  .rco-grid { grid-template-columns: 1.1fr 0.9fr; }
+  .rco-grid { grid-template-columns: 1fr 1fr; }
 }
-.rco-pilot { width: 100%; max-width: 28rem; justify-self: center; }
+.rco-pilot { width: 100%; max-width: 34rem; justify-self: end; }
