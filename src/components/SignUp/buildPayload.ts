@@ -11,6 +11,7 @@ export function buildAccountPayload(v: FormValues, captcha: string): AccountPayl
     email: v.email.trim(),
     phone: v.phone.trim(),
     password: v.password,
+    agree: v.agree,
     // validateAccount() has already made sure the terms are ticked.
     termsVersion: TERMS_VERSION,
     termsAccepted: true,
