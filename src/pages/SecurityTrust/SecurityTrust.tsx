@@ -1,5 +1,5 @@
 import { Link } from 'react-router-dom';
-import { ArrowLeft, ShieldCheck, BadgeCheck, Lock, Database, Check, X } from 'lucide-react';
+import { ArrowLeft, ShieldCheck, BadgeCheck, Lock, Database, Check } from 'lucide-react';
 import { FAQSection } from '../../components/FAQSection/FAQSection';
 import './SecurityTrust.css';
 
@@ -7,72 +7,68 @@ const COMPLIANCE_CARDS = [
   {
     icon: ShieldCheck,
     title: 'SOC 2 Type II',
-    status: 'In Progress',
+    status: 'Planned',
     statusClass: 'status-progress',
-    desc: 'Full encryption for Protected Health Information (PHI) at rest (AES-256) and in transit (TLS 1.2).',
+    desc: "Not yet held. Until then, every statement on this page is a documented self-attestation, and we'll walk your IT team through the evidence.",
   },
   {
     icon: BadgeCheck,
-    title: 'PIPEDA Compliant',
-    status: 'Compliant',
+    title: 'PIPEDA',
+    status: 'Built to',
     statusClass: 'status-compliant',
-    desc: 'Aligned with federal Canadian privacy standards governing electronic documents and personal data protection.',
+    desc: 'Operated to federal private-sector privacy requirements.',
   },
   {
     icon: Lock,
-    title: 'PHIPA Compliant',
-    status: 'Compliant',
+    title: 'PHIPA',
+    status: 'Built to',
     statusClass: 'status-compliant',
-    desc: "Purpose-built to support Ontario's Personal Health Information Protection Act parameters.",
+    desc: "Operated to Ontario's health privacy requirements as your clinic's authorised agent. No PHIPA certification exists — we document our controls instead.",
   },
   {
     icon: Database,
-    title: 'Data Residency',
-    status: 'Local',
+    title: 'Data residency',
+    status: 'Canada',
     statusClass: 'status-local',
-    desc: 'All clinical logs and patient database records are stored and processed entirely within Canada.',
+    desc: 'All data is stored and maintained in Canada.',
   },
 ];
 
-const COMPARISON_ROWS = [
+const CONTROL_ROWS = [
   {
-    feature: 'AES-256 & TLS 1.2 Encryption',
-    other: true,
-    healthco: true,
-    why: 'Encrypts all clinical files and communications in transit and at rest.',
+    feature: 'Encryption',
+    detail: 'AES-256 at rest, TLS 1.2+ in transit, SSL on every endpoint',
+    why: 'Protects data stored and moving between systems.',
   },
   {
-    feature: 'Dedicated PHI Isolation',
-    other: false,
-    healthco: true,
-    why: 'Strict patient data separation prevents cross-clinic log leakage.',
+    feature: 'Per-clinic isolation',
+    detail: 'Multi-tenant architecture with client-specific isolation; database locked with no routine access path',
+    why: "One clinic's data never appears in another's.",
   },
   {
-    feature: 'HIPAA & PIPEDA Compliance',
-    other: true,
-    healthco: true,
-    why: 'Guarantees complete legal compliance for US and Canadian practices.',
+    feature: 'Access & credentials',
+    detail: 'Google Secret Manager with MFA, OAuth for integrations, access policies and IP blocklists, 24/7 automated monitoring and alerting',
+    why: 'Credentials for your systems are vaulted and watched.',
   },
   {
-    feature: 'Audit Log Exporting',
-    other: false,
-    healthco: true,
-    why: 'Enables administrators to inspect clinical access logs on demand.',
+    feature: 'Full audit trail',
+    detail: 'Every action by a person or AI agent logged and attributable, visible to your team inside HealthCo',
+    why: "Answers 'who did this, and when?' for any record.",
   },
 ];
 
 const FAQS = [
   {
-    q: 'Is HealthCo HIPAA and PIPEDA compliant?',
-    a: 'Yes. HealthCo is fully compliant with HIPAA (US) and PIPEDA/PHIPA (Canada). We sign Business Associate Agreements (BAAs) with all clinical groups during onboarding.',
+    q: 'Are you PHIPA and PIPEDA compliant?',
+    a: "We are built and operated to PHIPA and PIPEDA requirements. No certification exists for PHIPA, so we don't claim one — we document our controls and walk your IT provider through them. HIPAA is a US law and doesn't apply to Canadian clinics.",
   },
   {
     q: 'Where is our patient data stored?',
-    a: 'All clinical logs and patient database records are stored and processed entirely within Canada, meeting data residency requirements for regulated healthcare organizations.',
+    a: 'In Canada. HealthCo is hosted on Google Cloud in a Canadian region with encryption at rest. Our subprocessors are named and we hold data processing agreements with each — the list is available on request.',
   },
   {
-    q: 'How does the EMR synchronization work securely?',
-    a: 'We connect bi-directionally using secure FHIR v4 APIs or HTTPS database bridges, applying TLS 1.3 encryption and IP-whitelisted endpoint permissions.',
+    q: 'How does the RIS sync work?',
+    a: 'Your clinic signs an agreement naming HealthCo as its authorised agent for appointment data and provisions one account for us. We sync appointment data and technician schedules only — never reports, images or clinical documents — and log every action to the person or agent who took it.',
   },
 ];
 
@@ -88,15 +84,15 @@ export function SecurityTrust() {
           <div className="security-header">
             <div className="hero-badge">
               <ShieldCheck size={14} />
-              <span>Trust Center</span>
+              <span>Security &amp; Privacy</span>
             </div>
 
             <h1>
-              Clinical-Grade<br />
-              <span className="text-primary">Security &amp; Privacy</span>
+              Your patients' data<br />
+              <span className="text-primary">stays in Canada.</span>
             </h1>
 
-            <p>We protect clinical data with gold-standard security frameworks, maintaining full compliance with US and Canadian healthcare laws.</p>
+            <p>HealthCo is built and operated to PHIPA and PIPEDA requirements. Your clinic remains the health information custodian; we act as your authorised agent under a signed agreement — and we'll show you exactly how we protect the data.</p>
           </div>
         </div>
 
@@ -116,22 +112,22 @@ export function SecurityTrust() {
         <div className="container">
           <div className="security-table-card">
             <div className="security-table-header">
-              <span>Detailed Security Comparison</span>
-              <span className="security-table-badge">FHIR v4 Security Approved</span>
+              <span>How we protect your data</span>
+              <span className="security-table-badge">Self-attested · evidence on request</span>
             </div>
 
             <div className="security-table">
               <div className="security-table-row security-table-head">
-                <span>Security Feature</span>
-                <span>Other Platforms</span>
-                <span>HealthCo OS</span>
-                <span>Why It Matters For PHI Integrity</span>
+                <span>Control</span>
+                <span>Status</span>
+                <span>How <span className="brand-name">HealthCo</span> does it</span>
+                <span>Why it matters</span>
               </div>
-              {COMPARISON_ROWS.map((r) => (
+              {CONTROL_ROWS.map((r) => (
                 <div className="security-table-row" key={r.feature}>
                   <span className="security-feature-name">{r.feature}</span>
-                  <span>{r.other ? <Check size={16} /> : <X size={16} className="security-x" />}</span>
-                  <span><span className="security-check-circle"><Check size={12} /></span></span>
+                  <span><span className="security-check-circle"><Check size={12} /></span> In place</span>
+                  <span className="security-why">{r.detail}</span>
                   <span className="security-why">{r.why}</span>
                 </div>
               ))}

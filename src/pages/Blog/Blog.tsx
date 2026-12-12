@@ -4,28 +4,28 @@ import './Blog.css';
 
 const POSTS = [
   {
-    tag: 'Patient Communication',
+    tag: 'Access Index',
     readTime: '5 min read',
-    title: 'How AI Voice Agents Cut Patient No-Show Rates by 74%',
-    desc: 'Discover how multi-site diagnostic clinics are using empathetic, ultra-low latency voice agents to follow up on cancellations and recover idle scanner hours.',
-    author: 'James Alcott',
-    role: 'Head of Clinical AI, HealthCo',
+    title: 'What happens when a patient calls an Ontario imaging clinic at 7:40am',
+    desc: "We phone community imaging clinics at five times across the week, as a patient would. Here's what the HealthCo Access Index found — by province, time of day and language.",
+    author: 'Anurag Gehlawat',
+    role: 'Co-founder & CEO, HealthCo',
   },
   {
-    tag: 'Referral Intake',
-    readTime: '7 min read',
-    title: 'The Hidden Cost of Fax Queues: Automating Referral Triage',
-    desc: 'Manual fax triage is costing clinical practices millions in lost referrals and administrative overhead. Here is how to automate your fax pipeline.',
-    author: 'Sarah Mitchell, MHA',
-    role: 'Director of Clinical Operations, Huron Gastro',
-  },
-  {
-    tag: 'EHR / EMR Sync',
+    tag: 'Referral AI',
     readTime: '6 min read',
-    title: 'Why EHR Synchronization is the Foundation of Modern Clinic Operations',
-    desc: 'Explore why point-solutions that do not sync bi-directionally with your EHR ledger introduce more errors than faxes.',
-    author: 'Robert Carter, MD',
-    role: 'Founder & Chief Surgeon, Cascade Orthopedics',
+    title: 'From fax to booked in five minutes: inside the referral pathway',
+    desc: 'Fax is still how most requisitions reach a Canadian imaging clinic. Why the day-and-a-half wait matters more to referring offices than you think — and how to close it.',
+    author: 'Ishaan Suri',
+    role: 'Co-founder & COO, HealthCo',
+  },
+  {
+    tag: 'Online Booking',
+    readTime: '6 min read',
+    title: "Why imaging clinics couldn't offer online booking — until now",
+    desc: "Dental and physio clinics put a booking button on their websites years ago. Imaging couldn't, because a wrong slot means a wasted room or an unprepared patient. Here's what changed.",
+    author: 'Anurag Gehlawat',
+    role: 'Co-founder & CEO, HealthCo',
   },
 ];
 
@@ -40,15 +40,15 @@ export function Blog() {
         <div className="blog-header">
           <div className="hero-badge">
             <Sparkles size={14} />
-            <span>Insights &amp; Knowledge</span>
+            <span>Insights</span>
           </div>
 
           <h1>
-            Operational Intelligence<br />
-            <span className="text-primary">&amp; Healthcare AI</span>
+            Patient access in<br />
+            <span className="text-primary">Canadian imaging.</span>
           </h1>
 
-          <p>Read our latest articles on clinical workflow automation, EHR synchronization patterns, and reducing administrative burnout.</p>
+          <p>What we learn calling, measuring and running front desks at community imaging clinics in Ontario, Alberta and BC.</p>
         </div>
 
         <div className="blog-grid">

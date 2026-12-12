@@ -41,10 +41,10 @@ export function Footer() {
         <div className="footer-grid">
           <div className="footer-brand">
             <Link to="/" className="footer-logo">
-              <img src="/Healthcologo_2.png" alt="Health.Co Logo" height="40" style={{ height: '40px', width: 'auto' }} />
+              <img src="/Healthcologo_2.png" alt="HealthCo" height="40" style={{ height: '40px', width: 'auto' }} />
             </Link>
             <p className="footer-desc">
-              The AI-powered operating system for modern healthcare organizations.
+              The operating partner for Canadian community diagnostic imaging clinics — software your team runs, or work we do on your behalf.
             </p>
             <div className="footer-socials">
               <a href="#" aria-label="X (Twitter)"><XIcon /></a>
@@ -56,30 +56,30 @@ export function Footer() {
           <div className="footer-links">
             <h4>Platform</h4>
             <ul>
-              <li><Link to="/platform/scheduling-ai">Appointments</Link></li>
+              <li><Link to="/platform/scheduling-ai">Intelligent Calendar</Link></li>
               <li><Link to="/platform/referral-intake">Referral AI</Link></li>
               <li><Link to="/platform/voice-ai">Voice AI</Link></li>
-              <li><Link to="/platform/patient-comms">Patient Management</Link></li>
-              <li><a href="#">Analytics</a></li>
+              <li><Link to="/platform/patient-comms">Communication Suite</Link></li>
+              <li><Link to="/platform">Today Board &amp; Reporting</Link></li>
             </ul>
           </div>
 
           <div className="footer-links">
             <h4>Solutions</h4>
             <ul>
-              <li><Link to="/platform/scheduling-ai">Calendar AI</Link></li>
-              <li><Link to="/platform/referral-intake">Referral AI</Link></li>
-              <li><Link to="/platform/voice-ai">Voice AI</Link></li>
-              <li><Link to="/platform/patient-comms">Patient Comm</Link></li>
-              <li><Link to="/solutions/self-serve-platform" className="text-primary font-bold">Solutions Hub</Link></li>
+              <li><Link to="/solutions/self-serve-platform">Self-Serve Platform</Link></li>
+              <li><Link to="/solutions/managed-intake">Managed Operations</Link></li>
+              <li><Link to="/roadmap/integrations">Integrations</Link></li>
+              <li><Link to="/roadmap/kiosks">Self Check-in Kiosk</Link></li>
+              <li><Link to="/resources/roi-calculator">Value Calculator</Link></li>
             </ul>
           </div>
 
           <div className="footer-links">
             <h4>Resources</h4>
             <ul>
-              <li><Link to="/resources/blog">Blog</Link></li>
-              <li><Link to="/resources/customers">Case Studies</Link></li>
+              <li><Link to="/resources/blog">Insights</Link></li>
+              <li><Link to="/resources/customers">Results</Link></li>
             </ul>
           </div>
 
@@ -87,6 +87,8 @@ export function Footer() {
             <h4>Company</h4>
             <ul>
               <li><Link to="/contact">Contact Us</Link></li>
+              <li><Link to="/resources/security">Security &amp; Privacy</Link></li>
+              <li><Link to="/resources/security">PHIPA &amp; PIPEDA</Link></li>
             </ul>
           </div>
         </div>
@@ -94,9 +96,8 @@ export function Footer() {
         <div className="footer-row">
           <div className="footer-legal">
             <a href="#">Privacy Policy</a>
-            <a href="#">Terms of Service</a>
-            <a href="#">Security</a>
-            <a href="#">HIPAA Compliance</a>
+            <a href="https://help.healthco.ai/tnc" target="_blank" rel="noopener noreferrer">Terms of Service</a>
+            <Link to="/resources/security">Security</Link>
           </div>
           {subscribed ? (
             <div className="footer-newsletter-success">
@@ -104,17 +105,18 @@ export function Footer() {
             </div>
           ) : (
             <form className="footer-newsletter" onSubmit={handleSubscribe}>
-              <input type="email" placeholder="Enter email for newsletter" aria-label="Email address" required />
+              <input type="email" placeholder="Work email — Access Index &amp; product updates" aria-label="Email address" required />
               <button type="submit">Subscribe</button>
+              <small className="footer-consent">By subscribing you agree to receive emails from HealthCo. Unsubscribe anytime.</small>
             </form>
           )}
         </div>
 
         <div className="footer-bottom">
-          <p>© 2026 Health.Co. All rights reserved.</p>
+          <p>© 2026 HealthCo. All rights reserved.</p>
           <div className="footer-compliance">
             <ShieldCheck size={14} />
-            <span>SOC2 &amp; HIPAA Compliant</span>
+            <span>Data held in Canada · Built and operated to PHIPA &amp; PIPEDA requirements</span>
           </div>
         </div>
       </div>

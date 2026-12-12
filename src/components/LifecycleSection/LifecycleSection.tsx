@@ -1,59 +1,59 @@
 import { useState } from 'react';
 import { Link } from 'react-router-dom';
-import { FileText, Phone, Calendar, Database, BarChart3, Layers } from 'lucide-react';
+import { FileText, Phone, Calendar, Tablet, MessageSquare, BarChart3 } from 'lucide-react';
 import './LifecycleSection.css';
 
 const TABS = [
   {
     key: 'pre-visit',
-    label: 'Pre-Visit Pipelines',
+    label: 'Before the visit',
     cards: [
       {
         icon: FileText,
         title: 'Referral AI',
-        desc: 'Scans and extracts incoming referral forms and faxes using specialized medical NLP, translating them into structured EHR logs.',
-        benefit: '1.2s Triage Speed',
+        desc: 'Turns faxed and PDF requisitions into structured referrals, queued for staff approval, then sends the patient a one-time booking link.',
+        benefit: '~5 min fax to booked',
         href: '/platform/referral-intake',
       },
       {
         icon: Phone,
         title: 'Voice AI Receptionist',
-        desc: 'Automates patient hotlines and receptionist tasks with a warm, low-latency conversational agent that schedules slots.',
-        benefit: '24/7 Front-desk uptime',
+        desc: 'Answers every call in 14+ languages, books straight into your calendar and escalates to your team on rules you set.',
+        benefit: '24/7 call coverage',
         href: '/platform/voice-ai',
       },
       {
         icon: Calendar,
-        title: 'Intelligent Scheduling',
-        desc: 'Aligns provider calendars, clinical parameters, and patient requirements to build optimized weekly schedules.',
-        benefit: '85% Completion Rate',
+        title: 'Intelligent Calendar',
+        desc: 'Encodes modality rules, rooms, staff, prep windows and requisition prerequisites so every slot offered is one you can deliver.',
+        benefit: 'Only valid slots offered',
         href: '/platform/scheduling-ai',
       },
     ],
   },
   {
     key: 'clinical-sync',
-    label: 'Clinical Sync',
+    label: 'Day of the visit',
     cards: [
       {
-        icon: Database,
-        title: 'Seamless Integration to any EHR',
-        desc: 'Ensures real-time FHIR and HL7 database compatibility directly mapping clinical logs back to your EHR with seamless integration.',
-        benefit: '99.9% Sync Accuracy',
-        href: '/roadmap/integrations',
+        icon: Tablet,
+        title: 'Self Check-in Kiosk',
+        desc: 'Patients check in in their own language and are called to the right room aloud.',
+        benefit: 'Waiting room runs itself',
+        href: '/roadmap/kiosks',
+      },
+      {
+        icon: MessageSquare,
+        title: 'Communication Suite',
+        desc: 'Confirmations, prep reminders at one week, 48 hours and 24 hours, and no-show recovery.',
+        benefit: 'Prepared patients',
+        href: '/platform/patient-comms',
       },
       {
         icon: BarChart3,
-        title: 'Operational Insights',
-        desc: 'Real-time command center that visualizes AI productivity, resource utilization, and patient flow analytics for immediate operational decisions.',
-        benefit: 'Real-time Dashboard Access',
-        href: '/platform',
-      },
-      {
-        icon: Layers,
-        title: 'Resource Planner',
-        desc: 'Autonomously manages staff schedules, room allocation, and equipment deployment, optimizing clinic operations.',
-        benefit: '24/7 Resource availability',
+        title: 'Today Board',
+        desc: 'Bookings, calls and referrals on one screen — every action logged and attributable.',
+        benefit: 'Full audit trail',
         href: '/platform',
       },
     ],
@@ -68,10 +68,10 @@ export function LifecycleSection() {
     <section id="lifecycle-spine" className="lifecycle-section">
       <div className="container">
         <div className="lifecycle-header">
-          <span className="lifecycle-subtitle">THE LIFECYCLE ORGANIZING SPINE</span>
-          <h2>One unified flow, Pre-Visit to EHR Completion.</h2>
+          <span className="lifecycle-subtitle">THE REFERRAL PATHWAY</span>
+          <h2>From requisition to scanned patient — one connected flow.</h2>
           <p className="lifecycle-desc">
-            Unlike competitor point solutions, Health.Co structures the entire clinical operations loop. Select a lifecycle phase below:
+            HealthCo works in the administrative corridor between a requisition being sent and a patient being scanned — where nearly all the waste, lost revenue and patient frustration lives. Select a phase:
           </p>
           <div className="lifecycle-tabs">
             {TABS.map((tab) => (

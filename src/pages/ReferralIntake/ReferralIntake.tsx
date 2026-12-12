@@ -2,27 +2,31 @@ import { ReferralHero } from '../../components/ReferralHero/ReferralHero';
 import { ReferralWalkthrough } from '../../components/ReferralWalkthrough/ReferralWalkthrough';
 import { TestimonialsSection } from '../../components/TestimonialsSection/TestimonialsSection';
 
-const REFERRAL_TESTIMONIALS = [
+const REFERRAL_PROOF = [
   {
-    name: 'David Ross',
-    role: 'Director of Intake — Apex Specialty Clinic',
-    quote: 'Referral AI has completely eliminated manual faxes. We parse PDFs in seconds and match them with existing records with 99% accuracy.',
+    name: "3,308 documents",
+    quote: "Faxes and PDFs processed at one Brampton clinic since Referral AI launched in June 2026 — 2,464 of them true referrals.",
+    role: "Brampton, ON · Jun–Aug 2026 · platform data",
+    tag: "Platform data"
   },
   {
-    name: 'Dr. Clara Alvarez',
-    role: 'EMR Lead Architect — Unity Health Group',
-    quote: 'The patient entity matching algorithm is exceptionally secure. It automatically prevents duplicate record creation in our EHR ledger.',
+    name: "~5 minutes",
+    quote: "From referral received to booked appointment, down from up to one business day.",
+    role: "Brampton, ON · Jun–Aug 2026 · platform data",
+    tag: "Platform data"
   },
   {
-    name: 'Sophie G.',
-    role: 'Lead Intake Registrar — Crestview Ortho',
-    quote: 'No more transcription errors or scanning paper signatures. The OCR parses and structures incoming fax text perfectly.',
+    name: "10 minutes saved",
+    quote: "Per referral reviewed, compared with keying the requisition by hand.",
+    role: "Brampton, ON · internal estimate",
+    tag: "Internal estimate"
   },
   {
-    name: 'James Vance',
-    role: 'Operations Chief — Tri-State Rehabilitation',
-    quote: 'Triage automation prioritizes urgent spine cases instantly. Our referral-to-treatment delay dropped by nearly 3 days.',
-  },
+    name: "Human checkpoint",
+    quote: "Every extracted referral is reviewed by a named staff member before anything books — and every step is logged and attributable.",
+    role: "How Referral AI is designed",
+    tag: "By design"
+  }
 ];
 
 export function ReferralIntake() {
@@ -30,7 +34,7 @@ export function ReferralIntake() {
     <>
       <ReferralHero />
       <ReferralWalkthrough />
-      <TestimonialsSection testimonials={REFERRAL_TESTIMONIALS} />
+      <TestimonialsSection testimonials={REFERRAL_PROOF} eyebrow="MEASURED AT A LIVE CLINIC" heading="What Referral AI has done so far" />
     </>
   );
 }

@@ -2,19 +2,22 @@ import { useMemo, useState } from 'react';
 import { Calculator, Sparkles, TrendingUp, CheckCircle2, ArrowRight } from 'lucide-react';
 import './ROICalculatorSection.css';
 
-// Constants reverse-engineered from the live calculator's outputs at two
-// known slider positions — both scenarios solve exactly against these:
-// hoursSaved = sites*hoursPerSite*0.775 + referrals*0.25
-// reclaimedVisits = referrals*(noShow/100)*0.78 (the stated "78% vacancy recovery rate")
-// $24/hr coordinator payroll, $45/reclaimed visit, $1,450/site licensing.
-const HOURS_PER_SITE_FACTOR = 0.775;
-const FAX_HOURS_PER_REFERRAL = 0.25; // "faxes take 15 mins to process"
-const VACANCY_RECOVERY_RATE = 0.78;
-const COORDINATOR_HOURLY_RATE = 24;
-const REVENUE_PER_VISIT = 45;
-const LICENSING_RATE_PER_SITE = 1450;
+// Formula from the HealthCo content handover (per site, per month):
+// zeroTouch = apptsPerDay x 22 x 0.15
+// hours = (zeroTouch x 5 + referrals x 10) / 60
+// staffValue = hours x 21.63
+// afterHoursAppts = zeroTouch x afterHoursShare ; afterHoursRev = afterHoursAppts x 45
+// fee = 1,990 per location ; net = (staffValue + afterHoursRev - fee) x locations
+// ratio = (staffValue + afterHoursRev) / fee
+const WORKING_DAYS = 22;
+const ONLINE_SHARE = 0.15;
+const MIN_PER_BOOKING = 5;
+const MIN_PER_REFERRAL = 10;
+const STAFF_HOURLY_COST = 21.63;
+const REVENUE_PER_APPT = 45;
+const FEE_PER_LOCATION = 1990;
 
-type SliderKey = 'sites' | 'hoursPerSite' | 'referrals' | 'noShow';
+type SliderKey = 'sites' | 'apptsPerDay' | 'referrals' | 'afterHours';
 
 const SLIDERS: {
   key: SliderKey;
@@ -26,15 +29,15 @@ const SLIDERS: {
   maxLabel: string;
   suffix: (v: number) => string;
 }[] = [
-  { key: 'sites', label: 'Active Practice Sites', min: 1, max: 15, default: 6, minLabel: '1 site', maxLabel: '15 sites', suffix: (v) => `${v} Locations` },
-  { key: 'hoursPerSite', label: 'Weekly Schedulers Administrative Hours (per site)', min: 10, max: 80, default: 10, minLabel: '10 hours', maxLabel: '80 hours', suffix: (v) => `${v} hrs / week` },
-  { key: 'referrals', label: 'Monthly Inbound Referrals (faxes & orders)', min: 50, max: 1800, default: 50, minLabel: '50 faxes', maxLabel: '1,800 faxes', suffix: (v) => `${v} / month` },
-  { key: 'noShow', label: 'Current Slot Cancellation / No-Show Rate', min: 3, max: 30, default: 3, minLabel: '3% (low)', maxLabel: '30% (high)', suffix: (v) => `${v}%` },
+  { key: 'sites', label: 'Clinic locations', min: 1, max: 15, default: 1, minLabel: '1', maxLabel: '15', suffix: (v) => (v === 1 ? '1 location' : `${v} locations`) },
+  { key: 'apptsPerDay', label: 'Bookable appointments per day, per site (excl. walk-in X-ray)', min: 25, max: 250, default: 80, minLabel: '25', maxLabel: '250', suffix: (v) => `${v} / day` },
+  { key: 'referrals', label: 'Faxed referrals per month, per site', min: 50, max: 1800, default: 400, minLabel: '50', maxLabel: '1,800', suffix: (v) => `${v.toLocaleString('en-CA')} / month` },
+  { key: 'afterHours', label: 'Share of booking demand outside opening hours', min: 10, max: 40, default: 30, minLabel: '10%', maxLabel: '40%', suffix: (v) => `${v}%` },
 ];
 
 function formatMoney(n: number) {
   const sign = n < 0 ? '-' : '';
-  return `${sign}$${Math.abs(Math.round(n)).toLocaleString()}`;
+  return `${sign}C$${Math.abs(Math.round(n)).toLocaleString('en-CA')}`;
 }
 
 export function ROICalculatorSection() {
@@ -43,14 +46,20 @@ export function ROICalculatorSection() {
   );
 
   const results = useMemo(() => {
-    const { sites, hoursPerSite, referrals, noShow } = values;
-    const hoursSaved = Math.round(sites * hoursPerSite * HOURS_PER_SITE_FACTOR + referrals * FAX_HOURS_PER_REFERRAL);
-    const staffLaborSavings = hoursSaved * COORDINATOR_HOURLY_RATE;
-    const reclaimedVisits = Math.round(referrals * (noShow / 100) * VACANCY_RECOVERY_RATE);
-    const reclaimedRevenue = reclaimedVisits * REVENUE_PER_VISIT;
-    const licensingCost = sites * LICENSING_RATE_PER_SITE;
+    const { sites, apptsPerDay, referrals, afterHours } = values;
+    const zeroTouch = apptsPerDay * WORKING_DAYS * ONLINE_SHARE;
+    const hoursPerSite = (zeroTouch * MIN_PER_BOOKING + referrals * MIN_PER_REFERRAL) / 60;
+    const staffValuePerSite = hoursPerSite * STAFF_HOURLY_COST;
+    const afterHoursApptsPerSite = zeroTouch * (afterHours / 100);
+    const afterHoursRevPerSite = afterHoursApptsPerSite * REVENUE_PER_APPT;
+
+    const hoursSaved = Math.round(hoursPerSite * sites);
+    const staffLaborSavings = staffValuePerSite * sites;
+    const reclaimedVisits = Math.round(afterHoursApptsPerSite * sites);
+    const reclaimedRevenue = afterHoursRevPerSite * sites;
+    const licensingCost = FEE_PER_LOCATION * sites;
     const netGain = staffLaborSavings + reclaimedRevenue - licensingCost;
-    const roiYield = licensingCost > 0 ? (staffLaborSavings + reclaimedRevenue) / licensingCost : 0;
+    const roiYield = (staffValuePerSite + afterHoursRevPerSite) / FEE_PER_LOCATION;
 
     return { hoursSaved, staffLaborSavings, reclaimedVisits, reclaimedRevenue, licensingCost, netGain, roiYield };
   }, [values]);
@@ -68,8 +77,8 @@ export function ROICalculatorSection() {
               <Calculator size={20} />
             </div>
             <div>
-              <h3>HealthCo Yield &amp; ROI Calculator</h3>
-              <p>Benchmark potential hours saved and reclaimed diagnostic capacity instantly.</p>
+              <h3>Value Calculator</h3>
+              <p>Estimate staff time returned and after-hours bookings captured, using your own numbers.</p>
             </div>
           </div>
 
@@ -103,58 +112,57 @@ export function ROICalculatorSection() {
           <div className="roi-note">
             <CheckCircle2 size={16} className="roi-note-icon" />
             <p>
-              Projections are computed using real partner benchmarks: faxes take 15 mins to process, 70%
-              scheduling phone loop reduction, 78% vacancy recovery rate, and standard $24/hr coordinator payroll.
+              Assumptions, from HealthCo data at a live Ontario clinic (Jan–Aug 2026): 5 minutes of staff time per booking taken without a call; 10 minutes saved per referral reviewed; C$21.63/hour loaded staff cost (C$45,000/year); C$45 average exam revenue per appointment; 15% of bookings moving to online, voice or link. Your fee schedule and staffing will differ — this is an estimate, not a guarantee.
             </p>
           </div>
         </div>
 
         <div className="roi-card roi-output">
           <div className="roi-output-header">
-            <span className="roi-output-label">ESTIMATED MONTHLY YIELD</span>
+            <span className="roi-output-label">ESTIMATED MONTHLY VALUE</span>
             <span className="roi-ai-badge">
-              <Sparkles size={11} /> AI-OPTIMIZED
+              <Sparkles size={11} /> YOUR INPUTS
             </span>
           </div>
 
-          <p className="roi-gain-label">Total Net Practice Gain</p>
+          <p className="roi-gain-label">Estimated monthly value, net of HealthCo fees</p>
           <p className="roi-gain-value">
-            {formatMoney(results.netGain)}
-            <span>/mo</span>
+            {results.netGain < 0 ? 'Talk to us' : formatMoney(results.netGain)}
+            {results.netGain >= 0 && <span>/mo</span>}
           </p>
           <p className="roi-gain-sub">
-            <TrendingUp size={14} /> Saves {results.hoursSaved} staff hours monthly
+            <TrendingUp size={14} /> Returns about {results.hoursSaved.toLocaleString('en-CA')} staff hours a month
           </p>
 
           <div className="roi-breakdown">
             <div className="roi-breakdown-row">
-              <span>Staff labor savings value</span>
+              <span>Staff time value</span>
               <span>{formatMoney(results.staffLaborSavings)}/mo</span>
             </div>
             <div className="roi-breakdown-row roi-positive">
-              <span>Reclaimed slot revenue ({results.reclaimedVisits} visits)</span>
+              <span>After-hours bookings captured ({results.reclaimedVisits} appointments)</span>
               <span>+{formatMoney(results.reclaimedRevenue)}/mo</span>
             </div>
             <div className="roi-breakdown-row">
-              <span>Software Licensing cost</span>
+              <span>HealthCo Pro Voice (C$1,990 × locations)</span>
               <span>-{formatMoney(results.licensingCost)}/mo</span>
             </div>
           </div>
 
           <div className="roi-guarantee">
             <div>
-              <p className="roi-guarantee-label">ROI GUARANTEE</p>
-              <p className="roi-guarantee-sub">Based on licensed value</p>
+              <p className="roi-guarantee-label">VALUE-TO-FEE RATIO</p>
+              <p className="roi-guarantee-sub">Estimate from your inputs</p>
             </div>
             <div className="roi-guarantee-value">
               <p>{results.roiYield.toFixed(1)}x</p>
-              <span>ROI YIELD</span>
+              <span>ESTIMATE</span>
             </div>
           </div>
 
-          <button className="roi-cta">
-            Secure your {results.roiYield.toFixed(1)}x ROI Guarantee <ArrowRight size={16} />
-          </button>
+          <a href="/contact" className="roi-cta">
+            Get my free Report Card <ArrowRight size={16} />
+          </a>
         </div>
       </div>
     </section>

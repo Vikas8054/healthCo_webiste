@@ -2,23 +2,30 @@ import { Layers } from 'lucide-react';
 import { RoadmapItemHero } from '../../components/RoadmapItemHero/RoadmapItemHero';
 
 const FEATURES = [
-  'Pre-configured LLM rules matching specific specialty fields',
-  'Specialized symptom extraction (e.g. orthopedic vs gastroenterology fields)',
-  'Integration templates mapped to specialty EHR modules',
-  'Optimized patient pathways for modalities like Ultrasound, MRI, CT',
+  'Monthly owner report, emailed automatically, in dollars',
+  'Daily work-saved summary for front-desk staff',
+  'Utilisation, no-show and throughput trends by site',
+  'Built on the Today Board data your team already sees',
 ];
 
 export function SpecialtyWorkflowPacks() {
   return (
     <RoadmapItemHero
       icon={Layers}
-      badge="EHR Specialty Workflow Packs"
-      titleLine1="Pre-Mapped"
-      titleLine2="Specialty Rules"
-      description="Boost clinical efficiency with rules pre-configured for your specialty registry. No setup required to begin routing diagnostics and specialized procedures."
+      badge="Owner Reports · Next on the roadmap"
+      titleLine1="See the value"
+      titleLine2="without a meeting."
+      description={'Two reports on our near-term roadmap: an automatic, dollar-denominated monthly report for clinic owners, and a daily work-saved summary for the front desk — for example, "your assistant handled 61 calls and 14 rebookings for you today."'}
       features={FEATURES}
-      target="Q1 2027 Launch"
-      productName="EHR Specialty Workflow Packs"
+      card={{
+        statusLabel: 'Status:',
+        statusValue: 'Next on the roadmap · date TBC',
+        heading: 'Get notified',
+        blurb: "Enter your work email and we'll tell you when owner reports go live.",
+        button: 'Notify me',
+        successTitle: "You're on the list!",
+        successText: "We'll let {email} know when owner reports go live.",
+      }}
     />
   );
 }

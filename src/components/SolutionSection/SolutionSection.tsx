@@ -1,99 +1,118 @@
 import { useEffect, useRef, useState } from 'react';
-import { Phone, FileText, UserCheck, MessageSquare, TrendingUp, X, Check, ArrowRight } from 'lucide-react';
+import { Phone, FileText, Share2, UserCheck, MessageSquare, TrendingUp, X, Check, ArrowRight } from 'lucide-react';
 import './SolutionSection.css';
 
 const STEPS = [
   {
     icon: Phone,
     title: 'Voice AI',
-    badge: 'Voice transcription',
+    badge: '24/7 receptionist',
     accent: '#10b981',
     accentBg: '#ecfdf5',
-    desc: "Health.Co's conversational Voice AI answers calls 24/7, schedules appointments, and handles reminders with human-like empathy.",
+    desc: 'Answers every call, day or night, in 14+ languages. Books, reschedules and cancels directly in your calendar, answers prep and directions questions, and escalates to your team on rules you set.',
     without: [
-      { title: 'Busy Hotline Queues', desc: 'Patients wait on hold or get dropped, leading to a 35% drop-off rate.' },
-      { title: 'Manual Reminders', desc: 'Schedulers spend 3+ hours daily making outreach calls that end in voicemail.' },
-      { title: 'No After-Hours Support', desc: 'Patients cannot schedule or verify appointments outside of clinic hours.' },
+      { title: 'Saturated morning lines', desc: 'At 7:40am callers outnumber staff; the overflow hangs up and is never counted.' },
+      { title: 'Prep questions all day', desc: 'Staff repeat fasting and full-bladder instructions call after call.' },
+      { title: 'No after-hours booking', desc: 'From 5pm to 8am calls go to voicemail — or to another clinic.' },
     ],
     withHealth: [
-      { title: '24/7 Empathetic Response', desc: 'Conversational Voice AI answers calls instantly, resolving queries in real-time.' },
-      { title: 'Smart Outbound Outreach', desc: 'Autonomously checks compliance and delivers pre-procedure fasting advice.' },
-      { title: 'Instant Voice Booking', desc: 'Patients can reschedule their slot live via phone call with immediate sync.' },
+      { title: 'Every call answered', desc: 'Up to 20 calls at once, 24/7/365, in English, French, Punjabi, Hindi and more.' },
+      { title: 'Prep answered correctly', desc: 'Exam-specific preparation, hours and directions, every time.' },
+      { title: 'Books into your calendar', desc: 'Through the same rules-safe path as online booking — what it commits to, you can deliver.' },
     ],
   },
   {
     icon: FileText,
     title: 'Referral AI',
-    badge: 'Automated parsing',
+    badge: 'Fax to booked',
     accent: '#ef4444',
     accentBg: '#fef2f2',
-    desc: 'AI/OCR extracts patient data from PDFs, scanned faxes, and medical records with 99.8% parsing accuracy.',
+    desc: 'Reads faxed and PDF requisitions — handwritten ones included — extracts patient, exam, prep and referring physician, and queues each for a quick staff review. On approval the patient gets a one-time booking link.',
     without: [
-      { title: 'Manual Referral Intake', desc: 'Staff manually transcribes data from faxes and scanned PDFs, creating delays.' },
-      { title: 'Error-Prone Triaging', desc: 'Misread doctor notes or missing fields cause intake mistakes and delays.' },
-      { title: 'Disconnected EHR Systems', desc: 'Manual copy-pasting of patient records between disconnected platforms.' },
+      { title: 'Fax tray backlog', desc: 'Requisitions wait for someone to read and key them.' },
+      { title: 'Phone tag', desc: 'Staff call, the patient misses it, staff call again.' },
+      { title: 'Referrers notice', desc: 'Offices send patients to whichever clinic books fastest.' },
     ],
     withHealth: [
-      { title: '99.8% AI Intake Accuracy', desc: 'Instant OCR extraction extracts clinical details automatically from PDFs.' },
-      { title: 'Clinical Data Validation', desc: 'Intelligently checks files for required fields and signatures before routing.' },
-      { title: 'Referral Dashboard', desc: 'Track intake progress and receive automated confirmation receipts.' },
+      { title: 'Extracted in seconds', desc: 'Demographics, modality, exam, prep and clinical notes pulled from the document.' },
+      { title: 'Your staff approve', desc: 'A named person reviews every referral before it books.' },
+      { title: 'Patient books themselves', desc: 'A one-time SMS or email link — about five minutes end to end.' },
+    ],
+  },
+  {
+    icon: Share2,
+    title: 'ReferralCo',
+    badge: 'Referrer booking',
+    accent: '#14b8a6',
+    accentBg: '#f0fdfa',
+    desc: "Lets a referring office book the patient straight into your clinic's calendar while they're still in the room — or send a one-time booking link. Free for referrers.",
+    without: [
+      { title: 'Fax-only referrals', desc: 'Requisitions wait for someone to read and key them.' },
+      { title: 'Phone tag', desc: 'Staff call the patient, the patient misses it, staff call again.' },
+      { title: 'Referrers notice', desc: 'Offices send patients to whichever clinic books fastest.' },
+    ],
+    withHealth: [
+      { title: 'Booked in the room', desc: "The referring office books straight into your calendar while the patient is still there." },
+      { title: 'One-time booking link', desc: 'Or send the patient a link so they book themselves.' },
+      { title: 'Free for referrers', desc: 'No cost to the referring office.' },
     ],
   },
   {
     icon: UserCheck,
-    title: 'Clinic Calendar Rules',
-    badge: 'Conflict resolution',
+    title: 'Intelligent Calendar',
+    badge: 'Rules engine',
     accent: '#f59e0b',
     accentBg: '#fffbeb',
-    desc: 'Applies customized calendar rules, provider requirements, and working hours to schedule slots efficiently.',
+    desc: 'Encodes how your clinic actually runs — exam durations by modality, rooms, technologist and sonographer competencies and shifts, prep windows, requisition prerequisites and multi-exam sequencing.',
     without: [
-      { title: 'Scheduling Bottlenecks', desc: 'Endless back-and-forth phone calls and manual clinician/room matches.' },
-      { title: 'Provider Shift Chaos', desc: 'Tracking complex shift rules, doctor preferences, and hours on spreadsheets.' },
-      { title: 'Lost Calendar Slots', desc: 'Cancelled slots remain empty due to slow manual waitlist coordination.' },
+      { title: 'Generic 30-minute slots', desc: "A calendar that can't tell a thyroid ultrasound from an abdominal one." },
+      { title: "Rules in people's heads", desc: 'Only trained staff can book safely.' },
+      { title: 'Multi-site re-keying', desc: 'Holds and reschedules reconciled by hand between sites.' },
     ],
     withHealth: [
-      { title: 'Smart Rules Engine', desc: 'Automated scheduling balances rules, slots, and modalities with zero conflict.' },
-      { title: 'Calendar Optimization', desc: 'Intelligently matches provider, technician, room, and equipment requirements.' },
-      { title: 'Dynamic Capacity', desc: 'Reclaims idle clinic hours and maintains high volume efficiency.' },
+      { title: 'Only valid slots offered', desc: 'Every surface sees only appointments you can genuinely deliver.' },
+      { title: 'Two exams, one visit', desc: 'Sequenced correctly in adjacent slots.' },
+      { title: 'Two-way RIS sync', desc: 'Appointments and technician schedules stay aligned with Velox.' },
     ],
   },
   {
     icon: MessageSquare,
-    title: 'Public Partner Booking',
-    badge: 'Patient self-book',
+    title: 'Online Booking',
+    badge: 'Patients book 24/7',
     accent: '#6366f1',
     accentBg: '#eef2ff',
-    desc: 'Provides a secure, unauthenticated booking wizard for patients arriving via referral links or SMS short codes.',
+    desc: 'The first practical way for imaging patients to book themselves without staff checking each booking. Prep instructions appear before the booking commits, and a requisition is required where the exam needs one.',
     without: [
-      { title: 'Phone Tag Back-and-Forth', desc: 'Patients must call during business hours to book or change slots.' },
-      { title: 'High Login Friction', desc: 'Legacy patient portals require passwords, causing high drop-off rates.' },
-      { title: 'Under-Utilized Slots', desc: 'No way for waitlisted patients to claim last-minute cancellations.' },
+      { title: 'Phone-only booking', desc: 'Imaging has never been able to put a booking button on its website.' },
+      { title: 'Lost evening demand', desc: "Patients looking for you at night can't book." },
+      { title: 'Every change is a call', desc: 'Reschedules and cancellations tie up the phone.' },
     ],
     withHealth: [
-      { title: 'Secure Self-Booking', desc: 'Patients secure slots via a tokenized SMS link without logging in.' },
-      { title: 'Frictionless Wizard', desc: 'A modern, step-by-step wizard guides patients through scheduling.' },
-      { title: 'Waitlist Auto-Filling', desc: 'Automatically texts next-in-line patients booking links when slots open.' },
+      { title: 'Book, reschedule, cancel online', desc: 'Real-time slots across every site.' },
+      { title: 'Prep before commit', desc: 'Patients see fasting or bladder instructions before they confirm.' },
+      { title: 'Language chosen once', desc: 'It follows the patient through reminders and check-in.' },
     ],
   },
   {
     icon: TrendingUp,
-    title: 'Resource & Rooms Planning',
-    badge: 'Resource optimized',
+    title: 'Self Check-in Kiosk',
+    badge: 'Newly launched',
     accent: '#3b82f6',
     accentBg: '#eff6ff',
-    desc: 'Manages technician schedules and room availability across ultrasound, MRI, and general modalities with drag-and-drop calendars.',
+    desc: 'Patients check themselves in on an iPad in their own language. Arrival updates the calendar automatically, and when a room is ready one click calls the next patient aloud — in English and their language.',
     without: [
-      { title: 'Modality Clashes', desc: 'Booking specialized gear (like MRI, Ultrasound) without verifying tech availability.' },
-      { title: 'Shift Rostering Fatigue', desc: 'Tracking technician certifications and shift rules in spreadsheets.' },
-      { title: 'Wasted Room Hours', desc: 'Clinical rooms sit empty due to lack of coordination between tools and staff.' },
+      { title: 'Clipboard and queue', desc: 'Paper forms and a line at reception.' },
+      { title: 'Calling names', desc: 'Staff walk out to the waiting room.' },
+      { title: 'Re-keying arrivals', desc: 'Status typed into the system by hand.' },
     ],
     withHealth: [
-      { title: 'Device Matching', desc: 'Locks rooms, equipment, and certified technician slots simultaneously during booking.' },
-      { title: 'Dynamic Roster Sync', desc: 'Integrates tech shift preferences and vacation calendars automatically.' },
-      { title: 'Drag-and-Drop View', desc: 'Gives operations managers a unified, visual timeline across all modalities.' },
+      { title: 'Multilingual check-in', desc: '14+ languages, written and spoken.' },
+      { title: 'Called in their language', desc: "Announced in English and the patient's language, with the right room." },
+      { title: 'Status updates itself', desc: 'Visible on the Today Board and synced to the RIS.' },
     ],
   },
 ];
+
 
 export function SolutionSection() {
   const [activeIndex, setActiveIndex] = useState(0);
@@ -166,20 +185,19 @@ export function SolutionSection() {
 
           <div className="solution-content">
             <h2>
-              One Platform.<br />
-              Every Workflow.<br />
-              <span className="text-primary">Powered by AI.</span>
+              One calendar that knows your rules.<br />
+              Every channel books through it.<br />
+              <span className="text-primary">Your team handles the judgement calls.</span>
             </h2>
             <p className="solution-desc">
-              Health.Co connects every step of the patient journey and automates the complex, so your team can
-              focus on care.
+              Online booking, Voice AI, Referral AI and the kiosk all read from the same intelligent calendar — so a patient booking at 11pm, a caller speaking Punjabi and a faxed referral are held to exactly the rules your staff would apply.
             </p>
 
             <div className="comparison-grid">
               <div className="comparison-card comparison-without">
                 <div className="comparison-head">
                   <X size={14} />
-                  <span>Without Health.Co</span>
+                  <span>Without <span className="brand-name">HealthCo</span></span>
                 </div>
                 <div className="comparison-items" key={`without-${activeIndex}`}>
                   {active.without.map((item) => (
@@ -197,7 +215,7 @@ export function SolutionSection() {
               <div className="comparison-card comparison-with">
                 <div className="comparison-head">
                   <Check size={14} />
-                  <span>With Health.Co</span>
+                  <span>With <span className="brand-name">HealthCo</span></span>
                 </div>
                 <div className="comparison-items" key={`with-${activeIndex}`}>
                   {active.withHealth.map((item) => (
@@ -214,7 +232,7 @@ export function SolutionSection() {
             </div>
 
             <a href="/contact" className="btn-glow">
-              Get Started Now <ArrowRight size={16} />
+              Book a Demo <ArrowRight size={16} />
             </a>
           </div>
         </div>

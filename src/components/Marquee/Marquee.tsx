@@ -1,62 +1,38 @@
 import React from 'react';
-import { Activity, Shield, Heart, Sparkles, Plus, UserCheck } from 'lucide-react';
+import { Radiation, Waves, ScanLine, Bone, Activity, HeartPulse } from 'lucide-react';
 import './Marquee.css';
+
+const MODALITIES = [
+  { Icon: Radiation, name: 'X-RAY', sub: 'WALK-INS HANDLED' },
+  { Icon: Waves, name: 'ULTRASOUND', sub: 'PREP-AWARE BOOKING' },
+  { Icon: ScanLine, name: 'MAMMOGRAPHY', sub: 'SCREENING & DIAGNOSTIC' },
+  { Icon: Bone, name: 'BONE DENSITY', sub: 'BMD · DEXA' },
+  { Icon: Activity, name: 'VASCULAR', sub: 'ULTRASOUND' },
+  { Icon: HeartPulse, name: 'CARDIOLOGY', sub: 'ECHO · HOLTER · NUCLEAR' },
+];
 
 export function Marquee() {
   return (
     <section className="marquee-section">
-      <span className="marquee-title">Trusted by Healthcare Leaders</span>
+      <span className="marquee-title">Built for every community imaging modality</span>
       <div className="container-sm">
         <div className="marquee-container">
           <div className="marquee-gradient-l"></div>
           <div className="marquee-gradient-r"></div>
-          
+
           <div className="marquee-track">
             {/* Repeat twice for continuous marquee effect */}
             {[...Array(2)].map((_, i) => (
               <React.Fragment key={i}>
-                <div className="marquee-item">
-                  <div className="marquee-icon-box"><Activity size={18} className="marquee-icon" /></div>
-                  <div>
-                    <span className="marquee-text-main">HealthPlus</span>
-                    <span className="marquee-text-sub">CLINICS</span>
+                {MODALITIES.map(({ Icon, name, sub }) => (
+                  <div className="marquee-item" key={name}>
+                    <div className="marquee-icon-box"><Icon size={18} className="marquee-icon" /></div>
+                    <div>
+                      <span className="marquee-text-main">{name}</span>
+                      <span className="marquee-text-sub">{sub}</span>
+                    </div>
                   </div>
-                </div>
-                <div className="marquee-item">
-                  <div className="marquee-icon-box"><Shield size={18} className="marquee-icon" /></div>
-                  <div>
-                    <span className="marquee-text-main">MediCare</span>
-                    <span className="marquee-text-sub">GROUP</span>
-                  </div>
-                </div>
-                <div className="marquee-item">
-                  <div className="marquee-icon-box"><Heart size={18} className="marquee-icon" /></div>
-                  <div>
-                    <span className="marquee-text-main">LifeLine</span>
-                    <span className="marquee-text-sub">HEALTH NETWORK</span>
-                  </div>
-                </div>
-                <div className="marquee-item">
-                  <div className="marquee-icon-box"><Sparkles size={18} className="marquee-icon" /></div>
-                  <div>
-                    <span className="marquee-text-main">PrimeDiag</span>
-                    <span className="marquee-text-sub">DIAGNOSTICS</span>
-                  </div>
-                </div>
-                <div className="marquee-item">
-                  <div className="marquee-icon-box"><Plus size={18} className="marquee-icon" /></div>
-                  <div>
-                    <span className="marquee-text-main">CorePoint</span>
-                    <span className="marquee-text-sub">MEDICAL CENTRES</span>
-                  </div>
-                </div>
-                <div className="marquee-item">
-                  <div className="marquee-icon-box"><UserCheck size={18} className="marquee-icon" /></div>
-                  <div>
-                    <span className="marquee-text-main">WellMed</span>
-                    <span className="marquee-text-sub">HEALTH GROUP</span>
-                  </div>
-                </div>
+                ))}
               </React.Fragment>
             ))}
           </div>

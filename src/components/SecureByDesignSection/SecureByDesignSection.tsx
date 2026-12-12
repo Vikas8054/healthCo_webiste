@@ -5,10 +5,9 @@ export function SecureByDesignSection() {
     <section className="secure-section">
       <div className="container-sm">
         <span className="secure-tag">SECURE BY DESIGN</span>
-        <h2>HIPAA Compliant | PIPEDA Compliance | PHIPA Compliance</h2>
+        <h2>Built to PHIPA &amp; PIPEDA</h2>
         <p>
-          Protected health information is completely segmented and encrypted at rest with AES-256 and in transit
-          via TLS 1.3.
+          All data stays in Canada. AES-256 encryption at rest, TLS 1.2+ in transit, per-clinic data isolation, MFA, and every action — human or AI — logged and attributable.
         </p>
       </div>
     </section>

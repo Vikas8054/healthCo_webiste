@@ -4,20 +4,20 @@ import './SchedulingHero.css';
 
 const FEATURES = [
   {
-    title: 'Context-Aware Appointment Matching',
-    desc: 'Matches appropriate clinical conditions to the correct provider skillsets, room types, and scheduling blocks.',
+    title: 'Modality-aware slots',
+    desc: 'Exam durations by modality and sub-type, room mapping, and technologist and sonographer competencies and shifts.',
   },
   {
-    title: 'Multi-Site Schedule Optimization',
-    desc: 'Coordinates schedules across multiple physical locations, minimizing provider travel and maximizing utilization.',
+    title: 'Multi-site, in real time',
+    desc: 'Appointments, holds and reschedules sync across every location instantly.',
   },
   {
-    title: 'Staff Overrides & Rules Engine',
-    desc: 'Staff retain complete control. Edit provider preferences, lock specific slots, or override AI recommendations in one click.',
+    title: 'Prep windows & prerequisites',
+    desc: 'Fasting and full-bladder windows, and requisition requirements, enforced before a booking commits.',
   },
   {
-    title: 'Calendar AI Engine',
-    desc: 'Calendar AI works on a customized logic engine so patients can book appointments through multiple ways.',
+    title: 'Two-way RIS sync',
+    desc: 'Appointments and technician schedules stay aligned with Velox RIS.',
   },
 ];
 
@@ -33,18 +33,18 @@ export function SchedulingHero() {
           <div className="scheduling-hero-content">
             <div className="hero-badge">
               <Calendar size={14} />
-              <span>Intelligent Scheduling</span>
+              <span>Intelligent Calendar &amp; Online Booking</span>
             </div>
 
             <h1>
-              Intelligent<br />
-              <span className="text-primary">Scheduling Engine</span>
+              The only calendar<br />
+              <span className="text-primary">that learns your logic.</span>
             </h1>
 
             <p>
-              Go beyond rigid calendar rules. HealthCo understands clinical contexts, doctor preferences, procedure
-              slot widths, and equipment restrictions. It automatically contacts waitlisted patients to backfill
-              short-notice cancellations without staff intervention.
+              Imaging clinics have never been able to let patients book themselves — one wrong slot means a wasted room
+              or an unprepared patient. HealthCo's calendar holds your rules, so patients can book, reschedule and
+              cancel online 24/7 and only ever see appointments you can deliver.
             </p>
 
             <a href="/contact" className="btn-glow">

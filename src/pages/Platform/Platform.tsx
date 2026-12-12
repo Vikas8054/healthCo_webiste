@@ -1,6 +1,7 @@
 import { useState } from 'react';
 import { Link } from 'react-router-dom';
-import { FileText, Calendar, MessageCircle, Mic, Zap, Database, TrendingUp, Activity, ShieldCheck, ArrowRight, Printer, Cog } from 'lucide-react';
+import { FileText, Calendar, MessageCircle, Mic, Zap, Database, TrendingUp, Activity, ShieldCheck, ArrowRight } from 'lucide-react';
+import { ProductShowcase } from '../../components/ProductShowcase/ProductShowcase';
 import './Platform.css';
 
 const MODULES = [
@@ -8,28 +9,28 @@ const MODULES = [
     icon: FileText,
     color: 'green',
     title: 'Referral AI',
-    desc: 'Extract patient data from scanned faxes and incoming PDFs with EHR matching capabilities.',
+    desc: 'Faxed and PDF requisitions extracted, approved by your staff and sent to the patient as a one-time booking link.',
     href: '/platform/referral-intake',
   },
   {
     icon: Calendar,
     color: 'blue',
-    title: 'Scheduling AI',
-    desc: 'Autonomously schedule patient slots based on clinic guidelines, rules, and provider preferences.',
+    title: 'Intelligent Calendar',
+    desc: 'Your modality, room, staff, prep and requisition rules — so patients can book online safely, 24/7.',
     href: '/platform/scheduling-ai',
   },
   {
     icon: MessageCircle,
     color: 'purple',
-    title: 'Patient Communication',
-    desc: 'Reach out via SMS and WhatsApp to send pre-visit surveys, intake forms, and prep instructions.',
+    title: 'Communication Suite',
+    desc: 'Two-way SMS and email: confirmations, prep instructions, reminders and no-show recovery.',
     href: '/platform/patient-comms',
   },
   {
     icon: Mic,
     color: 'pink',
-    title: 'Voice AI Scribe',
-    desc: 'Ambient intelligence capturing clinical calls and ambient doctor-patient consultations natively.',
+    title: 'Voice AI Receptionist',
+    desc: 'Answers every call 24/7 in 14+ languages and books straight into your calendar.',
     href: '/platform/voice-ai',
   },
 ];
@@ -38,48 +39,38 @@ const CAPABILITIES = [
   {
     tag: 'Automate',
     icon: Zap,
-    title: 'Resolve Administrative Bottlenecks',
-    desc: 'Fax processing, scheduling slots, waitlist matching, answering clinical calls, and EHR logging.',
-    note: 'Our specialized medical AI agents operate 24/7 inside your systems, resolving tasks in seconds with zero delay.',
+    title: 'Handle the routine, around the clock',
+    desc: 'Online bookings, calls, faxed referrals, reminders and check-in — handled 24/7 through one rules engine.',
+    note: 'Escalations land in a queue inside HealthCo, not a voicemail box, and every referral gets a staff review before it books.',
   },
   {
     tag: 'Integrate',
     icon: Database,
-    title: 'Deep EMR & EHR Compatibility',
-    desc: 'Full bi-directional synchronization with OSCAR Pro, Accuro, Telus PS Suite, and HL7/FHIR feeds.',
-    note: 'Real-time bi-directional sync eliminates manual re-entry and keeps every clinical system perfectly aligned.',
+    title: 'Plugs into the RIS you already run',
+    desc: 'Two-way sync of appointment data and technician schedules with Velox RIS, using one account your clinic provisions.',
+    note: 'Signed agency agreement, narrow scope — never reports or images — and every action attributable to the person or agent who took it.',
   },
   {
     tag: 'Accelerate',
     icon: TrendingUp,
-    title: 'Unleash Clinical Expansion',
-    desc: 'Boost booking rates, prevent referral drop-offs, and fill vacant calendar slots instantly.',
-    note: 'Instant response outreach prevents patient leakage, keeping calendars full and roster revenue optimized.',
+    title: 'Protect your referral base',
+    desc: 'Referring offices send patients to whichever clinic books them fastest. About five minutes from fax to booked keeps them sending to you.',
+    note: 'After-hours calls and online bookings capture demand that used to go to voicemail — or to another clinic.',
   },
 ];
 
-const CONSOLE_LOG = [
-  { time: '14:32:01', icon: Printer, text: 'Ingesting fax: Referral Document #4928', color: 'default' },
-  { time: '14:32:03', icon: Cog, text: 'Processing OCR & Entities Extraction...', color: 'blue' },
-  { indent: true, text: 'Parsed: Clara Alvarez (DOB: 10/12/1982)' },
-  { indent: true, text: 'ICD-10 Code identified: M54.5 (Lumbago)' },
-  { time: '14:32:05', icon: Database, text: 'EHR database matched. No duplication.', color: 'green' },
-  { time: '14:32:07', icon: Calendar, text: 'Scheduling solver: Checking provider slots...', color: 'default' },
-  { time: '14:32:08', icon: MessageCircle, text: 'SMS sent: Welcome intake link dispatched.', color: 'blue' },
-];
-
-const EHR_ADAPTERS = [
-  { name: 'OSCAR Pro', tag: 'HL7 Integration', sub: 'FHIR v4.0.1' },
-  { name: 'Accuro EMR', tag: 'Bi-directional Sync', sub: 'Secure Database' },
-  { name: 'Telus PS Suite', tag: 'API Adapter', sub: 'REST Client' },
-  { name: 'PointClickCare', tag: 'Facility Feed', sub: 'HL7 Feed' },
+const RIS_CARDS = [
+  { name: 'Velox RIS', tag: 'Live · two-way sync', sub: 'Appointments & technician schedules' },
+  { name: 'Referral inbound', tag: 'Fax fully supported', sub: 'PDFs, EMR messages, digital requisitions' },
+  { name: 'Your phone system', tag: 'Keep your number', sub: 'Forward calls to the Voice AI' },
+  { name: 'Other RIS & EMRs', tag: 'Approach is portable', sub: 'Not yet live on a non-Velox system' },
 ];
 
 const IMPACT_METRICS = [
-  { value: '+35%', label: 'Patient Throughput', sub: 'More slots filled weekly' },
-  { value: '99.9%', label: 'Parsing Accuracy', sub: 'No manual duplicate faxes' },
-  { value: '-80%', label: 'Outreach Delay', sub: 'Instant patient response' },
-  { value: '20+ hrs', label: 'Saved Weekly', sub: 'Per office coordinator' },
+  { value: '~5 min', label: 'Fax to booked', sub: 'Down from up to one business day' },
+  { value: '2,606', label: 'Bookings', sub: 'One Brampton clinic, Jan–Aug 2026' },
+  { value: '848+', label: 'After-hours bookings', sub: 'Voice AI, no staff involved' },
+  { value: '+13.3%', label: 'Online booking growth', sub: '4 Ontario clinics, two-month periods' },
 ];
 
 export function Platform() {
@@ -93,15 +84,15 @@ export function Platform() {
           <div className="platform-hero-inner">
             <div className="hero-badge">
               <Activity size={14} />
-              <span>Intelligent Core</span>
+              <span>The Platform</span>
             </div>
             <h1>
-              The Healthcare AI<br />
-              <span className="text-primary">Operating Platform</span>
+              One rules engine.<br />
+              <span className="text-primary">Every way a patient books.</span>
             </h1>
             <p>
-              A secure, unified middle layer that sits on top of your existing clinical records, automating
-              administrative loops and freeing patient coordinators.
+              HealthCo sits on top of the RIS you already run. An intelligent calendar holds your clinic's rules, and every
+              surface — online booking, Voice AI, Referral AI, the kiosk and the Today Board — books through it.
             </p>
           </div>
         </div>
@@ -119,11 +110,11 @@ export function Platform() {
                 <p>{m.desc}</p>
                 {'href' in m && m.href ? (
                   <Link to={m.href} className="module-explore">
-                    Explore Module <ArrowRight size={13} />
+                    Explore module <ArrowRight size={13} />
                   </Link>
                 ) : (
                   <a href="#" className="module-explore">
-                    Explore Module <ArrowRight size={13} />
+                    Explore module <ArrowRight size={13} />
                   </a>
                 )}
               </div>
@@ -135,11 +126,10 @@ export function Platform() {
       <section className="platform-ops">
         <div className="container">
           <div className="ops-header">
-            <span className="lifecycle-subtitle">AI OPERATIONS</span>
-            <h2>Healthcare's AI Growth Partner</h2>
+            <span className="lifecycle-subtitle">HOW IT WORKS</span>
+            <h2>Your operating partner, not another tool</h2>
             <p>
-              Health.Co automates administrative friction in clinical front offices, freeing staff to focus on
-              patient care.
+              HealthCo removes the repetitive booking, referral and phone load so your team handles the judgement calls.
             </p>
           </div>
 
@@ -168,39 +158,23 @@ export function Platform() {
 
             <div className="agent-console">
               {activeCapability === 0 && (
-                <>
-                  <div className="dark-panel-header">
-                    <span className="console-title"><span className="console-status-dot"></span> AI Agent Console</span>
-                    <span className="dark-panel-header-sub">Live Process Logs</span>
-                  </div>
-                  <div className="console-body">
-                    {CONSOLE_LOG.map((line, i) =>
-                      line.indent ? (
-                        <p key={i} className="console-line console-line-indent">• {line.text}</p>
-                      ) : (
-                        <p key={i} className={`console-line console-line-${line.color}`}>
-                          <span className="console-time">[{line.time}]</span>
-                          {line.icon && <line.icon size={13} className="console-line-icon" />}
-                          {line.text}
-                        </p>
-                      )
-                    )}
-                  </div>
-                  <div className="dark-panel-footer">
-                    <span>Task Status: COMPLETED</span>
-                    <span className="dark-panel-footer-accent-blue">99.9% accuracy</span>
-                  </div>
-                </>
+                <div className="console-screenshot">
+                  <img
+                    src="/referral-intake/queue-live.png"
+                    alt="HealthCo referral queue showing pending review, processed, pending scheduling and scheduled referrals"
+                    loading="lazy"
+                  />
+                </div>
               )}
 
               {activeCapability === 1 && (
                 <div className="ehr-hub">
                   <div className="dark-panel-header">
-                    <span>EHR Adapter Hub</span>
-                    <span className="dark-panel-header-sub">Secure FHIR &amp; HL7 Feeds</span>
+                    <span>RIS &amp; Integrations</span>
+                    <span className="dark-panel-header-sub">What HealthCo connects to</span>
                   </div>
                   <div className="ehr-hub-grid">
-                    {EHR_ADAPTERS.map((a) => (
+                    {RIS_CARDS.map((a) => (
                       <div className="ehr-adapter-card" key={a.name}>
                         <div className="ehr-adapter-top">
                           <span>{a.name}</span>
@@ -212,8 +186,8 @@ export function Platform() {
                     ))}
                   </div>
                   <div className="dark-panel-footer">
-                    <span>Active adapters: 4/4</span>
-                    <span className="dark-panel-footer-accent">PHIPA &amp; HIPAA Compliant</span>
+                    <span>Live today: Velox RIS</span>
+                    <span className="dark-panel-footer-accent">Built to PHIPA &amp; PIPEDA requirements</span>
                   </div>
                 </div>
               )}
@@ -222,7 +196,7 @@ export function Platform() {
                 <div className="impact-metrics">
                   <div className="dark-panel-header">
                     <span>Impact Metrics</span>
-                    <span className="dark-panel-header-sub">Aggregate Results</span>
+                    <span className="dark-panel-header-sub">Platform data</span>
                   </div>
                   <div className="impact-grid">
                     {IMPACT_METRICS.map((m) => (
@@ -234,8 +208,8 @@ export function Platform() {
                     ))}
                   </div>
                   <div className="dark-panel-footer">
-                    <span>Performance: OPTIMIZED</span>
-                    <span className="dark-panel-footer-accent">Unleash Clinical Growth</span>
+                    <span>Measured at live Ontario clinics</span>
+                    <span className="dark-panel-footer-accent">Jan–Aug 2026</span>
                   </div>
                 </div>
               )}
@@ -244,6 +218,8 @@ export function Platform() {
         </div>
       </section>
 
+      <ProductShowcase />
+
       <section className="platform-enterprise">
         <div className="container">
           <div className="enterprise-card">
@@ -251,10 +227,9 @@ export function Platform() {
               <span className="enterprise-tag">
                 <ShieldCheck size={13} /> Enterprise Grade
               </span>
-              <h3>Bi-directional HIPAA Sync</h3>
+              <h3>Two-way RIS sync, done properly</h3>
               <p>
-                Our modules synchronize scheduling data and clinical metadata directly to EMR ledgers using
-                bi-directional FHIR adapters, HL7 feeds, and secure database connections.
+                Appointment data and technician schedules stay aligned with Velox RIS through an account your clinic provisions, under a signed agreement naming HealthCo as your authorised agent. Our approach is portable to other systems — ask about yours.
               </p>
             </div>
             <a href="/contact" className="btn-glow enterprise-cta">

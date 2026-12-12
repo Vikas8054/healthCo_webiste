@@ -1,5 +1,8 @@
 import { Routes, Route } from 'react-router-dom';
 import { ScrollToTop } from './components/ScrollToTop/ScrollToTop';
+import { RouteMeta } from './components/RouteMeta/RouteMeta';
+import { ScrollReveal } from './components/ScrollReveal/ScrollReveal';
+import { ScrollProgress } from './components/ScrollProgress/ScrollProgress';
 import { Navbar } from './components/Navbar/Navbar';
 import { Footer } from './components/Footer/Footer';
 import { Home } from './pages/Home/Home';
@@ -23,11 +26,15 @@ import { SecurityTrust } from './pages/SecurityTrust/SecurityTrust';
 import { SignUpConfirm } from './pages/SignUpConfirm/SignUpConfirm';
 import { SignUpProvider } from './components/SignUp/SignUpProvider';
 import './App.css';
+import './styles/premium.css';
 
 function App() {
   return (
     <SignUpProvider>
       <ScrollToTop />
+      <RouteMeta />
+      <ScrollReveal />
+      <ScrollProgress />
       <Navbar />
       <main>
         <Routes>

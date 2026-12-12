@@ -3,11 +3,26 @@ import { Clock, Mail, ArrowRight, ShieldCheck } from 'lucide-react';
 import './WaitlistCard.css';
 
 type WaitlistCardProps = {
-  target: string;
-  productName: string;
+  statusLabel: string;
+  statusValue: string;
+  heading: string;
+  blurb: string;
+  button: string;
+  successTitle: string;
+  successText: string;
+  placeholder?: string;
 };
 
-export function WaitlistCard({ target, productName }: WaitlistCardProps) {
+export function WaitlistCard({
+  statusLabel,
+  statusValue,
+  heading,
+  blurb,
+  button,
+  successTitle,
+  successText,
+  placeholder = 'you@yourclinic.ca',
+}: WaitlistCardProps) {
   const [email, setEmail] = useState('');
   const [submitted, setSubmitted] = useState(false);
 
@@ -19,24 +34,24 @@ export function WaitlistCard({ target, productName }: WaitlistCardProps) {
 
   return (
     <div className="waitlist-card">
-      <span className="waitlist-target"><Clock size={13} /> Target: {target}</span>
+      <span className="waitlist-target"><Clock size={13} /> {statusLabel} {statusValue}</span>
 
       {submitted ? (
         <div className="waitlist-success">
           <div className="waitlist-success-icon"><ShieldCheck size={22} /></div>
-          <h3>You're on the list!</h3>
-          <p>We have registered {email}. We'll reach out as soon as our private beta begins.</p>
+          <h3>{successTitle}</h3>
+          <p>{successText.replace('{email}', email)}</p>
         </div>
       ) : (
         <form onSubmit={handleSubmit}>
-          <h3 className="waitlist-heading">Secure Early Beta Access</h3>
-          <p className="waitlist-desc">Enter your work email to register for the {productName} private preview waitlist.</p>
+          <h3 className="waitlist-heading">{heading}</h3>
+          <p className="waitlist-desc">{blurb}</p>
 
           <div className="waitlist-input-wrap">
             <Mail size={16} />
             <input
               type="email"
-              placeholder="doctor@practice.com"
+              placeholder={placeholder}
               value={email}
               onChange={(e) => setEmail(e.target.value)}
               required
@@ -44,7 +59,7 @@ export function WaitlistCard({ target, productName }: WaitlistCardProps) {
           </div>
 
           <button type="submit" className="waitlist-submit">
-            Join waitlist <ArrowRight size={16} />
+            {button} <ArrowRight size={16} />
           </button>
         </form>
       )}

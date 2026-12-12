@@ -14,11 +14,11 @@
 }
 
 .home-contact-card {
-  background-color: white;
-  border: 1px solid var(--border);
-  border-radius: 1.25rem;
-  padding: 2.5rem;
-  box-shadow: 0 8px 24px rgba(15, 23, 42, 0.06);
+  background-color: transparent;
+  border: none;
+  border-radius: 0;
+  padding: 0;
+  box-shadow: none;
 }
 
 .home-contact-card h3,
@@ -26,6 +26,12 @@
   font-size: 1.375rem;
   color: var(--foreground);
   margin-bottom: 0.5rem;
+}
+
+/* The iframe form has its own header — hide the outer title/subtitle always */
+.home-contact-card > h3,
+.home-contact-subtitle {
+  display: none;
 }
 
 .home-contact-subtitle {

@@ -16,7 +16,8 @@ export const env = {
   chromeStoreUrl:
     (raw.VITE_CHROME_STORE_URL ?? '').trim() ||
     'https://chromewebstore.google.com/detail/eapjlohmjfmniddibmfcmophnlfdkhck',
-
+  /** HealthCo sign-in page, where "Continue to the HealthCo website" leads. */
+  healthcoLoginUrl: 'https://healthco.clinic/login',
 } as const;
 
 /** True when the sign-up API is configured. Without it the site shows the waitlist card instead. */

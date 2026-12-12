@@ -1,0 +1,98 @@
+.reveal {
+  opacity: 0;
+  transform: translateY(28px);
+  transition:
+    opacity 0.7s cubic-bezier(0.22, 1, 0.36, 1) var(--reveal-delay, 0ms),
+    transform 0.7s cubic-bezier(0.22, 1, 0.36, 1) var(--reveal-delay, 0ms);
+}
+.reveal.reveal-in {
+  opacity: 1;
+  transform: none;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  /* Hero entrance: each hero text block rises in on page load */
+  .hero-content > *,
+  .platform-hero-inner > *,
+  .referral-hero-content > *,
+  .voice-hero-content > *,
+  .scheduling-hero-content > *,
+  .patient-hero-content > *,
+  .selfserve-hero-content > *,
+  .rco-content > *,
+  .roadmap-item-content > *,
+  .roadmap-header > *,
+  .roicalc-header > *,
+  .customers-header > *,
+  .blog-header > *,
+  .security-header > *,
+  .integrations-header > *,
+  .contact-header > * {
+    animation: hero-rise 0.8s cubic-bezier(0.22, 1, 0.36, 1) both;
+  }
+  :is(.hero-content, .platform-hero-inner, .referral-hero-content, .voice-hero-content, .scheduling-hero-content, .patient-hero-content, .selfserve-hero-content, .rco-content, .roadmap-item-content, .roadmap-header, .roicalc-header, .customers-header, .blog-header, .security-header, .integrations-header, .contact-header) > :nth-child(2) { animation-delay: 0.08s; }
+  :is(.hero-content, .platform-hero-inner, .referral-hero-content, .voice-hero-content, .scheduling-hero-content, .patient-hero-content, .selfserve-hero-content, .rco-content, .roadmap-item-content, .roadmap-header, .roicalc-header, .customers-header, .blog-header, .security-header, .integrations-header, .contact-header) > :nth-child(3) { animation-delay: 0.16s; }
+  :is(.hero-content, .platform-hero-inner, .referral-hero-content, .voice-hero-content, .scheduling-hero-content, .patient-hero-content, .selfserve-hero-content, .rco-content, .roadmap-item-content, .roadmap-header, .roicalc-header, .customers-header, .blog-header, .security-header, .integrations-header, .contact-header) > :nth-child(n + 4) { animation-delay: 0.24s; }
+
+  /* Right-hand hero visuals drift in from the side */
+  .dashboard-preview-wrapper,
+  .voice-phone-frame,
+  .referral-diagram,
+  .scheduling-feature-card,
+  .patient-impact-card,
+  .selfserve-price-card,
+  .rco-pilot,
+  .roadmap-item-grid > :last-child {
+    animation: hero-slide 0.9s cubic-bezier(0.22, 1, 0.36, 1) 0.2s both;
+  }
+
+  /* Highlighted headline words get a slow, living gradient */
+  h1 .text-primary {
+    background: linear-gradient(90deg, #2563eb, #4f46e5, #0ea5e9, #2563eb);
+    background-size: 300% 100%;
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+    animation: headline-shimmer 8s ease-in-out infinite;
+  }
+}
+
+@keyframes hero-rise {
+  from { opacity: 0; transform: translateY(22px); }
+  to { opacity: 1; transform: none; }
+}
+@keyframes hero-slide {
+  from { opacity: 0; transform: translateX(36px) scale(0.98); }
+  to { opacity: 1; transform: none; }
+}
+@keyframes headline-shimmer {
+  0%, 100% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+}
+
+/* Cards lift gently on hover (pointer devices only) */
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .module-card,
+  .module-grid-card,
+  .integration-card,
+  .roadmap-card,
+  .customer-card,
+  .blog-card,
+  .security-card,
+  .selfserve-prop-card,
+  .contact-channel {
+    transition: transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease;
+  }
+  .module-card:hover,
+  .module-grid-card:hover,
+  .integration-card:hover,
+  .roadmap-card:hover,
+  .customer-card:hover,
+  .blog-card:hover,
+  .security-card:hover,
+  .selfserve-prop-card:hover,
+  .contact-channel:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 18px 40px -18px rgba(37, 99, 235, 0.35);
+  }
+}

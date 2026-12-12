@@ -3,27 +3,31 @@ import { VoiceWalkthrough } from '../../components/VoiceWalkthrough/VoiceWalkthr
 import { TestimonialsSection } from '../../components/TestimonialsSection/TestimonialsSection';
 import { ModuleCTA } from '../../components/ModuleCTA/ModuleCTA';
 
-const VOICE_TESTIMONIALS = [
+const VOICE_PROOF = [
   {
-    name: 'Chloe Simmons, NP',
-    role: 'Nurse Practitioner — Lakeside Health',
-    quote: 'The ambient scribe separates speaker roles accurately. I can focus completely on my patients rather than looking at my computer screen.',
+    name: "3,391 calls",
+    quote: "After-hours and holiday calls handled at one Brampton clinic.",
+    role: "Brampton, ON · Jan–Aug 2026 · platform data",
+    tag: "Platform data"
   },
   {
-    name: 'Dr. Neil Patel',
-    role: 'Cardiologist — Metro Heart Center',
-    quote: 'Speech-to-text is extremely fast with specialized medical terms and drug modalities. The EHR sync is practically instantaneous.',
+    name: "848+ bookings",
+    quote: "Completed by the Voice AI while the clinic was closed, with no staff involved.",
+    role: "Brampton, ON · Jan–Aug 2026 · platform data",
+    tag: "Platform data"
   },
   {
-    name: 'Rebecca L.',
-    role: 'Clinic Owner — Apex Clinical Care',
-    quote: 'Our answer rates are up and patient drop-off is down because the automated Voice Agent covers lines 24/7. Highly recommended.',
+    name: "About 1 in 2",
+    quote: "Callers who stayed on the line past the first minute completed a booking. Around half of all after-hours callers hung up within a minute, likely to call back during opening hours.",
+    role: "Brampton, ON · Jan–Aug 2026 · platform data",
+    tag: "Platform data"
   },
   {
-    name: 'Dr. Arthur Vance, MD',
-    role: 'Lead Physician — Valley Family Medicine',
-    quote: 'The Voice AI ambient scribe captures phone consults and updates scheduling ledgers automatically with incredible accuracy. It saves me hours of dictation every day.',
-  },
+    name: "~5 minutes",
+    quote: "Average time from call start to confirmed appointment.",
+    role: "Brampton, ON · Jan–Aug 2026 · platform data",
+    tag: "Platform data"
+  }
 ];
 
 export function VoiceAI() {
@@ -31,7 +35,7 @@ export function VoiceAI() {
     <>
       <VoiceHero />
       <VoiceWalkthrough />
-      <TestimonialsSection testimonials={VOICE_TESTIMONIALS} />
+      <TestimonialsSection testimonials={VOICE_PROOF} eyebrow="AFTER HOURS, MEASURED" heading="What Voice AI has done so far" />
       <ModuleCTA moduleName="Voice AI" />
     </>
   );

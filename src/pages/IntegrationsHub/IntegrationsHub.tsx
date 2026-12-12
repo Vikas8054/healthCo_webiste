@@ -3,17 +3,17 @@ import { Database, Search, ArrowRight } from 'lucide-react';
 import { AdapterSpecDrawer, type Adapter } from '../../components/AdapterSpecDrawer/AdapterSpecDrawer';
 import './IntegrationsHub.css';
 
-const CATEGORIES = ['All', 'Standards', 'Messaging', 'File Sync', 'Webhooks', 'Direct Database', 'Imaging', 'Custom APIs', 'Billing'];
+const CATEGORIES = ['All', 'RIS', 'Referrals', 'Telephony', 'Messaging', 'Hosting', 'Security', 'Other systems', 'Out of scope'];
 
 const ADAPTERS: Adapter[] = [
-  { code: 'FH', title: 'FHIR APIs', subtitle: 'Database Adapter', desc: 'Bi-directional patient database and scheduling sync using standard FHIR JSON payloads.', specs: 'HL7 FHIR v4 compliant, OAuth 2.0 security, bi-directional writeback.', category: 'Standards' },
-  { code: 'H7', title: 'HL7 Feeds', subtitle: 'Messaging Adapter', desc: 'Real-time clinical messages and event triggers routed via HL7 ADT/SIU feeds.', specs: 'HL7 v2.x ADT/SIU message sets, TCP/MLLP transport, real-time event triggers.', category: 'Messaging' },
-  { code: 'SF', title: 'SFTP File Sync', subtitle: 'File Sync Adapter', desc: 'Secure automated file transfers for batch daily appointment roster loads.', specs: 'SFTP/SSH encrypted transfer, scheduled batch jobs, CSV/HL7 file formats.', category: 'File Sync' },
-  { code: 'WH', title: 'Webhooks Stream', subtitle: 'Webhook Adapter', desc: 'Real-time HTTP push events notifying external rosters about booking statuses.', specs: 'HTTPS POST callbacks, HMAC signature verification, configurable retry policy.', category: 'Webhooks' },
-  { code: 'DB', title: 'Database Bridge', subtitle: 'Direct Database Adapter', desc: 'Direct secure SQL and ODBC pipeline connections for on-prem clinic databases.', specs: 'Direct SQL/ODBC connection, read/write access, VPN or private network tunnel required.', category: 'Direct Database' },
-  { code: 'DI', title: 'DICOM Mapping', subtitle: 'Imaging Adapter', desc: 'Metadata scanning and technician scheduling rules for radiology imaging groups.', specs: 'DICOM C-FIND/C-STORE support, PACS metadata sync, modality worklist integration.', category: 'Imaging' },
-  { code: 'RT', title: 'Restful API', subtitle: 'Custom API Adapter', desc: 'Modern REST API endpoints enabling bespoke clinical applications to writeback charts.', specs: 'REST/JSON endpoints, API key or OAuth2 auth, full CRUD access to scheduling records.', category: 'Custom APIs' },
-  { code: 'ED', title: 'EDI Gateway', subtitle: 'Billing Adapter', desc: 'Electronic Data Interchange gateway sync for automated eligibility reviews.', specs: 'X12 EDI 270/271/276/277 transaction sets, clearinghouse routing, automated eligibility checks.', category: 'Billing' },
+  { code: 'VX', title: 'Velox RIS — live', subtitle: 'RIS integration', desc: 'Two-way sync of appointment data and technician schedules, through an account your clinic provisions under a signed agency agreement. Not a vendor-certified interface.', specs: 'Your clinic signs an agreement naming HealthCo as its authorised agent for appointment data and provisions one account for us. We sync appointment data and technician schedules only — never reports, images or clinical documents — and log every action to the person or agent who took it.', category: 'RIS' },
+  { code: 'RF', title: 'Referral inbound', subtitle: 'Referral intake', desc: 'Faxes, PDFs, EMR messages and digital requisitions flow into Referral AI. Fax fully supported.', specs: 'Referrals arrive in one queue inside HealthCo, are extracted by AI, reviewed and approved by a named staff member, then sent to the patient as a one-time booking link.', category: 'Referrals' },
+  { code: 'PH', title: 'Your phone system', subtitle: 'Telephony', desc: 'Keep your number. Forward calls to the Voice AI from your existing phone or VoIP provider — no phone system replacement.', specs: 'Call forwarding from your existing phone or VoIP provider to the HealthCo Voice AI. No change to your published number.', category: 'Telephony' },
+  { code: 'MS', title: 'SMS & email', subtitle: 'Patient messaging', desc: 'Two-way patient messaging, tied to the patient record and the audit log.', specs: 'Two-way SMS (C$0.03 per message, pay per use) and email (included). Every message is tied to the patient record and the audit log.', category: 'Messaging' },
+  { code: 'CA', title: 'Hosted in Canada', subtitle: 'Hosting', desc: 'Google Cloud, Canadian region. Private VPC, AES-256 at rest, TLS 1.2+ in transit, per-clinic isolation.', specs: 'Hosted on Google Cloud in a Canadian region. Private VPC, AES-256 encryption at rest, TLS 1.2+ in transit and per-clinic isolation.', category: 'Hosting' },
+  { code: 'AL', title: 'Audit log', subtitle: 'Security', desc: 'Every action by a person or an AI agent logged and attributable against the patient and appointment.', specs: 'Every action is logged and attributable, and visible to your team inside HealthCo.', category: 'Security' },
+  { code: 'OT', title: 'Other RIS & EMRs', subtitle: 'Other systems', desc: 'Our integration approach is portable. Not yet live on a non-Velox system — ask us about yours.', specs: 'Our approach is portable to other RIS and EMR platforms. We are not yet live on a non-Velox system — tell us what you run and we will tell you honestly where we are.', category: 'Other systems' },
+  { code: 'NO', title: 'Billing, reports & images', subtitle: 'Out of scope', desc: 'Deliberately out of scope. We never touch billing, radiology reports or images — your RIS and PACS keep those.', specs: 'HealthCo never touches billing, radiology reports or images. Your RIS and PACS keep those.', category: 'Out of scope' },
 ];
 
 export function IntegrationsHub() {
@@ -36,17 +36,17 @@ export function IntegrationsHub() {
         </div>
 
         <h1>
-          Secure EHR &amp;<br />
-          <span className="text-primary">API Adapters</span>
+          Works with the RIS<br />
+          <span className="text-primary">you already run.</span>
         </h1>
 
-        <p>Explore our technical database adapters, file transfer sync systems, and real-time interface webhooks.</p>
+        <p>HealthCo runs a live two-way sync with Velox RIS, the dominant RIS in Canadian community imaging. Our approach is portable to other RIS and EMR platforms — tell us what you run and we'll tell you honestly where we are.</p>
 
         <div className="integrations-search">
           <Search size={17} />
           <input
             type="text"
-            placeholder="Search EMR adapters, standards, API protocols..."
+            placeholder="Search RIS, referrals, telephony, hosting..."
             value={query}
             onChange={(e) => setQuery(e.target.value)}
           />
@@ -75,7 +75,7 @@ export function IntegrationsHub() {
               <div className="integration-card-footer">
                 <span className="integration-tag">{a.category.toUpperCase()}</span>
                 <button className="integration-view-specs" onClick={() => setSelectedAdapter(a)}>
-                  View Specs <ArrowRight size={13} />
+                  How it works <ArrowRight size={13} />
                 </button>
               </div>
             </div>

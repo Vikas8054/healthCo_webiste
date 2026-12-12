@@ -1,3 +1,4 @@
+import type { ComponentProps } from 'react';
 import { Link } from 'react-router-dom';
 import type { ReactNode } from 'react';
 import { ArrowLeft, Check, type LucideIcon } from 'lucide-react';
@@ -11,13 +12,12 @@ type RoadmapItemHeroProps = {
   titleLine2: string;
   description: string;
   features: string[];
-  target: string;
-  productName: string;
-  /** Replaces the default waitlist card on the right. */
-  card?: ReactNode;
+  card: Omit<ComponentProps<typeof WaitlistCard>, 'placeholder'>;
+  /** Replaces the waitlist card on the right (e.g. the Add to Chrome sign-up). */
+  cardSlot?: ReactNode;
 };
 
-export function RoadmapItemHero({ icon: Icon, badge, titleLine1, titleLine2, description, features, target, productName, card }: RoadmapItemHeroProps) {
+export function RoadmapItemHero({ icon: Icon, badge, titleLine1, titleLine2, description, features, card, cardSlot }: RoadmapItemHeroProps) {
   return (
     <section className="roadmap-item-hero">
       <div className="container">
@@ -49,7 +49,7 @@ export function RoadmapItemHero({ icon: Icon, badge, titleLine1, titleLine2, des
             </div>
           </div>
 
-          {card ?? <WaitlistCard target={target} productName={productName} />}
+          {cardSlot ?? <WaitlistCard {...card} />}
         </div>
       </div>
     </section>

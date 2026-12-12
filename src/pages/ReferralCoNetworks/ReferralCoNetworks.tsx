@@ -1,28 +1,34 @@
-import { TrendingUp } from 'lucide-react';
-import { RoadmapItemHero } from '../../components/RoadmapItemHero/RoadmapItemHero';
+import { Send } from 'lucide-react';
+import { ReferralCoHero } from '../../components/ReferralCoHero/ReferralCoHero';
+import { ProductShowcase, type ShowcaseShot } from '../../components/ProductShowcase/ProductShowcase';
+import { GetStartedSection } from '../../components/GetStartedSection/GetStartedSection';
 import { AddToChromeCard } from '../../components/AddToChromeCard/AddToChromeCard';
 import { isSignUpEnabled } from '../../config/env';
 
-const FEATURES = [
-  'Tracks outbound referral metrics across clinics',
-  'Generates secure referral links for doctors to share',
-  'Sends WhatsApp outreach to patients directly upon provider referrals',
-  'Pre-integrates with major clinical insurance guidelines',
+const REFERRALCO_SHOTS: ShowcaseShot[] = [
+  {
+    id: 'referralco-list',
+    icon: Send,
+    label: 'ReferralCo referrals',
+    title: 'Every link, open and booking — tracked',
+    desc: 'See each referral a partner office sends: when the booking link went out, whether the patient opened it, whether they booked, and which ones need a follow-up before the link expires.',
+    image: '/referralco/referrals-list.png',
+    alt: 'HealthCo ReferralCo referrals list showing links sent, opened, booked and needing follow-up',
+  },
 ];
 
 export function ReferralCoNetworks() {
   return (
-    <RoadmapItemHero
-      icon={TrendingUp}
-      badge="ReferralCo Networks"
-      titleLine1="Outbound Referral"
-      titleLine2="Tracking & Leads"
-      description="Autonomously manage referral loops to outbound clinics. Track status conversions, verify check-ins, and keep referring doctors thanked."
-      features={FEATURES}
-      target="Q3 2026 Launch"
-      productName="ReferralCo"
-      // Falls back to the waitlist card when no sign-up form URL is configured.
-      card={isSignUpEnabled ? <AddToChromeCard /> : undefined}
-    />
+    <>
+      {/* Falls back to the waitlist card when no sign-up API is configured. */}
+      <ReferralCoHero card={isSignUpEnabled ? <AddToChromeCard /> : undefined} />
+      <ProductShowcase
+        shots={REFERRALCO_SHOTS}
+        eyebrow="SEE IT IN THE PRODUCT"
+        heading="Your side of every ReferralCo booking"
+        intro="The imaging clinic sees every referral a partner office sends, from link sent to appointment booked."
+      />
+      <GetStartedSection />
+    </>
   );
 }

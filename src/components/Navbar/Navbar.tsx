@@ -11,75 +11,75 @@ import './Navbar.css';
 
 const PLATFORM_MENU: NavDropdownColumn[] = [
   {
-    label: 'PRE-VISIT AUTOMATION',
+    label: 'BEFORE THE VISIT',
     items: [
-      { icon: FileText, title: 'Referral Intake', desc: 'Automate inbound clinical faxes', href: '/platform/referral-intake' },
-      { icon: Calendar, title: 'Intelligent Calendar', desc: 'Fill slot gaps autonomously', href: '/platform/scheduling-ai' },
+      { icon: FileText, title: 'Referral AI', desc: 'Fax to booked in about five minutes', href: '/platform/referral-intake' },
+      { icon: Calendar, title: 'Intelligent Calendar', desc: 'Patients book themselves, safely, 24/7', href: '/platform/scheduling-ai' },
     ],
   },
   {
-    label: 'CLINICAL EXECUTION',
+    label: 'EVERY CALL, EVERY PATIENT',
     items: [
-      { icon: Phone, title: 'Voice AI Agent', desc: 'Empathetic phone support 24/7', href: '/platform/voice-ai' },
-      { icon: MessageSquare, title: 'Patient Comms', desc: 'Contextual preparation texts', href: '/platform/patient-comms' },
+      { icon: Phone, title: 'Voice AI Receptionist', desc: 'Every call answered, 24/7, in 14+ languages', href: '/platform/voice-ai' },
+      { icon: MessageSquare, title: 'Communication Suite', desc: 'Two-way SMS & email, prep and reminders', href: '/platform/patient-comms' },
     ],
   },
 ];
 
 const SOLUTIONS_MENU: NavDropdownColumn[] = [
   {
-    label: 'DELIVERY MODELS',
+    label: 'SOFTWARE',
     items: [
-      { icon: User, title: 'Self-Serve Platform', desc: 'Direct software licensing', href: '/solutions/self-serve-platform' },
+      { icon: User, title: 'Self-Serve Platform', desc: 'Your team runs it · from C$799/clinic/month', href: '/solutions/self-serve-platform' },
     ],
   },
   {
-    label: 'FULLY MANAGED INTAKE',
+    label: 'MANAGED SERVICE',
     items: [
-      { icon: Shield, title: 'Fully Managed Intake', desc: 'Fully managed triage service', href: '/solutions/managed-intake' },
+      { icon: Shield, title: 'Managed Operations', desc: 'We run your booking and referral load', href: '/solutions/managed-intake' },
     ],
   },
 ];
 
 const ROADMAP_MENU: NavDropdownColumn[] = [
   {
-    label: 'IN DEVELOPMENT',
+    label: 'NEWLY LAUNCHED & IN BUILD',
     items: [
-      { icon: TrendingUp, title: 'ReferralCo Networks', desc: 'Outbound referral tracking', href: '/roadmap/referralco' },
-      { icon: Monitor, title: 'Clinic Kiosks', desc: 'In-clinic check-in tablets', href: '/roadmap/kiosks' },
+      { icon: TrendingUp, title: 'ReferralCo', desc: 'Referring offices book patients directly', href: '/roadmap/referralco' },
+      { icon: Monitor, title: 'Self Check-in Kiosk', desc: 'Newly launched · multilingual waiting room', href: '/roadmap/kiosks' },
     ],
   },
   {
-    label: 'FUTURE CONCEPTS',
+    label: 'NEXT ON THE ROADMAP',
     items: [
-      { icon: Layers, title: 'Specialty Workflow Packs', desc: 'Pre-built specialty rulesets', href: '/roadmap/specialties' },
-      { icon: Sparkles, title: 'Custom Adapters', desc: 'Request a custom EHR sync bridge', href: '/roadmap/integrations' },
+      { icon: Layers, title: 'Owner Reports', desc: 'Monthly value report & staff work-saved summary', href: '/roadmap/specialties' },
+      { icon: Sparkles, title: 'Integrations', desc: 'Velox RIS live · ask about your system', href: '/roadmap/integrations' },
     ],
   },
 ];
 
 const RESOURCES_MENU: NavDropdownColumn[] = [
   {
-    label: 'INSIGHTS & DATA',
+    label: 'INSIGHTS & RESULTS',
     items: [
-      { icon: FileText, title: 'Blog & Insights', desc: 'Latest in healthcare automation', href: '/resources/blog' },
-      { icon: Heart, title: 'Customer Stories', desc: 'Real ROI case studies', href: '/resources/customers' },
+      { icon: FileText, title: 'Insights', desc: 'Patient access in Canadian imaging', href: '/resources/blog' },
+      { icon: Heart, title: 'Results', desc: 'Measured on live Ontario clinics', href: '/resources/customers' },
     ],
   },
   {
     label: 'TRUST & VALUE',
     items: [
-      { icon: Shield, title: 'Security & Trust', desc: 'Compliance & data protection', href: '/resources/security' },
-      { icon: Calculator, title: 'ROI Calculator', desc: 'Calculate your clinic savings', href: '/resources/roi-calculator' },
+      { icon: Shield, title: 'Security & Privacy', desc: 'Data in Canada · PHIPA & PIPEDA', href: '/resources/security' },
+      { icon: Calculator, title: 'Value Calculator', desc: 'Estimate it with your own numbers', href: '/resources/roi-calculator' },
     ],
   },
 ];
 
 const MOBILE_DROPDOWN_MENUS = [
   { key: 'platform', label: 'Platform', columns: PLATFORM_MENU, footerCta: 'Explore the Platform', footerHref: '/platform' },
-  { key: 'solutions', label: 'Solutions', columns: SOLUTIONS_MENU, footerCta: 'Explore Platform Model', footerHref: '/solutions/self-serve-platform' },
-  { key: 'roadmap', label: 'Roadmap', columns: ROADMAP_MENU, footerCta: 'Explore Roadmap Hub', footerHref: '/roadmap' },
-  { key: 'resources', label: 'Resources', columns: RESOURCES_MENU, footerCta: 'Calculate Practice ROI', footerHref: '/resources/roi-calculator' },
+  { key: 'solutions', label: 'Solutions', columns: SOLUTIONS_MENU, footerCta: 'Compare both models', footerHref: '/#commercial' },
+  { key: 'roadmap', label: 'Roadmap', columns: ROADMAP_MENU, footerCta: 'Explore the Roadmap', footerHref: '/roadmap' },
+  { key: 'resources', label: 'Resources', columns: RESOURCES_MENU, footerCta: 'Open the calculator', footerHref: '/resources/roi-calculator' },
 ];
 
 export function Navbar() {
@@ -114,7 +114,7 @@ export function Navbar() {
         <Link to="/" className="logo-link">
           <img
             src="https://premium-henna.vercel.app/logomain.png"
-            alt="Health.Co Logo"
+            alt="HealthCo"
             height="40"
             style={{ height: '40px', width: 'auto' }}
           />
@@ -135,7 +135,7 @@ export function Navbar() {
             {openMenu === 'platform' && (
               <NavDropdown
                 columns={PLATFORM_MENU}
-                footerQuestion="Need a comprehensive clinical overview?"
+                footerQuestion="See how the modules work together"
                 footerCta="Explore the Platform"
                 footerHref="/platform"
               />
@@ -153,9 +153,9 @@ export function Navbar() {
             {openMenu === 'solutions' && (
               <NavDropdown
                 columns={SOLUTIONS_MENU}
-                footerQuestion="Looking for client testimonials?"
-                footerCta="Explore Platform Model"
-                footerHref="/solutions/self-serve-platform"
+                footerQuestion="Not sure which fits?"
+                footerCta="Compare both models"
+                footerHref="/#commercial"
               />
             )}
           </div>
@@ -171,8 +171,8 @@ export function Navbar() {
             {openMenu === 'roadmap' && (
               <NavDropdown
                 columns={ROADMAP_MENU}
-                footerQuestion="Interested in early beta trials?"
-                footerCta="Explore Roadmap Hub"
+                footerQuestion="Want early access?"
+                footerCta="Explore the Roadmap"
                 footerHref="/roadmap"
               />
             )}
@@ -189,8 +189,8 @@ export function Navbar() {
             {openMenu === 'resources' && (
               <NavDropdown
                 columns={RESOURCES_MENU}
-                footerQuestion="Have specific integration questions?"
-                footerCta="Calculate Practice ROI"
+                footerQuestion="See it on your own numbers"
+                footerCta="Open the calculator"
                 footerHref="/resources/roi-calculator"
               />
             )}

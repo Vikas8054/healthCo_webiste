@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from 'react';
-import { Mic, FileText, Lock, User, Brain, ClipboardList, Video } from 'lucide-react';
+import { Mic, FileText, Globe, Brain, MessageSquare, Tablet, Database, Share2 } from 'lucide-react';
 import './OrbitSection.css';
 
 // Two rings, matching the verified live-site behavior: outer ring of 6
@@ -10,25 +10,23 @@ const OUTER_DURATION = 32;
 // const INNER_DURATION = 18;
 
 const OUTER_NODES = [
-  { icon: User, label: 'Patient Portal', accent: '#0ea5e9', delay: -OUTER_DURATION * (1 / 5) },
+  { icon: Globe, label: 'Online Booking', accent: '#0ea5e9', delay: -OUTER_DURATION * (1 / 5) },
   { icon: Brain, label: 'Intelligent Calendar', accent: '#2d6bff', delay: -OUTER_DURATION * (2 / 5) },
-  { icon: ClipboardList, label: 'Digital Intake', accent: '#f59e0b', delay: -OUTER_DURATION * (3 / 5) },
-  { icon: Video, label: 'Telehealth Visits', accent: '#ec4899', delay: -OUTER_DURATION * (4 / 5) },
-  // { icon: Mic, label: 'Voice AI', accent: '#2d6bff', delay: -OUTER_DURATION * (5 / 6) },
-    // { icon: Boxes, label: 'Resource Management', accent: '#2d6bff', delay: -INNER_DURATION * (2 / 4) },
-
+  { icon: FileText, label: 'Referral AI', accent: '#f59e0b', delay: -OUTER_DURATION * (3 / 5) },
+  { icon: Share2, label: 'ReferralCo', accent: '#14b8a6', delay: -OUTER_DURATION * (4 / 5) },
+  { icon: MessageSquare, label: 'Communication Suite', accent: '#ec4899', delay: -OUTER_DURATION * (5 / 5) },
 ];
 
 const OUTER_THIRD_NODES = [
-  { icon: Lock, label: 'Eligibility & Auth', accent: '#2d6bff', delay: 0 },
+  { icon: Tablet, label: 'Self Check-in Kiosk', accent: '#2d6bff', delay: 0 },
   { icon: Mic, label: 'Voice AI', accent: '#2d6bff', delay: -OUTER_THIRD_DURATION * (1 / 3) },
-  { icon: FileText, label: 'EMR Sync', accent: '#6366f1', delay: -OUTER_THIRD_DURATION * (2 / 3) },
+  { icon: Database, label: 'Velox RIS Sync', accent: '#6366f1', delay: -OUTER_THIRD_DURATION * (2 / 3) },
 ];
 
 const STATS = [
-  { value: '9 modules', label: 'Fully Automated' },
-  { value: '98%', label: 'Task Completion' },
-  { value: '0 manual', label: 'Steps Required' },
+  { value: '8 modules', label: 'on one rules engine' },
+  { value: '24/7', label: 'booking coverage' },
+  { value: '1', label: 'human check on every referral' },
 ];
 
 // The diagram box is 680px (vs. the reference's fixed 800px canvas), so
@@ -106,14 +104,13 @@ export function OrbitSection() {
       <div className="orbit-glow orbit-glow-2"></div>
 
       <div className="container-sm orbit-header">
-        <span className="orbit-tag">« EPISODES RUN THEMSELVES »</span>
+        <span className="orbit-tag">« THE ROUTINE RUNS ITSELF »</span>
         <h2>
-          Your Focus Stays <span className="text-primary">on</span><br />
-          <span className="text-primary">Patients</span>
+          Your team stays <span className="text-primary">on</span><br />
+          <span className="text-primary">patients</span>
         </h2>
         <p>
-          The system doesn't just record what happened — it takes the next step. Your team only needs to review
-          and approve.
+          HealthCo doesn't just record what happened — it takes the next step. The routine work is handled automatically; your team reviews referrals, takes escalated calls and makes the judgement calls.
         </p>
       </div>
 
@@ -136,7 +133,7 @@ export function OrbitSection() {
         <div className="orbit-core">
           <div className="orbit-core-glass">
             <div className="orbit-core-inner">
-              <img src="/favicon.png" alt="Health.Co" />
+              <img src="/favicon.png" alt="HealthCo" />
             </div>
             <div className="orbit-core-spinner"></div>
           </div>

@@ -3,20 +3,26 @@ import './SchedulingWalkthrough.css';
 
 const STEPS = [
   {
-    title: 'Clinic & Roster Dashboard',
-    image: '/scheduling-ai/step1-dashboard.png',
-    caption: 'A comprehensive grid panel displaying active physician roster configurations, calendar slot optimization percentages, and quick access to scheduling rules.',
+    title: "Your rules, encoded",
+    heading: "Captured during onboarding",
+    alt: "Clinic rules setup",
+    image: "/scheduling-ai/step1-dashboard.png",
+    caption: "Exam durations, room-to-modality mapping, staff competencies and shifts, prep windows, requisition prerequisites, multi-exam sequencing, buffers and walk-in capacity."
   },
   {
-    title: 'Conflict Optimization & Backfilling',
-    image: '/scheduling-ai/step2-conflict.png',
-    caption: 'The AI solver scans the patient waitlist and backfills any cancellation events instantly, resolving appointment conflicts in seconds while adhering to clinician guidelines.',
+    title: "Only valid slots offered",
+    heading: "Every request checked against every rule",
+    alt: "Available slots",
+    image: "/scheduling-ai/step2-conflict.png",
+    caption: "When a patient, the Voice AI or the kiosk asks for availability, the engine returns only slots that satisfy every constraint — two-exam visits included."
   },
   {
-    title: 'Device & Room Allocation Matrix',
-    image: '/scheduling-ai/step3-device.png',
-    caption: 'Ensures precise allocation of specialized clinical assets like scan rooms or hardware devices, matching their real-time availability with matching provider shifts.',
-  },
+    title: "Rooms and staff, as they really are",
+    heading: "Capacity follows the roster",
+    alt: "Rooms and staff capacity",
+    image: "/scheduling-ai/step3-device.png",
+    caption: "Three ultrasound rooms but two sonographers on Thursday afternoon means capacity is two. The calendar knows."
+  }
 ];
 
 export function SchedulingWalkthrough() {
@@ -63,12 +69,13 @@ export function SchedulingWalkthrough() {
             >
               <div className={`walkthrough-card ${activeStep === i ? 'active' : ''}`}>
                 <div className="walkthrough-mockup-frame">
-                  <div className="walkthrough-window">
-                    <img src={s.image} alt={s.title} />
+                  <div className={`walkthrough-window ${"narrow" in s && s.narrow ? 'walkthrough-window-narrow' : ''}`}>
+                    <img src={s.image} alt={s.alt} />
                   </div>
                 </div>
                 <div className="walkthrough-card-caption">
                   <h3 className="walkthrough-mobile-title">{s.title}</h3>
+                  <h4 className="walkthrough-heading">{s.heading}</h4>
                   <p className="walkthrough-caption">{s.caption}</p>
                 </div>
               </div>

@@ -1,0 +1,96 @@
+.hero-video {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  max-width: 100%;
+  border-radius: 1rem;
+  overflow: hidden;
+  background: #0b1220;
+  border: 1px solid #e2e8f2;
+  box-shadow: 0 30px 60px -28px rgba(30, 64, 175, 0.4);
+  isolation: isolate;
+}
+
+/* The iframe is taller than the frame: the video stays exactly in view,
+   while YouTube's title bar (top) and "Watch on YouTube" strip (bottom)
+   sit in the letterbox area that gets cropped away. */
+.hero-video-crop {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: -200px;
+  bottom: -200px;
+  pointer-events: none;
+}
+.hero-video-crop > *,
+.hero-video-crop iframe {
+  width: 100%;
+  height: 100%;
+  border: 0;
+  display: block;
+}
+
+.hero-video-poster-img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  z-index: 1;
+}
+
+/* One big click target over the whole video: play / pause */
+.hero-video-toggle {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: transparent;
+  cursor: pointer;
+}
+.hero-video-toggle:focus-visible { outline: 3px solid #93c5fd; outline-offset: -3px; }
+
+.hero-video-toggle-icon {
+  width: 4.25rem;
+  height: 4.25rem;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #fff;
+  background: linear-gradient(135deg, #3b7bff, #1f56e0);
+  box-shadow: 0 0 0 10px rgba(45, 107, 255, 0.18), 0 18px 40px -12px rgba(30, 64, 175, 0.8);
+  transition: transform 0.25s ease, opacity 0.25s ease;
+}
+.hero-video-toggle-icon svg { margin-left: 3px; }
+.hero-video-playing .hero-video-toggle-icon svg { margin-left: 0; }
+.hero-video-toggle:hover .hero-video-toggle-icon { transform: scale(1.06); }
+
+@media (prefers-reduced-motion: no-preference) {
+  .hero-video-idle .hero-video-toggle-icon { animation: hero-video-pulse 2.4s ease-out infinite; }
+}
+@keyframes hero-video-pulse {
+  0% { box-shadow: 0 0 0 0 rgba(45, 107, 255, 0.45), 0 18px 40px -12px rgba(30, 64, 175, 0.8); }
+  100% { box-shadow: 0 0 0 22px rgba(45, 107, 255, 0), 0 18px 40px -12px rgba(30, 64, 175, 0.8); }
+}
+
+/* While playing, the button hides and only shows (as a pause icon) on hover */
+.hero-video-playing .hero-video-toggle-icon {
+  opacity: 0;
+  width: 3.5rem;
+  height: 3.5rem;
+  background: rgba(15, 23, 42, 0.55);
+  box-shadow: none;
+  backdrop-filter: blur(6px);
+}
+.hero-video-playing .hero-video-toggle:hover .hero-video-toggle-icon,
+.hero-video-playing .hero-video-toggle:focus-visible .hero-video-toggle-icon { opacity: 1; }
+
+/* While paused, dim the frame slightly behind the play button */
+.hero-video-paused .hero-video-toggle { background: rgba(15, 23, 42, 0.25); }
+
+@media (hover: none) {
+  .hero-video-playing .hero-video-toggle-icon { opacity: 0; }
+}

@@ -4,17 +4,17 @@ import { ArrowLeft, Phone, CheckCircle2, ArrowRight, User, Activity } from 'luci
 import './VoiceHero.css';
 
 const FEATURES = [
-  'Responds to clinical inquiries in real-time',
-  'Understands complex medical modalities, procedures, and doctor schedules',
-  'Fills cancellation slots proactively by calling waitlisted patients',
-  'Attaches call audio logs and transcription notes back to the EMR',
+  'Answers hours, directions, what to bring and exam prep questions',
+  "Books through your calendar's rules, so what it commits to you can deliver",
+  'Escalates on rules you set — into a queue inside HealthCo, not voicemail',
+  'Logs every call, action and outcome against the patient and appointment',
 ];
 
 const MESSAGES = [
-  { type: 'patient', tag: 'Patient (Inbound)', text: 'Hello, I need to book a diagnostic scan for next week with Dr. Jenkins.' },
-  { type: 'ai', tag: 'HealthCo AI', text: 'Hi! I can help you with that. Roster query shows openings for next Tuesday, April 14, at 9:30 AM and 11:00 AM. Do either of those work?' },
-  { type: 'patient', tag: 'Patient (Inbound)', text: '9:30 AM works. Also, do I need to fast before the scan?' },
-  { type: 'ai', tag: 'HealthCo AI', text: "Great! 9:30 AM is reserved. For Dr. Jenkins' scan, please do not eat or drink anything other than water for 4 hours prior. I've sent these details via SMS." },
+  { type: 'patient', tag: 'Patient (Inbound)', text: 'Hi, my doctor faxed a requisition for an abdominal ultrasound. Can I book for next week?' },
+  { type: 'ai', tag: 'HealthCo Voice AI', text: 'I can help with that. I have openings next Tuesday at 9:30 AM and 11:00 AM. Would either work?' },
+  { type: 'patient', tag: 'Patient (Inbound)', text: '9:30 AM works. Do I need to fast before the scan?' },
+  { type: 'ai', tag: 'HealthCo Voice AI', text: "Great, 9:30 AM is booked. For an abdominal ultrasound, please fast for 8 hours beforehand. I've sent the details by SMS." },
 ] as const;
 
 const CYCLE_LENGTH = MESSAGES.length + 1 + 2; // + EHR badge step + 2 hold ticks before reset
@@ -40,18 +40,18 @@ export function VoiceHero() {
           <div className="voice-hero-content">
             <div className="hero-badge">
               <Phone size={14} />
-              <span>Conversational Voice AI</span>
+              <span>Voice AI Receptionist</span>
             </div>
 
             <h1>
-              Voice AI<br />
-              <span className="text-primary">Agent Scribe</span>
+              Your front desk<br />
+              <span className="text-primary">never sleeps.</span>
             </h1>
 
             <p>
-              AI Voice Agent with 14+ languages, 20+ concurrent calls and flexible scheduling acts as both an
-              expert inbound receptionist — managing complex schedules and ensuring zero missed calls with a
-              personal touch — and a proactive outbound assistant.
+              A 24/7 multilingual receptionist that answers every call, handles bookings, reschedules and cancellations
+              directly in your calendar, and escalates to your team only when a call needs a person. Up to 20 calls at
+              once, in 14+ languages including English, French, Punjabi and Hindi.
             </p>
 
             <ul className="voice-feature-list">
@@ -75,8 +75,8 @@ export function VoiceHero() {
               <div className="voice-phone-header">
                 <span className="voice-phone-dot"></span>
                 <div>
-                  <p className="voice-phone-title">Voice Call Active</p>
-                  <p className="voice-phone-subtitle">Secure AI Receptionist</p>
+                  <p className="voice-phone-title">Call in progress · 7:42 PM</p>
+                  <p className="voice-phone-subtitle">HealthCo Voice AI</p>
                 </div>
                 {/* <div className="voice-phone-wave">
                   <span></span>
@@ -101,14 +101,14 @@ export function VoiceHero() {
 
                 {step > MESSAGES.length && (
                   <div className="voice-ehr-badge">
-                    <CheckCircle2 size={13} /> Scheduled &amp; committed to Epic EHR ID #9412
+                    <CheckCircle2 size={13} /> Booked in your calendar
                   </div>
                 )}
               </div>
 
               <div className="voice-phone-footer">
                 <span className="voice-live-badge">
-                  <span className="voice-live-dot"></span> Live Sync
+                  <span className="voice-live-dot"></span> Booked in calendar
                 </span>
               </div>
             </div>

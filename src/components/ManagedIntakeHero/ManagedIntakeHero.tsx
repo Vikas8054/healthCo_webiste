@@ -1,13 +1,13 @@
 import { Link } from 'react-router-dom';
-import { Check, Users, Clock, ArrowLeft, Info } from 'lucide-react';
+import { Users, Clock, ArrowLeft, Info, CalendarCheck, FileText, Moon, BarChart3, KeyRound } from 'lucide-react';
 import './ManagedIntakeHero.css';
 
 const KEY_PROPOSITIONS = [
-  '100% success-based alignment—we only succeed when patients complete their appointments',
-  'No software licenses, no scheduler hiring, no coordinator retention worries',
-  'Full deployment of all 6 platform modules managed by HealthCo specialists',
-  'Empathic call-center support, outbound recall campaigns, and rapid triage response included',
-  'Ideal for filling idle diagnostic or specialty provider capacity quickly',
+  { icon: CalendarCheck, title: 'Booking desk', desc: 'Booking, rescheduling and cancellations, run by our team against your calendar' },
+  { icon: FileText, title: 'Referral intake', desc: 'Referral AI run end to end, escalating only where your review is required' },
+  { icon: Moon, title: 'After-hours coverage', desc: 'After-hours voice, chat and email coverage' },
+  { icon: BarChart3, title: 'Quarterly reviews', desc: 'Reviews against agreed KPIs: no-shows, referral turnaround, call capacity' },
+  { icon: KeyRound, title: 'One account', desc: 'One account your clinic provisions — fewer system logins in fewer hands' },
 ];
 
 export function ManagedIntakeHero() {
@@ -21,65 +21,68 @@ export function ManagedIntakeHero() {
         <div className="selfserve-hero-grid">
           <div className="selfserve-hero-content">
             <div className="hero-badge">
-              <span>Success-Fee Engagement</span>
+              <span>Managed Operations</span>
             </div>
 
-            <h1>Fully-Managed Intake</h1>
+            <h1>Managed Operations</h1>
 
-            <p className="managed-intro">Offload your entire front desk. Pay only when patients show up.</p>
+            <p className="managed-intro">We run the booking load. You pay per booked appointment.</p>
 
             <p>
-              The ultimate commercial differentiator. If you face scheduler recruitment shortages or want to
-              guarantee results, HealthCo acts as your virtual front-office. We configure the entire platform and
-              deploy our specialized customer success team to manage faxes, make calls, and book appointments. We
-              absorb the risk and are paid a fee ONLY for completed visits.
+              If you're short on front-desk staff or about to hire, our trained operations team can take on the work —
+              inside HealthCo, on your calendar, under your rules. We handle booking, rescheduling and cancellations,
+              referral intake and coordination, reminders and follow-up, and after-hours coverage, with everything in
+              your calendar by morning.
             </p>
 
-            <span className="selfserve-section-label">Key Propositions</span>
+            <span className="selfserve-section-label">What we take on</span>
 
-            <div className="selfserve-props-grid">
+            <div className="takeon-grid">
               {KEY_PROPOSITIONS.map((p) => (
-                <div className="selfserve-prop-card" key={p}>
-                  <span className="selfserve-prop-check"><Check size={13} /></span>
-                  <span>{p}</span>
+                <div className="takeon-card" key={p.title}>
+                  <span className="takeon-icon"><p.icon size={18} /></span>
+                  <div>
+                    <h3 className="takeon-title">{p.title}</h3>
+                    <p className="takeon-desc">{p.desc}</p>
+                  </div>
                 </div>
               ))}
             </div>
           </div>
 
           <div className="selfserve-price-card">
-            <span className="selfserve-price-label">Commercial Shape</span>
+            <span className="selfserve-price-label">Pricing</span>
             <div className="selfserve-price-value">
-              $12 - $18 <span>/ Completed Visit</span>
+              C$1.20 – C$1.50 <span>/ booked appointment</span>
             </div>
-            <p className="selfserve-price-note">Zero setup fees. Zero subscription fees. If the patient does not show up, you pay nothing.</p>
+            <p className="selfserve-price-note">C$2,500 one-time setup. One-year agreement. Final rate depends on monthly volume. Compare it with a front-desk hire at C$45–55k a year loaded.</p>
 
             <div className="selfserve-price-divider"></div>
 
             <div className="selfserve-price-item">
               <div className="selfserve-price-icon"><Users size={17} /></div>
               <div>
-                <h4>Target Audience</h4>
-                <p>Growth-minded specialty practices (e.g., gastroenterology, orthopedics, cardiology) wanting maximum volume with zero administrative overhead.</p>
+                <h4>Who it's for</h4>
+                <p>Imaging clinics hiring for the front desk, struggling to keep booking staff, or wanting after-hours coverage no single hire can provide.</p>
               </div>
             </div>
 
             <div className="selfserve-price-item">
               <div className="selfserve-price-icon"><Clock size={17} /></div>
               <div>
-                <h4>Onboarding &amp; Deployment Time</h4>
-                <p>&lt; 48 hours setup</p>
+                <h4>Onboarding</h4>
+                <p>Joins our monthly cohort of eight locations.</p>
               </div>
             </div>
 
-            <a href="/contact" className="selfserve-btn-dark">Book Onboarding Evaluation Call</a>
-            <a href="/contact" className="selfserve-btn-outline">View Comprehensive Pricing Structures</a>
+            <a href="/contact" className="selfserve-btn-dark">Book a walkthrough</a>
+            <a href="/contact" className="selfserve-btn-outline">Compare with a front-desk hire</a>
 
             <div className="managed-alignment-box">
               <Info size={15} />
               <div>
-                <h5>Success Alignment Check</h5>
-                <p>Under the success-fee model, HealthCo assumes 100% of the operational risk. Because of this, we audit clinic capacity during onboarding to ensure we can achieve target scheduling yields together.</p>
+                <h5>Before we start</h5>
+                <p>Every engagement begins with a signed agency agreement naming HealthCo as your authorised agent for appointment data, and a review of your volumes so the per-appointment rate fits.</p>
               </div>
             </div>
           </div>

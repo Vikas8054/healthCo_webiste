@@ -6,20 +6,16 @@ import './ROICalculatorPage.css';
 
 const FAQS = [
   {
-    q: 'Does HealthCo integrate with my current EMR?',
-    a: 'Yes. We interface natively with major EHR/EMR platforms using standard HL7 feeds, FHIR Version 4 APIs, and secure database adapters to ensure bi-directional record and calendar synchronization.',
+    q: 'Does HealthCo work with our RIS?',
+    a: 'Yes, if you run Velox: two-way sync of appointment data and technician schedules through one account you provision, under a signed agency agreement. We never touch reports or images. On another system? Our approach is portable — ask us and we\'ll tell you honestly where we are.',
   },
   {
-    q: 'Is patient data secure during the ROI calculations?',
-    a: 'Absolutely. The calculator is a client-side calculator that runs entirely inside your browser. No clinic operational data, referrals counts, or physician numbers are transmitted or stored on our servers.',
+    q: 'Are you compliant with Canadian privacy law?',
+    a: 'HealthCo is built and operated to PHIPA and PIPEDA requirements, and all data is held in Canada. Your clinic remains the health information custodian; we act as your authorised agent under a signed agreement. No certification exists for PHIPA, so we show you our controls instead.',
   },
   {
-    q: 'Is HealthCo compliant with Canadian health data laws?',
-    a: 'Yes. HealthCo is fully compliant with HIPAA, PIPEDA, and PHIPA regulations. All clinical logs, call transcript files, and database records are processed and stored exclusively within Canada.',
-  },
-  {
-    q: 'What is the success-fee engagement model?',
-    a: 'Rather than licensing software with static upfront fees, HealthCo acts as your virtual front-office. We configure the entire platform and deploy specialists to check faxes and book slots. You are billed a flat transaction fee ($12 - $18) ONLY for patients who complete their visits.',
+    q: 'How is the managed service priced?',
+    a: 'Per booked appointment — C$1.20 to C$1.50 depending on volume — plus C$2,500 one-time setup, on a one-year agreement. We compare it with a front-desk hire (C$45–55k a year loaded), not with our software tiers.',
   },
 ];
 
@@ -36,15 +32,15 @@ export function ROICalculatorPage() {
           <div className="roicalc-header">
             <div className="hero-badge">
               <Calculator size={14} />
-              <span>ROI Assessment</span>
+              <span>Value Calculator</span>
             </div>
 
             <h1>
-              Calculate Your Clinic's<br />
-              <span className="text-primary">Operational Yield</span>
+              Estimate it with<br />
+              <span className="text-primary">your own numbers.</span>
             </h1>
 
-            <p>Estimate the clinical coordinator hours reclaimed and revenue leakage plugged by HealthCo's automated OS.</p>
+            <p>See the staff time and after-hours bookings HealthCo could return to your clinic. Every assumption comes from measured data at a live Ontario clinic and is shown under the calculator.</p>
           </div>
         </div>
       </section>

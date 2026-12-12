@@ -1,4 +1,5 @@
-import { useEffect, useState } from 'react';
+import { useState } from 'react';
+import { BookingFormEmbed } from '../../components/BookingFormEmbed/BookingFormEmbed';
 import { Mail, Activity, MapPin, ShieldCheck, ChevronDown, Sparkles, Lock, CheckCircle2, Clock } from 'lucide-react';
 import './Contact.css';
 
@@ -6,59 +7,52 @@ const CONTACT_CHANNELS = [
   {
     icon: Mail,
     iconClass: 'channel-icon-blue',
-    label: 'Sales & Integrations',
-    desc: 'For custom EHR bridge setups and enterprise pricing inquiries.',
-    value: 'sales@healthco.org',
+    label: 'Sales',
+    desc: 'Report Cards, demos, pricing and group pilots.',
+    value: 'sales@healthco.ai',
+    href: 'mailto:sales@healthco.ai',
   },
   {
     icon: Activity,
     iconClass: 'channel-icon-green',
-    label: '24/7 Operations Support',
-    desc: 'Active client hotline for system updates and emergency ticket dispatch.',
-    value: '+1 (800) 555-0190',
+    label: 'Call us',
+    desc: 'Our own Voice AI answers — try it.',
+    value: '+1 (437) 247-7419',
+    href: 'tel:+14372477419',
   },
   {
     icon: MapPin,
     iconClass: 'channel-icon-gray',
-    label: 'Headquarters',
-    desc: 'Health.Co Inc. Office and Clinical R&D Lab.',
-    value: 'One Medical Plaza, Suite 400, Boston, MA 02111',
+    label: 'Office',
+    desc: 'HealthCo',
+    value: '5200 Yonge Street, North York, ON M2N 5P6',
+    href: '',
   },
 ];
 
 const COMPLIANCE_BADGES = [
-  { icon: Lock, label: 'SOC2 Type II' },
-  { icon: CheckCircle2, label: 'HIPAA Certified' },
-  { icon: Clock, label: '99.9% Uptime SLA' },
+  { icon: Lock, label: 'Data in Canada' },
+  { icon: CheckCircle2, label: 'PHIPA & PIPEDA' },
+  { icon: Clock, label: 'Full audit trail' },
 ];
 
 const FAQS = [
   {
     q: 'How long does onboarding take?',
-    a: 'Most clinics go from signup to a fully automated workflow in under 48 hours, with a dedicated integrations specialist guiding EHR/EMR connection and staff setup.',
+    a: "Roughly 8–14 hours of our team's work per site, across discovery, integration, configuration and training. We onboard eight locations a month, so start dates follow our cohort schedule — ask how many seats are left this month.",
   },
   {
-    q: 'Is Health.Co fully HIPAA compliant?',
-    a: 'Yes. Health.Co is SOC2 Type II and HIPAA certified, with bi-directional FHIR/HL7 sync and a 99.9% uptime SLA backing every module.',
+    q: 'How do you protect patient privacy?',
+    a: "All data stays in Canada, encrypted at rest and in transit, isolated per clinic, with every action logged. We're built and operated to PHIPA and PIPEDA requirements and act as your clinic's authorised agent under a signed agreement.",
   },
   {
-    q: 'Can I choose which modules to license?',
-    a: 'Yes. Modules are licensed independently, so you can start with one — like Referral AI or Voice AI — and add others as your clinic scales.',
+    q: 'Can we start small?',
+    a: 'Yes. Tiers are cumulative — Online Booking from C$799, Pro Document C$1,290, Pro Voice C$1,990, All-Inclusive C$2,990 per clinic per month — and the kiosk is an add-on from C$399. Many clinics start with the 60-Day Referral Rescue: one site, Referral AI plus the calendar, C$499 a month for 60 days with no setup fee.',
   },
 ];
 
 export function Contact() {
   const [openFaq, setOpenFaq] = useState<number | null>(null);
-
-  useEffect(() => {
-    const script = document.createElement('script');
-    script.src = 'https://app.healthco.co/js/form_embed.js';
-    script.async = true;
-    document.body.appendChild(script);
-    return () => {
-      document.body.removeChild(script);
-    };
-  }, []);
 
   return (
     <section className="contact-section">
@@ -66,22 +60,22 @@ export function Contact() {
         <div className="contact-header">
           <div className="hero-badge">
             <Sparkles size={14} />
-            <span>Connect with Health.Co</span>
+            <span>Contact <span className="brand-name">HealthCo</span></span>
           </div>
 
           <h1>
-            Let's Automate Your<span className="text-primary"> Clinical Workflows</span>
+            Let's find the bookings<span className="text-primary"> you're losing.</span>
           </h1>
           <p>
-            Get in touch with our clinical operations experts to explore custom integrations, request specific
-            modules, or book a guided trial tailored to your practice size.
+            Talk to a founder about your clinic, request your free Patient Access Report Card, or ask us anything
+            about integration, privacy or pricing.
           </p>
         </div>
 
         <div className="contact-grid">
           <div className="contact-info">
             <div>
-              <span className="contact-info-label">Direct Contact Channels</span>
+              <span className="contact-info-label">Reach us directly</span>
               <div className="contact-channels">
                 {CONTACT_CHANNELS.map((c) => (
                   <div className="contact-channel" key={c.label}>
@@ -91,7 +85,7 @@ export function Contact() {
                     <div>
                       <p className="channel-label">{c.label}</p>
                       <p className="channel-desc">{c.desc}</p>
-                      <p className="channel-value">{c.value}</p>
+                      <p className="channel-value">{c.href ? <a href={c.href}>{c.value}</a> : c.value}</p>
                     </div>
                   </div>
                 ))}
@@ -101,9 +95,9 @@ export function Contact() {
             <div className="compliance-card">
               <div className="compliance-header">
                 <ShieldCheck size={16} />
-                <span>Compliance Standards</span>
+                <span>Privacy &amp; security</span>
               </div>
-              <p>Health.Co is built with absolute security in mind. Our workflows align perfectly with major EHR privacy criteria.</p>
+              <p>All data held in Canada. Built and operated to PHIPA and PIPEDA requirements, with every action logged and attributable.</p>
               <div className="compliance-badges">
                 {COMPLIANCE_BADGES.map((b) => (
                   <span className="compliance-badge" key={b.label}>
@@ -114,7 +108,7 @@ export function Contact() {
             </div>
 
             <div className="faq-list">
-              <span className="contact-info-label">Common Questions</span>
+              <span className="contact-info-label">Common questions</span>
               {FAQS.map((f, i) => (
                 <div className="faq-item" key={f.q}>
                   <button
@@ -132,23 +126,7 @@ export function Contact() {
           </div>
 
           <div className="contact-form contact-form-embed">
-            <iframe
-              src="https://app.healthco.co/widget/form/nKmikf6oVdGuujND33xc"
-              style={{ width: '100%', maxWidth: '100%', height: '774px', border: 'none', borderRadius: '3px', display: 'block' }}
-              id="inline-nKmikf6oVdGuujND33xc"
-              data-layout="{'id':'INLINE'}"
-              data-trigger-type="alwaysShow"
-              data-trigger-value=""
-              data-activation-type="alwaysActivated"
-              data-activation-value=""
-              data-deactivation-type="neverDeactivate"
-              data-deactivation-value=""
-              data-form-name="Book Demo Form(without address field) - Website"
-              data-height="774"
-              data-layout-iframe-id="inline-nKmikf6oVdGuujND33xc"
-              data-form-id="nKmikf6oVdGuujND33xc"
-              title="Book Demo Form(without address field) - Website"
-            />
+            <BookingFormEmbed />
           </div>
         </div>
       </div>

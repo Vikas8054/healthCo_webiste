@@ -5,95 +5,95 @@ import './ModuleGridSection.css';
 const CORE_MODULES = [
   {
     icon: FileText,
-    title: 'Referral Intake & Triage',
-    metricLabel: 'Triage Time Reduction',
-    metric: '92%',
-    desc: 'Automate inbound clinical faxes and clinical intake pipelines into clean, actionable referrals in 25 seconds.',
-    tag: 'Pre Visit',
+    title: 'Referral AI',
+    metricLabel: 'Fax to booked',
+    metric: '~5 min',
+    desc: 'Extracts patient, exam, prep and referring physician from faxed and PDF requisitions, queues them for staff approval, then sends a one-time booking link.',
+    tag: 'Before the visit',
     link: 'Explore',
     href: '/platform/referral-intake',
   },
   {
     icon: Calendar,
-    title: 'AI Scheduling',
-    metricLabel: 'Cancellation Fill Rate',
-    metric: '88%',
-    desc: 'Self-correcting scheduling algorithms that fill slots, resolve cancellations, and match the right clinician.',
-    tag: 'Pre Visit',
+    title: 'Intelligent Calendar & Online Booking',
+    metricLabel: 'Zero-touch bookings',
+    metric: '2,600+',
+    desc: 'Patients book, reschedule and cancel themselves 24/7 — shown only slots that satisfy your modality, room, staff, prep and requisition rules.',
+    tag: 'Before the visit',
     link: 'Explore',
     href: '/platform/scheduling-ai',
   },
   {
     icon: MessageCircle,
-    title: 'Patient Communication',
-    metricLabel: 'Patient Prep Compliance',
-    metric: '98.5%',
-    desc: 'Bi-directional, context-rich SMS & Email conversational assistant that acts like an empathetic staff member.',
-    tag: 'Pre Visit',
+    title: 'Communication Suite',
+    metricLabel: 'Status',
+    metric: 'Newly launched',
+    desc: 'Two-way SMS and email anchored to the patient record: confirmations, prep instructions, reminders at one week, 48 hours and 24 hours, and no-show recovery.',
+    tag: 'Before the visit',
     link: 'Explore',
     href: '/platform/patient-comms',
   },
   {
+    icon: Share2,
+    title: 'ReferralCo',
+    metricLabel: 'In build',
+    metric: 'Date TBC',
+    desc: "Lets a referring office book the patient straight into your calendar while they're still in the room — or send a one-time booking link. Free for referrers.",
+    tag: 'Before the visit',
+    link: 'Explore',
+    href: '/roadmap/referralco',
+  },
+  {
     icon: Phone,
-    title: 'Voice AI Agent',
-    metricLabel: 'Phone Line Relief',
-    metric: '72%',
-    desc: 'Empathic, ultra-low latency conversational phone agents that answer inquiries and schedule outbound recourses.',
-    tag: 'During Visit',
+    title: 'Voice AI Receptionist',
+    metricLabel: 'After-hours calls answered',
+    metric: '3,391',
+    desc: 'Answers up to 20 calls at once, 24/7, in 14+ languages. Books through the same rules-safe path as online booking and escalates on rules you set.',
+    tag: 'Every call',
     link: 'Explore',
     href: '/platform/voice-ai',
   },
   {
     icon: Database,
-    title: 'EHR / EMR Sync',
-    metricLabel: 'Data Accuracy',
-    metric: '99.9%',
-    desc: 'Seamless, robust integrations with Epic, Athena, eCW, and 40+ EHRs via bi-directional FHIR and database connectors.',
-    tag: 'During Visit',
+    title: 'Velox RIS Sync',
+    metricLabel: 'Integration',
+    metric: 'Two-way',
+    desc: 'Two-way sync of appointment data and technician schedules with Velox RIS, under a signed agency agreement, using one account your clinic provisions. We never touch reports or images.',
+    tag: 'Foundation',
     link: 'Explore',
     href: '/roadmap/integrations',
   },
   {
     icon: BarChart3,
-    title: 'Operational Insights',
-    metricLabel: 'Referral Leakage Cut',
-    metric: '45%',
-    desc: 'Real-time dashboard tracking referral conversion bottlenecks, clinic utilization trends, and leakages.',
-    tag: 'During Visit',
+    title: 'Today Board & Reporting',
+    metricLabel: 'Audit trail',
+    metric: 'Every action',
+    desc: "One screen for today's bookings, calls and referrals, plus utilisation, no-show and throughput reporting. Every action — human or AI — logged and attributable.",
+    tag: 'Every day',
     link: 'Explore',
-    href: '/resources/roi-calculator',
+    href: '/platform',
   },
 ];
 
 const PREVIEW_MODULES = [
   {
-    icon: Share2,
-    title: 'ReferralCo Network',
-    metricLabel: 'Coming Soon',
-    metric: 'Q4 2026',
-    desc: 'Transforming clinical referrals from paper silos to a digital network. ReferralCo provides a lightweight, secure hub for connecting clinics to specialists.',
-    tag: 'Preview',
-    link: 'Waitlist Details',
-    href: '/roadmap/referralco',
-  },
-  {
     icon: Tablet,
-    title: 'Patient Check-in Kiosks',
-    metricLabel: 'Coming Soon',
-    metric: 'Q1 2027',
-    desc: "Extending HealthCo's seamless digital intake experience to the physical lobby. iPad-based smart kiosks for on-site check-in.",
-    tag: 'Preview',
-    link: 'Waitlist Details',
+    title: 'Self Check-in Kiosk',
+    metricLabel: 'Newly launched',
+    metric: 'Early cohort',
+    desc: 'Multilingual iPad check-in that updates arrival status automatically and calls patients aloud in their own language. From C$399/month.',
+    tag: 'Early',
+    link: 'Kiosk details',
     href: '/roadmap/kiosks',
   },
   {
     icon: Layers,
-    title: 'Specialty Workflow Packs',
-    metricLabel: 'Coming Soon',
-    metric: 'Q2 2027',
-    desc: 'Pre-configured workflow rules, SMS preparation templates, and intake guidelines customized for specific specialties.',
-    tag: 'Preview',
-    link: 'Waitlist Details',
+    title: 'Owner Reports',
+    metricLabel: 'Next',
+    metric: 'Date TBC',
+    desc: 'An automatic, dollar-denominated monthly report for owners, and a daily work-saved summary for your front desk.',
+    tag: 'Next',
+    link: 'Roadmap details',
     href: '/roadmap/specialties',
   },
 ];
@@ -103,17 +103,16 @@ export function ModuleGridSection() {
     <section className="module-grid-section">
       <div className="container">
         <div className="module-grid-header">
-          <span className="module-grid-tag">9-MODULE SYSTEM GRID</span>
-          <h2>A cohesive system of record and action</h2>
+          <span className="module-grid-tag">THE PLATFORM</span>
+          <h2>Seven modules live today. One rules engine underneath.</h2>
           <p>
-            Our 6 core modules combined with 3 preview features provide a robust framework that grows with your
-            practice.
+            Seven modules are live in Ontario clinics now, alongside what has just launched and what comes next — each reading from the same intelligent calendar.
           </p>
         </div>
 
         <div className="module-grid">
           {[...CORE_MODULES, ...PREVIEW_MODULES].map((m) => (
-            <div className={`module-grid-card ${m.tag === 'Preview' ? 'module-grid-card-preview' : ''}`} key={m.title}>
+            <div className={`module-grid-card ${PREVIEW_MODULES.some((p) => p.title === m.title) ? 'module-grid-card-preview' : ''}`} key={m.title}>
               <div className="module-grid-card-top">
                 <div className="module-grid-icon">
                   <m.icon size={18} />

@@ -3,25 +3,33 @@ import './PatientCommsWalkthrough.css';
 
 const STEPS = [
   {
-    title: 'Automated SMS',
-    image: '/patient-comms/step1-sms.png',
-    caption: 'The AI agent instantly triggers personalized SMS as soon as a referral is received, introducing the practice and starting the intake workflow without staff intervention.',
+    title: "Confirmation & prep",
+    heading: "Ready before they arrive",
+    alt: "Confirmation SMS",
+    image: "/patient-comms/inbox-live.png",
+    caption: "The moment an appointment is booked, the patient gets a confirmation and exam-specific prep instructions in their chosen language."
   },
   {
-    title: 'Interactive Appointment Scheduling',
-    image: '/patient-comms/step2-scheduling.png',
-    caption: 'Patients reschedule or select new appointment slots directly through the secure link, choosing from real-time available scan and provider time slots.',
+    title: "Self-reschedule & cancel",
+    heading: "The slot comes back, not a no-show",
+    alt: "Self-reschedule link",
+    image: "/patient-comms/step2-scheduling.png",
+    caption: "Patients use secure links to reschedule or cancel themselves, so the slot returns to the calendar instead of sitting empty."
   },
   {
-    title: 'Centralized Practice Dashboard',
-    image: '/patient-comms/step3-dashboard.png',
-    caption: 'Every SMS, email, and booking event is logged automatically inside a centralized activity timeline, giving staff full visibility into each patient interaction.',
+    title: "Two-way conversations",
+    heading: "Patients can reply",
+    alt: "Two-way messages",
+    image: "/patient-comms/step3-dashboard.png",
+    caption: "Patients reply by SMS or email with questions or change requests. Automation handles the routine; your team steps in where needed."
   },
   {
-    title: 'Patient Journey Tracker',
-    image: '/patient-comms/step4-tracker.png',
-    caption: "Track each patient's complete journey — from initial referral sync to confirmed appointment — with a full audit trail of every automated touchpoint.",
-  },
+    title: "Follow-up & recall",
+    heading: "After the visit, too",
+    alt: "Follow-up timeline",
+    image: "/patient-comms/step4-tracker.png",
+    caption: "Post-visit check-ins, recall nudges for interval exams such as bone density, and re-engagement for missed visits — all logged against the record."
+  }
 ];
 
 export function PatientCommsWalkthrough() {
@@ -69,11 +77,12 @@ export function PatientCommsWalkthrough() {
               <div className={`walkthrough-card ${activeStep === i ? 'active' : ''}`}>
                 <div className="walkthrough-mockup-frame">
                   <div className="walkthrough-window">
-                    <img src={s.image} alt={s.title} />
+                    <img src={s.image} alt={s.alt} />
                   </div>
                 </div>
                 <div className="walkthrough-card-caption">
                   <h3 className="walkthrough-mobile-title">{s.title}</h3>
+                  <h4 className="walkthrough-heading">{s.heading}</h4>
                   <p className="walkthrough-caption">{s.caption}</p>
                 </div>
               </div>

@@ -40,12 +40,12 @@ export function AdapterSpecDrawer({ adapter, onClose }: AdapterSpecDrawerProps) 
             <p className="adapter-drawer-desc">{adapter.desc}</p>
 
             <div className="adapter-drawer-specs-box">
-              <span className="adapter-drawer-specs-label"><Activity size={13} /> Technical Specifications</span>
+              <span className="adapter-drawer-specs-label"><Activity size={13} /> How it works</span>
               <p>{adapter.specs}</p>
             </div>
 
             <a href="/contact" className="adapter-drawer-cta">
-              Request Adapter Integration <ArrowRight size={16} />
+              Ask us about your system <ArrowRight size={16} />
             </a>
           </>
         )}

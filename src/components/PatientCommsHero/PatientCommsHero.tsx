@@ -3,10 +3,10 @@ import { ArrowLeft, MessageCircle, CheckCircle2, ArrowRight } from 'lucide-react
 import './PatientCommsHero.css';
 
 const IMPACT_ITEMS = [
-  'Reaches out automatically via SMS or WhatsApp upon referral sync',
-  'Collects digital consent, clinical intake forms, and copays prior to visits',
-  'Parses uploaded insurance cards and runs real-time checks',
-  'Logs full conversation logs directly inside patient charts',
+  'Sends one-time booking, reschedule and cancellation links',
+  'Reminders at confirmation, one week, 48 hours and 24 hours',
+  'No-show recovery sequences that rebook missed appointments',
+  'Every message tied to the patient record and the audit log',
 ];
 
 export function PatientCommsHero() {
@@ -21,17 +21,18 @@ export function PatientCommsHero() {
           <div className="patient-hero-content">
             <div className="hero-badge">
               <MessageCircle size={14} />
-              <span>Intelligent Communications</span>
+              <span>Communication Suite</span>
             </div>
 
             <h1>
-              Patient<br />
-              <span className="text-primary">Communications</span>
+              Prepared patients.<br />
+              <span className="text-primary">Fewer empty rooms.</span>
             </h1>
 
             <p>
-              Autonomously dispatch SMS or WhatsApp updates to guide patients through insurance captures, copays,
-              pre-visit surveys, and clinical preps.
+              Two-way SMS and email anchored to the patient record and appointment status — replacing the three or four
+              separate tools most clinics run. Confirmations, preparation instructions and reminders go out
+              automatically, and patients can reply.
             </p>
 
             <a href="/contact" className="btn-glow">
@@ -40,10 +41,10 @@ export function PatientCommsHero() {
           </div>
 
           <div className="patient-impact-card">
-            <span className="patient-impact-label">Impact Metric</span>
+            <span className="patient-impact-label">Status</span>
             <div className="patient-impact-stat">
-              <span className="patient-impact-number">85%</span>
-              <span className="patient-impact-desc">Forms Completion Rate</span>
+              <span className="patient-impact-number">New</span>
+              <span className="patient-impact-desc">Live with early cohort clinics, launched August 2026</span>
             </div>
 
             <div className="patient-impact-list">

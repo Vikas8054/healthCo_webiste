@@ -40,5 +40,5 @@ export function CountUp({ end, duration = 1000, prefix = '', decimals = 0 }: Cou
     return () => observer.disconnect();
   }, [end, duration]);
 
-  return <span ref={ref}>{prefix}{value.toFixed(decimals)}</span>;
+  return <span ref={ref}>{prefix}{value.toLocaleString('en-CA', { minimumFractionDigits: decimals, maximumFractionDigits: decimals })}</span>;
 }

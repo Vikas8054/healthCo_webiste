@@ -1,19 +1,19 @@
 import { useLayoutEffect, useRef, useState } from 'react';
 import { Link } from 'react-router-dom';
-import { ArrowLeft, FileText, Rocket, Clock, Mail, Brain, Calendar, FileCheck, CheckCircle2, ArrowRight } from 'lucide-react';
+import { ArrowLeft, FileText, Rocket, Clock, Printer, Brain, Calendar, FileCheck, CheckCircle2, ArrowRight } from 'lucide-react';
 import './ReferralHero.css';
 
 const FLOW_NODES = [
-  { icon: Mail, label: 'Email Receipt', top: 8, left: 4, color: 'blue' },
-  { icon: Brain, label: 'AI Processing', top: 40, left: 4, color: 'blue' },
-  { icon: Calendar, label: 'Calendar Processing', top: 72, left: 4, color: 'purple' },
+  { icon: Printer, label: 'Fax received', top: 8, left: 4, color: 'blue' },
+  { icon: Brain, label: 'Extraction', top: 40, left: 4, color: 'blue' },
+  { icon: Calendar, label: 'Staff approval', top: 72, left: 4, color: 'purple' },
   { icon: FileCheck, label: 'Booking Link', top: 88, left: 55, color: 'blue' },
-  { icon: CheckCircle2, label: 'Confirmation', top: 88, left: 88, color: 'green' },
+  { icon: CheckCircle2, label: 'Patient books', top: 88, left: 88, color: 'green' },
 ];
 
 // Connections: node index -> node index, or 'dashboard' for the central frame.
 const CONNECTIONS: [number, number | 'dashboard'][] = [
-  [0, 'dashboard'], // Email Receipt -> Dashboard
+  [0, 'dashboard'], // Fax received -> Dashboard
   [1, 'dashboard'], // AI Processing -> Dashboard
   [2, 'dashboard'], // Calendar Processing -> Dashboard
   [2, 3],           // Calendar Processing -> Booking Link
@@ -111,17 +111,18 @@ export function ReferralHero() {
             </div>
 
             <h1>
-              Transform chaos into <span className="text-primary">Streamlined</span> efficiency
+              The first clinic to call <span className="text-primary">wins</span> the patient.
             </h1>
 
             <p>
-              Revolutionary OCR and AI technology that instantly reads and processes all referral data with
-              unmatched accuracy.
+              Referral AI reads faxed and PDF requisitions — handwritten and poor-quality faxes included — and extracts
+              patient demographics, the requested exam, preparation requirements, the referring physician and clinical
+              notes.
             </p>
             <p>
-              Once verified by your team member, the patient receives a secure, one-time booking link via their
-              preferred channel. Cut your patient turnaround time from 1+ day to under 5 minutes and reclaim 6–8
-              hours of valuable team member time daily.
+              Your team reviews and approves each referral, then the patient gets a secure one-time booking link by
+              SMS or email, with prep instructions attached. At a live Brampton clinic, referral-to-booked time fell
+              from up to a business day to about five minutes.
             </p>
 
             <div className="referral-stats">
@@ -139,8 +140,8 @@ export function ReferralHero() {
                   <Clock size={18} />
                 </div>
                 <div>
-                  <p className="referral-stat-title">200+ Hours</p>
-                  <p className="referral-stat-sub">Saved</p>
+                  <p className="referral-stat-title">220 hours</p>
+                  <p className="referral-stat-sub">of referral processing saved (Jun–Aug 2026)</p>
                 </div>
               </div>
             </div>
@@ -199,7 +200,7 @@ export function ReferralHero() {
             ))}
 
             <div className="referral-dashboard-frame" ref={dashboardRef}>
-              <img src="/referral-intake/hero-dashboard.png" alt="Intake Dashboard" />
+              <img src="/referral-intake/queue-live.png" alt="HealthCo referral review queue" />
             </div>
           </div>
         </div>

@@ -5,50 +5,52 @@ import './AlignmentSection.css';
 const MODELS = [
   {
     icon: Sliders,
-    badgeLeft: 'Software Licensing',
-    badgeRight: '< 14 days integration',
+    badgeLeft: 'Self-Serve Platform (SaaS)',
+    badgeRight: 'Live in days, not a quarter',
     title: 'Self-Serve Platform',
     href: '/solutions/self-serve-platform',
-    subtitle: 'DEPLOY CLINICAL AUTOMATION. YOUR TEAM STAYS IN CONTROL.',
-    desc: 'Perfect for health networks with dedicated in-house teams. License any combination of our modules and let your staff oversee operations.',
+    subtitle: 'YOUR TEAM RUNS IT. THE ROUTINE RUNS ITSELF.',
+    desc: 'For clinics with an in-house front desk that want patients booking online, every call answered and referrals booked in minutes. Choose a tier; tiers are cumulative.',
     features: [
-      'License only the modules you need (e.g., Scheduling + Patient Comms)',
-      'Direct workspace access for administrative teams',
-      'Integrates natively with Epic/Athena environments',
-      'Technical account manager onboarding and support',
+      'Four tiers, from online booking to the full platform',
+      'Today Board and full audit trail for your team',
+      'Two-way sync with Velox RIS',
+      'White-glove onboarding and staff training included',
     ],
     priceLabel: 'SHAPE OF PRICING',
-    price: '$1,200 - $4,500 / month',
-    priceNote: 'Billed per active clinical site and module. No hidden usage fees.',
+    price: 'C$799 – C$2,990 / clinic / month',
+    priceNote: 'Plus C$2,000 one-time setup. Month to month. SMS C$0.03; email included. Prices exclude HST.',
+    cta: 'Explore Self-Serve',
   },
   {
     icon: Headset,
-    badgeLeft: 'Success-Fee Engagement',
-    badgeRight: '< 48 hours setup',
-    title: 'Fully-Managed Intake',
+    badgeLeft: 'Managed Operations',
+    badgeRight: 'Priced per booked appointment',
+    title: 'Managed Operations',
     href: '/solutions/managed-intake',
-    subtitle: 'OFFLOAD YOUR ENTIRE FRONT DESK. PAY ONLY WHEN PATIENTS SHOW UP.',
-    desc: 'Health.Co acts as your virtual front office. We configure the platform and deploy our success team to manage faxes, make calls, and book appointments. Pay only for completed visits.',
+    subtitle: 'WE RUN THE BOOKING LOAD. YOU PAY PER BOOKED APPOINTMENT.',
+    desc: 'Our trained operations team works inside HealthCo on your behalf — booking, rescheduling, referral coordination, reminders and after-hours coverage — so your team can focus on the patients in front of them.',
     features: [
-      '100% success-fee alignment—only pay when patients complete visits',
-      'No software licenses, no hiring, and no retention worries',
-      'Full deployment of all platform modules managed by our specialists',
-      'Empathetic patient recall support and rapid triage response included',
+      'Pay per booked appointment — no software subscription',
+      'Covers the booking, referral and after-hours load for a fraction of a front-desk hire',
+      'Full platform included, operated by HealthCo',
+      'Quarterly reviews on no-shows, referral turnaround and call coverage',
     ],
     priceLabel: 'SHAPE OF PRICING',
-    price: '$12 - $18 / Completed Visit',
-    priceNote: 'Zero setup fees. Zero subscription fees. If the patient does not show, you pay nothing.',
+    price: 'C$1.20 – C$1.50 / booked appointment',
+    priceNote: 'Plus C$2,500 one-time setup. One-year agreement. Final rate depends on monthly volume.',
+    cta: 'Explore Managed Operations',
   },
 ];
 
 export function AlignmentSection() {
   return (
-    <section className="alignment-section">
+    <section id="commercial" className="alignment-section">
       <div className="container-sm">
         <div className="alignment-header">
-          <span className="alignment-tag">COMMERCIAL ALIGNMENT</span>
-          <h2>How do you engage? Two alignment models</h2>
-          <p>Choose whether to license the software or purchase the completed outcomes directly.</p>
+          <span className="alignment-tag">TWO WAYS TO WORK WITH US</span>
+          <h2>Run it yourself, or have us run it</h2>
+          <p>License the software and your team operates it — or let our operations team run your booking, referral and after-hours load for you.</p>
         </div>
 
         <div className="alignment-grid">
@@ -81,7 +83,7 @@ export function AlignmentSection() {
                 </div>
 
                 <Link to={m.href} className="btn-glow alignment-cta">
-                  Explore Model <ArrowRight size={15} />
+                  {m.cta} <ArrowRight size={15} />
                 </Link>
               </div>
             </div>

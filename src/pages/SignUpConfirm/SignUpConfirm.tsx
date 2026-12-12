@@ -9,9 +9,6 @@ import '../../components/SignUp/SignUp.css';
 /** The ReferralCo page of the site, where the sign-up starts. */
 const REFERRALCO_PATH = '/roadmap/referralco';
 
-/** Seconds the confirmation stays on screen before the person is taken onward. */
-const REDIRECT_SECONDS = 10;
-
 type Failure = 'link' | 'limit' | 'server';
 
 type Result =
@@ -48,8 +45,7 @@ function failureOf(error: unknown): Failure {
 /**
  * The page the confirmation email links to: /signup?token=...
  * It only proves the mailbox. Role, organisation and clinic are asked after the person signs in, so no link or token can submit them.
- * Once the email is confirmed the person can choose where to go. If they do nothing, after REDIRECT_SECONDS they are sent to the
- * sign-in link from the API, or to the Chrome Web Store when the API sends none. "Stay here" cancels the redirect.
+ * Once the email is confirmed the person chooses where to go: the Chrome Web Store or the HealthCo sign-in page. There is no automatic redirect.
  */
 export function SignUpConfirm() {
   const [params] = useSearchParams();
@@ -58,23 +54,6 @@ export function SignUpConfirm() {
   const [attempt, setAttempt] = useState(0);
   // React StrictMode runs effects twice in development; the link works only once, so keep one request per attempt.
   const request = useRef<Promise<ConfirmResult> | null>(null);
-  const [secondsLeft, setSecondsLeft] = useState(REDIRECT_SECONDS);
-  const [stayHere, setStayHere] = useState(false);
-
-  const confirmed = result.status === 'ok';
-  const redirectUrl = result.status === 'ok' ? result.data.loginUrl || env.chromeStoreUrl : '';
-  const redirectsToStore = result.status === 'ok' && !result.data.loginUrl;
-
-  // Count down once the email is confirmed, then move on. Skipped when the person chose to stay.
-  useEffect(() => {
-    if (!confirmed || stayHere || !redirectUrl) return;
-    if (secondsLeft <= 0) {
-      window.location.assign(redirectUrl);
-      return;
-    }
-    const timer = window.setTimeout(() => setSecondsLeft((n) => n - 1), 1000);
-    return () => window.clearTimeout(timer);
-  }, [confirmed, stayHere, redirectUrl, secondsLeft]);
 
   useEffect(() => {
     if (!token) return;
@@ -155,28 +134,19 @@ export function SignUpConfirm() {
                   </span>
                   <ArrowRight size={16} className="su-choice-arrow" aria-hidden="true" />
                 </a>
-                <Link className="su-choice" to="/">
+                <a className="su-choice" href={env.healthcoLoginUrl}>
                   <span className="su-choice-icon">
                     <Globe size={18} />
                   </span>
                   <span className="su-choice-copy">
                     <span className="su-choice-title">Continue to the HealthCo website</span>
-                    <span className="su-choice-desc">Explore our products and resources.</span>
+                    <span className="su-choice-desc">Sign in to your HealthCo account.</span>
                   </span>
                   <ArrowRight size={16} className="su-choice-arrow" aria-hidden="true" />
-                </Link>
+                </a>
               </div>
 
               <p className="su-success-hint">After you install the extension, sign in to complete your profile.</p>
-              {!stayHere && redirectUrl && (
-                <p className="su-redirect" role="status">
-                  {redirectsToStore ? 'Taking you to the Chrome Web Store' : 'Taking you to ReferralCo'} in {Math.max(secondsLeft, 0)}{' '}
-                  {secondsLeft === 1 ? 'second' : 'seconds'}.{' '}
-                  <button type="button" className="su-redirect-stay" onClick={() => setStayHere(true)}>
-                    Stay here
-                  </button>
-                </p>
-              )}
               {result.data.loginUrl && (
                 <a className="su-confirm-link" href={result.data.loginUrl}>
                   Sign in to ReferralCo

@@ -3,25 +3,33 @@ import './ReferralWalkthrough.css';
 
 const STEPS = [
   {
-    title: 'Referral Queue & Ingestion',
-    image: '/referral-intake/step1-queue.png',
-    caption: 'Incoming faxes, e-faxes, emails, and physical scanned documents are consolidated into a centralized clinical dashboard queue. The AI automatically registers incoming requests, ready for processing.',
+    title: "Referral queue",
+    heading: "One queue for every referral",
+    alt: "Referral queue",
+    image: "/referral-intake/queue-live.png",
+    caption: "Faxes, PDFs, EMR messages and digital requisitions land in one referral queue inside HealthCo, badged with a count so nothing waits unseen."
   },
   {
-    title: 'Advanced OCR & Classification',
-    image: '/referral-intake/step2-ocr.png',
-    caption: 'The AI scanner automatically runs high-fidelity clinical optical character recognition (OCR). It maps hand-written signatures, clinical logs, and structured fields, classifying the incoming documents automatically.',
+    title: "AI extraction",
+    heading: "Read, even when it's handwritten",
+    alt: "AI extraction",
+    image: "/referral-intake/step2-ocr.png",
+    caption: "Patient demographics, modality and exam, preparation requirements, referring physician details and clinical notes are extracted — handwritten and poor-quality faxes included."
   },
   {
-    title: 'Manual Review & Update Information',
-    image: '/referral-intake/step3-review.png',
-    caption: "The intake specialist reviews the extracted data and clicks 'Approve Referral.' The system automatically sends a secure appointment link to the patient via SMS.",
+    title: "Staff review",
+    heading: "A person approves every referral",
+    alt: "Staff review",
+    image: "/referral-intake/step3-review.png",
+    caption: "A named member of your team checks the extracted record, corrects it if needed and approves. Clinically safer, and what owners and regulators expect."
   },
   {
-    title: 'Approved & Send SMS',
-    image: '/referral-intake/step4-sms.png',
-    caption: 'The system automatically sends a secure appointment link to the patient via SMS. The patient clicks the link and self-schedules their appointment in seconds.',
-  },
+    title: "Patient books",
+    heading: "The clinic never makes the call",
+    alt: "Patient booking link",
+    image: "/referral-intake/step4-sms.png",
+    caption: "The approved referral is matched to the right modality, location and prep window. The patient gets a one-time booking link and books themselves. Every step is logged."
+  }
 ];
 
 export function ReferralWalkthrough() {
@@ -69,11 +77,12 @@ export function ReferralWalkthrough() {
               <div className={`walkthrough-card ${activeStep === i ? 'active' : ''}`}>
                 <div className="walkthrough-mockup-frame">
                   <div className="walkthrough-window">
-                    <img src={s.image} alt={s.title} />
+                    <img src={s.image} alt={s.alt} />
                   </div>
                 </div>
                 <div className="walkthrough-card-caption">
                   <h3 className="walkthrough-mobile-title">{s.title}</h3>
+                  <h4 className="walkthrough-heading">{s.heading}</h4>
                   <p className="walkthrough-caption">{s.caption}</p>
                 </div>
               </div>

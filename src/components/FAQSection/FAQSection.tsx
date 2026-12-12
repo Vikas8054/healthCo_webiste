@@ -15,7 +15,7 @@ export function FAQSection({ items }: FAQSectionProps) {
     <section className="faq-section">
       <div className="container-sm faq-section-header">
         <span className="lifecycle-subtitle">FAQ</span>
-        <h2>Common Questions</h2>
+        <h2>Common questions</h2>
       </div>
 
       <div className="container-sm faq-accordion">

@@ -5,26 +5,29 @@ import './Roadmap.css';
 const PHASES = [
   {
     icon: Share2,
-    title: 'ReferralCo Networks',
-    phase: 'Phase 1 — In Development',
-    target: 'Q3 2026',
-    desc: 'Autonomously build and track outbound referral flows to network providers, thanking referrers and securing diagnostic slots.',
+    title: 'ReferralCo',
+    phase: 'In build',
+    target: 'Pilot date TBC',
+    desc: "Referring offices create a referral and book the patient straight into your calendar while they're still in the room — or send a one-time booking link. Free for referrers, always.",
+    cta: 'Join the pilot list',
     href: '/roadmap/referralco',
   },
   {
     icon: Tablet,
-    title: 'Clinic Kiosks',
-    phase: 'Phase 2 — Design',
-    target: 'Q4 2026',
-    desc: 'Physical clinic tablets for automated, unauthenticated patient check-in, consent signing, and copay pre-registration.',
+    title: 'Self Check-in Kiosk',
+    phase: 'Newly launched',
+    target: 'Launched August 2026',
+    desc: "Multilingual self check-in with spoken call-ins in the patient's own language and automatic status updates. Live with early cohort clinics.",
+    cta: 'See kiosk details',
     href: '/roadmap/kiosks',
   },
   {
     icon: Stethoscope,
-    title: 'EHR Specialty Workflow Packs',
-    phase: 'Phase 3 — Planning',
-    target: 'Q1 2027',
-    desc: 'Pre-built operational maps and LLM guidelines optimized for specific specialties (e.g. gastroenterology, orthopedics).',
+    title: 'Owner Reports & Work-Saved Summary',
+    phase: 'Next',
+    target: 'Date TBC',
+    desc: 'An automatic monthly report showing owners the value delivered in dollars, and a daily summary showing your front desk the calls and rebookings handled for them.',
+    cta: 'Get notified',
     href: '/roadmap/specialties',
   },
 ];
@@ -34,11 +37,10 @@ export function Roadmap() {
     <section className="roadmap-section">
       <div className="container-sm">
         <div className="roadmap-header">
-          <span className="lifecycle-subtitle">FUTURE ROADMAP</span>
-          <h1>Platform Growth &amp; Incoming Features</h1>
+          <span className="lifecycle-subtitle">ROADMAP</span>
+          <h1>What's new, and what's next</h1>
           <p>
-            Explore upcoming modules and expand your clinic operations pipeline. Join waitlists to secure early
-            beta access.
+            We deepen what already works before building anything new. Here's what has just launched and what's in build.
           </p>
         </div>
 
@@ -54,7 +56,7 @@ export function Roadmap() {
               <div className="roadmap-footer">
                 <span className="roadmap-target">{p.target}</span>
                 <Link to={p.href} className="roadmap-cta">
-                  Join Waitlist <ArrowRight size={14} />
+                  {p.cta} <ArrowRight size={14} />
                 </Link>
               </div>
             </div>

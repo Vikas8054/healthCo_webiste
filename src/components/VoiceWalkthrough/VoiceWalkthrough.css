@@ -133,3 +133,10 @@
   font-weight: 600;
   max-width: 40rem;
 }
+
+.walkthrough-heading {
+  font-size: 1.0625rem;
+  font-weight: 700;
+  color: var(--foreground);
+  margin-bottom: 0.5rem;
+}

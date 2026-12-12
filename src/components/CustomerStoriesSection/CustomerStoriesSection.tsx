@@ -4,25 +4,28 @@ import './CustomerStoriesSection.css';
 
 const STORIES = [
   {
-    tag: 'Gastroenterology Group',
-    roi: '6.4x ROI',
-    title: 'Huron Gastro',
-    desc: 'Referral lag time plummeted from 14 days to 4 minutes. Over 180 diagnostic slots were recovered in the first month, increasing monthly clinic revenue by $84,000 without recruiting additional administrative staff.',
-    savings: '$14,200/mo',
+    tag: 'Full platform · Brampton, ON',
+    roi: '2,606 bookings',
+    title: 'Brampton community imaging clinic',
+    desc: 'Our founding client since January 2026. 2,606 appointments booked with zero staff booking time through online booking, Voice AI and referral links — at least 848 of them by Voice AI after hours and on holidays.',
+    savings: 'Staff time returned: ~437 hours (Jan–Aug)',
+    cta: 'See the data',
   },
   {
-    tag: 'Radiology & Imaging',
-    roi: '7.1x ROI',
-    title: 'Valley Imaging Diagnostics',
-    desc: 'No-show rates decreased from 14% to a record 2.2% in under 6 weeks. The Voice AI agent recovered 42 idle scanner hours monthly, driving $54,000 in monthly incremental procedure revenue.',
-    savings: '$9,800/mo',
+    tag: 'Online booking only · 4 Ontario clinics',
+    roi: '+13.3%',
+    title: 'Ontario online-booking cohort',
+    desc: 'Four clinics running online booking alone took 1,303 appointments without a phone call. Volume rose 13.3% between consecutive two-month paid periods after two-way RIS sync went live.',
+    savings: 'Bookings: 1,303 (Mar–Aug 2026)',
+    cta: 'See the data',
   },
   {
-    tag: 'Orthopedic Group',
-    roi: '5.8x ROI',
-    title: 'Cascade Orthopedics',
-    desc: 'Outbound contact latency was slashed from 3 days to under 10 minutes. Lead-to-appointment conversion surged by 41%, and the orthopedic practice booked 88 additional joint replacement candidates in the first 90 days.',
-    savings: '$11,500/mo',
+    tag: 'Referral AI · Brampton, ON',
+    roi: '~5 min',
+    title: 'Referral turnaround',
+    desc: 'Since Referral AI went live in June 2026, faxed referrals go from receipt to booked appointment in about five minutes, down from up to a business day. 3,308 documents processed.',
+    savings: 'Staff save ~10 min per referral reviewed',
+    cta: 'See the data',
   },
 ];
 
@@ -32,15 +35,14 @@ export function CustomerStoriesSection() {
       <div className="container-sm">
         <div className="stories-header">
           <div>
-            <span className="stories-tag">CLIENT SUCCESS STORIES</span>
-            <h2>Proven Operational Excellence</h2>
+            <span className="stories-tag">RESULTS FROM LIVE CLINICS</span>
+            <h2>What we've measured so far</h2>
             <p>
-              See how leading healthcare groups deploy Health.Co to automate workflows, capture referrals, and
-              recover diagnostic slot capacity.
+              Results from HealthCo clinics in Ontario, taken from platform data with the period shown. Named case studies follow as our Founding Partner Cohort reaches its 60-day mark.
             </p>
           </div>
           <Link to="/resources/customers" className="stories-explore">
-            Explore all customer stories <ArrowRight size={14} />
+            See all results <ArrowRight size={14} />
           </Link>
         </div>
 
@@ -54,9 +56,9 @@ export function CustomerStoriesSection() {
               <h4>{s.title}</h4>
               <p className="story-desc">{s.desc}</p>
               <div className="story-footer">
-                <span className="story-savings">Savings: {s.savings}</span>
+                <span className="story-savings">{s.savings}</span>
                 <Link to="/resources/customers" className="story-link">
-                  Read Study <ArrowUpRight size={13} />
+                  {s.cta} <ArrowUpRight size={13} />
                 </Link>
               </div>
             </div>
