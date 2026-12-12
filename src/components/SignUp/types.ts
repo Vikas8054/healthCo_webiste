@@ -21,6 +21,8 @@ export interface AccountPayload {
   email: string;
   phone: string;
   password: string;
+  /** The "I confirm these details are correct and agree to the terms" tick. */
+  agree: boolean;
 }
 
 /** Answer to the email-confirmation call. */

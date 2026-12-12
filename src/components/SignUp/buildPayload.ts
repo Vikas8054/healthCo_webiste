@@ -10,5 +10,6 @@ export function buildAccountPayload(v: FormValues, captcha: string): AccountPayl
     email: v.email.trim(),
     phone: v.phone.trim(),
     password: v.password,
+    agree: v.agree,
   };
 }
