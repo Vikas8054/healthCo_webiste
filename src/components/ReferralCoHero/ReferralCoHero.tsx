@@ -1,6 +1,6 @@
 import type { ReactNode } from 'react';
 import { Link } from 'react-router-dom';
-import { ArrowLeft, ArrowRight, Check, Share2 } from 'lucide-react';
+import { ArrowLeft, ArrowRight, Check } from 'lucide-react';
 import { WaitlistCard } from '../WaitlistCard/WaitlistCard';
 import './ReferralCoHero.css';
 
@@ -26,10 +26,6 @@ export function ReferralCoHero({ card }: ReferralCoHeroProps) {
 
         <div className="rco-grid">
           <div className="rco-content">
-            <div className="hero-badge">
-              <Share2 size={14} />
-              <span>ReferralCo · In build</span>
-            </div>
 
             <h1>
               Your patient leaves<br />

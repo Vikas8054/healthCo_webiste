@@ -36,12 +36,12 @@ export function TermsAcceptance({ form }: { form: SignUpForm }) {
         onScroll={checkScroll}
       >
         <TermsText />
+        <label className={`su-consent su-consent-terms ${readToEnd ? '' : 'su-consent-locked'}`}>
+          <input type="checkbox" checked={values.agree} disabled={!readToEnd} onChange={(e) => setField('agree', e.target.checked)} />
+          <span>I have read and accept the HealthCo Terms of Service, including Part D (ReferralCo Network Terms) and Schedule E.</span>
+        </label>
       </div>
 
-      <label className={`su-consent su-consent-terms ${readToEnd ? '' : 'su-consent-locked'}`}>
-        <input type="checkbox" checked={values.agree} disabled={!readToEnd} onChange={(e) => setField('agree', e.target.checked)} />
-        <span>I have read and accept the terms above.</span>
-      </label>
       {errors.agree && (
         <p className="su-error" role="alert">
           {errors.agree}

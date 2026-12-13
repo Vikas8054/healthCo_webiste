@@ -30,9 +30,6 @@ export function AddToChromeCard() {
     setShowForm(true);
   };
 
-  const handleBack = () => {
-    setShowForm(false);
-  };
 
   return (
     <div className="waitlist-card atc-card">
@@ -62,7 +59,7 @@ export function AddToChromeCard() {
 
           <div className="atc-panel" aria-hidden={!showForm} inert={!showForm || undefined}>
             <div ref={formRef} className="atc-form-wrap">
-              {showForm && <SignUpWizard key={formKey} onBack={handleBack} />}
+              {showForm && <SignUpWizard key={formKey} />}
             </div>
           </div>
         </div>

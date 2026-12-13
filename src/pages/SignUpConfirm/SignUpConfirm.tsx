@@ -85,12 +85,6 @@ export function SignUpConfirm() {
   return (
     <section className="su-confirm">
       <div className="su-confirm-card" aria-live="polite">
-        <header className="su-head">
-          <span className="su-badge">
-            <Puzzle size={14} /> ReferralCo
-          </span>
-        </header>
-
         <div className="su-confirm-body">
           {result.status === 'loading' && (
             <div key="loading" className="su-confirm-state su-anim-up">
@@ -119,10 +113,9 @@ export function SignUpConfirm() {
               <span className="su-pill su-pill-animated">
                 <span className="su-pill-dot" /> Email verified
               </span>
-              <h1 className="su-title">Your email is verified</h1>
-              <p className="su-lead su-confirm-lead">{result.data.message}</p>
+              <p className="su-lead su-confirm-lead">Your email has been activated.</p>
 
-              <p className="su-choice-label">Where would you like to go next?</p>
+              <p className="su-choice-label">Next step</p>
               <div className="su-choices">
                 <a className="su-choice su-choice-primary" href={env.chromeStoreUrl} target="_blank" rel="noopener noreferrer">
                   <span className="su-choice-icon">

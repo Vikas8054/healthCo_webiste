@@ -1,7 +1,16 @@
-/** The acceptance text shown to everyone at sign-up. Change it only together with TERMS_VERSION in constants.ts. */
+import { TERMS_BLOCKS } from './termsContent';
+
+/** The full HealthCo Terms of Service (with ReferralCo), shown to everyone at sign-up. Change it only together with TERMS_VERSION in constants.ts. */
 export function TermsText() {
   return (
     <>
+      <h2 className="su-terms-title">HealthCo Terms of Service</h2>
+      {TERMS_BLOCKS.map((block, i) => {
+        if (block.type === 'h2') return <h3 key={i} className="su-terms-part">{block.text}</h3>;
+        if (block.type === 'h3') return <h4 key={i} className="su-terms-heading">{block.text}</h4>;
+        return <p key={i}>{block.text}</p>;
+      })}
+      <h3 className="su-terms-part">TERMS OF ACCEPTANCE</h3>
       <p>
         I accept the HealthCo Terms of Service, including Part D (ReferralCo Network Terms) and Schedule E, and I have read the ReferralCo Privacy Policy. I confirm that:
       </p>
